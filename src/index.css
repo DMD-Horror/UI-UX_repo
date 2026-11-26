@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #ffffff;
+  --card: #ffffff;
+  --surface: #fafafa;
+  --fill: #f4f4f5;
+  --line: #e4e4e7;
+  --edge: #d4d4d8;
+  --rule: color-mix(in oklab, var(--line) 64%, var(--paper));
+  --ink: #27272a;
+  --ink-soft: #3f3f46;
+  --muted: #71717b;
+  --brand-blue: #006ee8;
+  --brand-blue-hover: #0062cc;
+  --success: #00a544;
+  --success-ink: #008138;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-pixel: "Pixelify Sans", "Geist Mono", ui-monospace, monospace;
+  --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
+  --expo-out: linear(
+    0 0%,
+    0.1684 2.66%,
+    0.3165 5.49%,
+    0.446 8.52%,
+    0.5581 11.78%,
+    0.6535 15.29%,
+    0.7341 19.11%,
+    0.8011 23.3%,
+    0.8557 27.93%,
+    0.8962 32.68%,
+    0.9283 38.01%,
+    0.9529 44.08%,
+    0.9711 51.14%,
+    0.9833 59.06%,
+    0.9915 68.74%,
+    1 100%
+  );
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+.dark {
+  --paper: #161616;
+  --card: #161616;
+  --surface: #1e1e1e;
+  --fill: #2a2a2a;
+  --line: #232323;
+  --edge: #393939;
+  --rule: color-mix(in oklab, var(--line) 64%, var(--paper));
+  --ink: #f9fbff;
+  --ink-soft: #cfcfcf;
+  --muted: #8f8f8f;
+  --brand-blue: #006ee8;
+  --brand-blue-hover: #0062cc;
+  --success: #00c758;
+  --success-ink: #05df72;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 24px;
+    transition:
+      background-color 180ms var(--ease-settle),
+      color 180ms var(--ease-settle);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif-accent);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Signature khqrpay.dev outer 12px dot-matrix canvas */
+.sheet-dots {
+  background-color: var(--paper);
+}
+
+@media (min-width: 768px) {
+  .sheet-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--ink) 6%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 12px 12px;
+    background-position: top center;
+  }
+}
+
+/* Centered 1024px paper sheet with continuous vertical 1px rails */
+.sheet-frame {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  background-color: var(--paper);
+  border-inline: 1px solid var(--rule);
+}
+
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+
+/* Signature 45-degree diagonal hatched section divider band */
+.hatch-band {
+  height: 20px;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 6px,
+    color-mix(in oklab, var(--ink) 6%, transparent) 6px,
+    color-mix(in oklab, var(--ink) 6%, transparent) 7px
+  );
+}
+
+/* Tactile glossy-bevel Primary CTA (exact khqrpay.dev .khqr-button-primary) */
+.krama-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background-color: var(--brand-blue);
+  border: 1px solid var(--brand-blue-hover);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    transform 100ms ease,
+    box-shadow 140ms ease;
+}
+
+.krama-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.krama-btn-primary:hover {
+  background-color: var(--brand-blue-hover);
+}
+
+.krama-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.dark .krama-btn-primary {
+  border-color: var(--brand-blue);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Tactile Secondary CTA (exact khqrpay.dev .khqr-button-secondary) */
+.krama-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background-color: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    background-color 140ms ease,
+    transform 100ms ease,
+    border-color 140ms ease;
+}
+
+.krama-btn-secondary:hover {
+  background-color: var(--surface);
+}
+
+.krama-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.dark .krama-btn-secondary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 color-mix(in oklab, var(--edge) 70%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Header pill CTA button */
+.krama-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: background-color 140ms ease;
+}
+
+.krama-pill-btn:hover {
+  background-color: var(--fill);
+}
+
+.dark .krama-pill-btn {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle editorial link underline */
+.editorial-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  transition: text-decoration-color 140ms ease, color 140ms ease;
+}
+
+.editorial-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Hero dashboard/product showcase bezel */
+.hero-stage {
+  border-radius: 16px;
+  background-color: var(--surface);
+  padding: 6px;
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 30px 60px -24px rgba(0, 0, 0, 0.22);
+}
+
+.dark .hero-stage {
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 30px 60px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Dotted ledger leader */
+.dotted-leader {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted color-mix(in oklab, var(--muted) 45%, transparent);
+  margin: 0 10px;
+  transform: translateY(-4px);
+}
+
+/* Infinite 2-row marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-mask:hover .animate-marquee-left,
+.marquee-mask:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Footer pixel typography system */
+.footer-type {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.footer-type code,
+.footer-type .font-mono {
+  font-family: var(--font-pixel);
+}
+
+/* chanhdai.com View Transition Circle-Blur Theme Toggle Effect */
+::view-transition-group(root) {
+  animation-timing-function: var(--expo-out);
+}
+
+::view-transition-old(root),
+.dark::view-transition-old(root) {
+  animation: none;
+  animation-fill-mode: both;
+  z-index: -1;
+}
+
+::view-transition-new(root) {
+  animation: theme-circle-scale 0.72s var(--expo-out) both;
+}
+
+@keyframes theme-circle-scale {
+  from {
+    clip-path: circle(0px at var(--theme-origin-x, 50%) var(--theme-origin-y, 28px));
+  }
+  to {
+    clip-path: circle(160vmax at var(--theme-origin-x, 50%) var(--theme-origin-y, 28px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  ::view-transition-old(root) {
+    animation: none !important;
+  }
+}
