@@ -57,6 +57,7 @@ export function HeroNotchFrame({
           <div className="flex items-center gap-3">
             <span className="text-xs font-semibold text-white"></span>
             <span className="font-medium text-zinc-200">KramaIsland</span>
+            <span className="hidden text-zinc-500 sm:inline">AirDrop</span>
             <span className="hidden text-zinc-500 sm:inline">Window Layout</span>
             <span className="hidden text-zinc-500 md:inline">Quiet Mode</span>
           </div>

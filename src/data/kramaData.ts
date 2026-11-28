@@ -1,15 +1,17 @@
 export const LINKS = {
   repo: 'https://github.com/Seavik2142/KramaIsland',
-  dmg: 'https://github.com/Seavik2142/KramaIsland/raw/main/dist/KramaIsland.dmg',
+  dmg: 'https://github.com/Seavik2142/KramaIsland/releases/latest/download/KramaIsland.dmg',
   releases: 'https://github.com/Seavik2142/KramaIsland/releases',
   issues: 'https://github.com/Seavik2142/KramaIsland/issues',
   license: 'https://github.com/Seavik2142/KramaIsland/blob/main/LICENSE',
-  changelog: 'https://github.com/Seavik2142/KramaIsland/blob/main/CHANGELOG.md',
+  changelog: 'https://github.com/Seavik2142/KramaIsland/releases',
   author: 'https://github.com/Seavik2142',
 } as const
 
 export const APP_META = {
-  version: '1.4.0',
+  version: '1.5.0',
+  releaseDate: '2026-11-28',
+  dmgSize: '3.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -34,18 +36,18 @@ export const MARQUEE_ROW_ONE = [
 ] as const
 
 export const MARQUEE_ROW_TWO = [
+  'AirDrop',
+  'Multi-Display',
   'Safari',
   'Google Chrome',
   'Arc Browser',
   'Brave',
   'Microsoft Edge',
-  'Vivaldi',
   'AirPods Pro',
   'Zoom',
   'Google Meet',
   'Microsoft Teams',
   'Apple Shortcuts',
-  'Messages',
 ] as const
 
 export interface ShowcaseState {
@@ -64,18 +66,18 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     label: 'Shade',
     badge: 'Click Notch',
     image: '/assets/shade.png',
-    headline: 'Control Center, Timer, Calendar, Media, Shelf & Clipboard',
+    headline: 'Control Center, AirDrop Shelf, Grid Tiling, Media & Clipboard',
     caption:
-      'Six quick toggles (Dark Mode, Keep Awake, Wi-Fi, Mirror, Quiet, Focus), Pomodoro countdown, one-click meeting Join, Now Playing, AirDrop File Shelf, and boot-session clipboard.',
+      'Six quick toggles, custom R×C window tiling, Pomodoro timer, one-click meeting Join, Now Playing, always-ready AirDrop & File Shelf card, and boot-session clipboard.',
   },
   {
     id: 'hover',
-    label: 'Hover Readout',
-    badge: '120 fps',
+    label: 'Hover & AirDrop',
+    badge: '120 fps · Drop Zone',
     image: '/assets/hover.png',
-    headline: 'Zero-Lag Instant Hover Surface',
+    headline: 'Zero-Lag Hover Surface & Magnetic AirDrop Drop Zone',
     caption:
-      'Glide over your MacBook notch for an instant clock, Focus/Quiet chips, battery level, active timer, upcoming calendar meeting, Now Playing controls, and unread alerts.',
+      'Glide over any display’s notch for instant status — or drag any file, folder, or browser image toward the notch to open side-by-side AirDrop | File Shelf drop zones with zero Finder lag.',
   },
   {
     id: 'launcher',
@@ -84,7 +86,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     image: '/assets/launcher.png',
     headline: 'Raycast-Style Command Bar',
     caption:
-      'Fuzzy app search with frequency ranking, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), clipboard search, and quick actions.',
+      'Fuzzy app search ranked by frequency, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), AirDrop actions, window tiling, and instant update checks.',
     shortcut: '⌥ Space',
   },
   {
@@ -99,73 +101,73 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'activity',
     label: 'Live Activity',
-    badge: 'Bluetooth & Power',
+    badge: 'Updates · AirPods · Power',
     image: '/assets/activity.png',
-    headline: 'AirPods Battery, Charger & Downloads HUD',
+    headline: 'Update Alerts, AirPods Battery, Charger & Downloads HUD',
     caption:
-      'Shows L/R/Case battery when AirPods connect, charger plug/unplug alerts, low-battery warnings (20/10/5%), ~/Downloads progress rings, and custom Shortcuts JSON activities.',
+      'Drops interactive Update Available alerts with 1-click install, AirPods L/R/Case battery, charger alerts, ~/Downloads progress rings, AirDrop status, and Shortcuts JSON activities.',
   },
   {
     id: 'compact',
-    label: 'Compact Ears',
-    badge: 'Idle / Playing',
+    label: 'Multi-Display',
+    badge: 'All Monitors',
     image: '/assets/compact.png',
-    headline: 'Bezel-Matched Concave Notch Ears',
+    headline: 'Bezel-Matched Notch Ears & External Display Pills',
     caption:
-      'Measures your physical NSScreen notch with smooth concave shoulders, balanced 34 pt live ears on notched MacBooks, and a clean unified pill on external displays.',
+      'Runs across All Connected Displays, Follow Cursor, or any pinned monitor — automatically hiding per-display during full-screen videos while keeping other screens active.',
   },
 ]
 
 export type CodeTabId = 'dmg' | 'source' | 'build-dmg' | 'shortcuts' | 'preview' | 'arch'
 
-export const CODE_TABS: {
+export function buildCodeTabs(version: string, dmgUrl: string): {
   id: CodeTabId
   label: string
   commandHint: string
   code: string
-}[] = [
-  {
-    id: 'dmg',
-    label: 'Install DMG',
-    commandHint: 'Download DMG & optional Gatekeeper Terminal unlock',
-    code: `# 1. Download KramaIsland.dmg and drag KramaIsland.app to /Applications
-curl -fL "https://github.com/Seavik2142/KramaIsland/raw/main/dist/KramaIsland.dmg" \\
+}[] {
+  return [
+    {
+      id: 'dmg',
+      label: 'Install DMG',
+      commandHint: `Download v${version} DMG & optional Gatekeeper Terminal unlock`,
+      code: `# 1. Download KramaIsland v${version} and drag KramaIsland.app to /Applications
+curl -fL "${dmgUrl}" \\
   -o ~/Downloads/KramaIsland.dmg
 open ~/Downloads/KramaIsland.dmg
 
 # 2. Optional Terminal alternative to System Settings ▸ Open Anyway
 xattr -dr com.apple.quarantine /Applications/KramaIsland.app
 
-# 3. Launch KramaIsland
+# 3. Launch KramaIsland (future updates alert & install automatically)
 open /Applications/KramaIsland.app`,
-  },
-  {
-    id: 'source',
-    label: 'Build from Source',
-    commandHint: 'Requires macOS 13+ and Xcode 15+ / Swift 5.9+ (Apple Silicon)',
-    code: `git clone https://github.com/Seavik2142/KramaIsland.git
+    },
+    {
+      id: 'source',
+      label: 'Build from Source',
+      commandHint: 'Requires macOS 13+ and Xcode 15+ / Swift 5.9+ (Apple Silicon)',
+      code: `git clone https://github.com/Seavik2142/KramaIsland.git
 cd KramaIsland
 swift run`,
-  },
-  {
-    id: 'build-dmg',
-    label: 'Signed .app & .dmg',
-    commandHint: 'Build locally signed app bundle & distributable DMG',
-    code: `# One-time setup: creates stable "KramaIsland Developer" local cert
+    },
+    {
+      id: 'build-dmg',
+      label: 'Signed .app & Release',
+      commandHint: 'Build signed app bundle, DMG, or publish a GitHub Release with 1 command',
+      code: `# One-time setup: creates stable "KramaIsland Developer" local cert
 scripts/signing-identity.sh
 
 # Build dist/KramaIsland.app and dist/KramaIsland.dmg
-scripts/make-dmg.sh 1.4.0
+scripts/make-dmg.sh ${version}
 
-# Regenerate AppIcon.icns from Resources/AppIcon-artwork.jpg
-swift scripts/icon.swift dist/AppIcon.iconset && \\
-  iconutil -c icns dist/AppIcon.iconset -o Resources/AppIcon.icns`,
-  },
-  {
-    id: 'shortcuts',
-    label: 'Shortcuts Activity',
-    commandHint: 'Push any custom Live Activity from Apple Shortcuts or shell',
-    code: `# Write a JSON payload to trigger a custom Live Activity in your notch
+# Publish a new GitHub Release (alerts all existing users automatically)
+scripts/release.sh ${version}`,
+    },
+    {
+      id: 'shortcuts',
+      label: 'Shortcuts Activity',
+      commandHint: 'Push any custom Live Activity from Apple Shortcuts or shell',
+      code: `# Write a JSON payload to trigger a custom Live Activity in your notch
 echo '{
   "title": "Build Complete",
   "subtitle": "main · 12s",
@@ -173,46 +175,47 @@ echo '{
   "progress": 1,
   "seconds": 5
 }' > ~/Library/Application\\ Support/KramaIsland/activity.json`,
-  },
-  {
-    id: 'preview',
-    label: 'Dev Preview Flags',
-    commandHint: 'Launch straight into any island state or Settings tab',
-    code: `# Preview a specific island state with seeded clean demo data
+    },
+    {
+      id: 'preview',
+      label: 'Dev Preview Flags',
+      commandHint: 'Launch straight into any island state or Settings tab',
+      code: `# Preview a specific island state with seeded clean demo data
 KRAMAISLAND_DEMO=1 KRAMAISLAND_PREVIEW=shade swift run
 
 # Available KRAMAISLAND_PREVIEW states:
 #   volume | shade | expanded | launcher | banner | activity | settings
 
 # Open a specific Settings tab directly:
-KRAMAISLAND_PREVIEW=settings KRAMAISLAND_SETTINGS_TAB=permissions swift run
+KRAMAISLAND_PREVIEW=settings KRAMAISLAND_SETTINGS_TAB=updates swift run
 
 # Force Quiet Mode or inspect media stream discovery logs:
 KRAMAISLAND_QUIET=1 swift run
 KRAMAISLAND_MEDIA_LOG=1 swift run`,
-  },
-  {
-    id: 'arch',
-    label: 'Architecture',
-    commandHint: 'Pure Swift, SwiftUI, AppKit, CoreAudio & Objective-C MediaRemoteAdapter',
-    code: `Sources/
+    },
+    {
+      id: 'arch',
+      label: 'Architecture',
+      commandHint: 'Pure Swift, SwiftUI, AppKit, CoreAudio & Objective-C MediaRemoteAdapter',
+      code: `Sources/
 ├── KramaIsland/
-│   ├── AppDelegate.swift          # App lifecycle, hotkey/volume tap sync
-│   ├── NotchPanel.swift           # Fixed-size click-through NSPanel (120 fps)
-│   ├── NotchGeometry.swift        # Physical notch & multi-display geometry
+│   ├── AppDelegate.swift          # App lifecycle, diffed settings sync, AirDrop warmup
+│   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
+│   ├── NotchGeometry.swift        # Physical notch & multi-display screen geometry
+│   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
 │   ├── IslandLayout.swift         # Layout state machine (8 island states)
-│   ├── NotchView.swift            # Concave liquid surface & compact ears
-│   ├── ShadeView.swift            # Toggles, window snap, media, shelf, clipboard
+│   ├── NotchView.swift            # Concave liquid surface, ears & interactive update row
+│   ├── ShadeView.swift            # Toggles, window snap, media, AirDrop shelf, clipboard
 │   ├── VolumeController.swift     # CoreAudio + CGEventTap OSD replacement
 │   ├── WindowManager.swift        # Accessibility snap & R×C project grid tiling
-│   ├── MediaRemoteBridge.swift    # macOS 15.4+ system Now Playing bridge
-│   ├── NotificationWatcher.swift  # On-device WAL + Live AX banner observer
-│   ├── LauncherEngine.swift       # Fuzzy search, Spotlight, calculator, units
-│   ├── Permissions.swift          # TCC health checks & repair helpers
-│   └── Updater.swift              # Signature-verified GitHub Releases updater
+│   ├── Monitors.swift             # Off-main-thread fullscreen video hide, downloads & clipboard
+│   ├── NotificationWatcher.swift  # On-device WAL + Live AX banner takeover
+│   ├── Updater.swift              # ETag GitHub Releases checker & signature-verified swap
+│   └── UpdatesSettings.swift      # Native floating Update Alert window & live progress
 └── MediaRemoteAdapter/            # Lightweight Objective-C dylib`,
-  },
-]
+    },
+  ]
+}
 
 export const KEYBOARD_SHORTCUTS: { keys: string[]; action: string; category: string }[] = [
   { keys: ['⌥', 'Space'], action: 'Open / close KramaIsland Launcher (configurable)', category: 'Launcher' },
@@ -233,7 +236,7 @@ export const PERMISSIONS_MATRIX: {
 }[] = [
   {
     name: 'Accessibility',
-    requiredFor: 'Global ⌥ Space hotkey, native Volume HUD replacement, window snapping & tiling',
+    requiredFor: 'Global ⌥ Space hotkey, native Volume & Notification takeover, window snapping & tiling',
     privacyNote: 'Prompted cleanly via Settings ▸ Privacy only when enabled',
   },
   {
@@ -270,13 +273,25 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.4.0',
-    date: '2026-11-12',
+    version: '1.5.0',
+    date: '2026-11-28',
     tag: 'Latest',
     highlights: [
-      'Quiet Mode — one switch silences popups, banners, volume HUD, and optional ears while notifications still collect in the Shade.',
-      'Sync Quiet Mode automatically with macOS Focus, set a 1-hour timer, or type `quiet` in the Launcher.',
-      'Six refined Shade quick-toggle tiles: Dark Mode, Keep Awake, Wi-Fi, Mirror, Quiet, and Focus.',
+      'Automatic Update Alerts & 1-Click In-Place Updates — ETag checks on launch, wake, and every 2 hours trigger an interactive Dynamic Island HUD, a native Update Alert window with What’s New notes, and a Menu Bar badge while keeping all macOS permissions.',
+      'Zero-Lag AirDrop & File Shelf — Drag any file, folder, or browser image toward any display’s notch to open side-by-side AirDrop | File Shelf drop zones with pre-warmed native AirDrop and O(1) drag-out.',
+      'Multi-Display Support & Per-Display Full-Screen Video Auto-Hide — Runs simultaneously across all connected displays (or Follow Cursor / pinned screen) and hides automatically on displays playing full-screen videos.',
+      '120 fps Smoothness Overhaul — Off-main-thread visibility & downloads watchers, zero pasteboard IPC on mouse movement, diffed settings sync, and tuned 120 Hz spring physics (~0.8% idle CPU).',
+      'Custom 1–4 × 1–4 Rows × Columns project window grid (`⌃⌥G`) and full horizontal & vertical Dynamic Island resizing with Live Preview.',
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '2026-11-25',
+    tag: 'Notifications & Volume',
+    highlights: [
+      'Native CoreAudio Volume HUD with CGEventTap key interception replacing macOS’s default volume overlay.',
+      'Dual-engine Notification Center capture with automatic native banner takeover, 1-click 2FA/OTP copy, and meeting link extraction.',
+      'Quiet Mode with Focus sync, 1-hour timer, and six Control Center quick-toggle tiles.',
     ],
   },
   {
@@ -288,44 +303,35 @@ export const CHANGELOG_ENTRIES: {
       'Multi-stream source chips keep every active player switchable with automatic feed watchdog recovery.',
     ],
   },
-  {
-    version: '1.2.0',
-    date: '2026-10-31',
-    tag: 'Auto-Updates',
-    highlights: [
-      'Signature-verified in-place updater via GitHub Releases — preserves all macOS TCC permission grants and avoids repeat Gatekeeper prompts.',
-      'Refined downward window drop shadow & Strict Offline Mode toggle.',
-    ],
-  },
 ]
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: 'Why does macOS Gatekeeper ask for confirmation on first launch?',
-    a: 'KramaIsland is 100% free and MIT open source, signed with the project’s stable local certificate rather than a paid notarized Apple Developer ID. On macOS 15+, click Done → System Settings ▸ Privacy & Security → Open Anyway once (or run `xattr -dr com.apple.quarantine /Applications/KramaIsland.app`). Future in-app updates preserve your permissions without repeating Gatekeeper.',
+    q: 'How do automatic update alerts work without breaking macOS permissions?',
+    a: 'KramaIsland checks GitHub Releases on launch, after waking from sleep, and every 2 hours using lightweight HTTP ETag requests (`304 Not Modified` uses zero rate-limit quota and sends zero telemetry). When a new version ships, KramaIsland alerts you in the Dynamic Island and with a clean Update Alert window. Clicking Update & Relaunch downloads the DMG, verifies the signing certificate matches your running copy, swaps it in place, and relaunches — preserving all TCC permissions with no repeat Gatekeeper prompt.',
   },
   {
-    q: 'Does KramaIsland work on external monitors or non-notch Macs?',
-    a: 'Yes! On notched MacBooks it measures the exact physical NSScreen notch with concave top shoulders and 34 pt live ears. On non-notch Macs and external displays it renders a sleek unified compact Dynamic Island pill, and you can pin it to Auto, Main, or any specific monitor.',
+    q: 'How does instant drag-to-AirDrop work without lagging Finder?',
+    a: 'KramaIsland pre-warms macOS’s native `NSSharingService` after launch and detects shareable file or image drags with zero pasteboard IPC during normal mouse movement. As soon as you drag a file near the top-center of any display, dual AirDrop | File Shelf tiles open magnetically; dropping returns immediately to Finder, resolves files off the main thread, and launches AirDrop cleanly.',
+  },
+  {
+    q: 'Does KramaIsland work across multiple displays and hide during full-screen videos?',
+    a: 'Yes! By default KramaIsland runs across All Connected Displays (built-in MacBook notch + external monitors), or you can pick Follow Cursor or a specific display in Settings ▸ Visibility. Whenever you play a full-screen video in YouTube, Safari, Chrome, VLC, IINA, or QuickTime, KramaIsland hides automatically on that screen while keeping your other displays active.',
+  },
+  {
+    q: 'Why does macOS Gatekeeper ask for confirmation on first launch?',
+    a: 'KramaIsland is 100% free and MIT open source, signed with the project’s stable local certificate rather than a paid notarized Apple Developer ID. On macOS 15+, click Done → System Settings ▸ Privacy & Security → Open Anyway once (or run `xattr -dr com.apple.quarantine /Applications/KramaIsland.app`). Every future in-app update runs silently without repeating Gatekeeper.',
   },
   {
     q: 'Does KramaIsland collect analytics or send data to the cloud?',
-    a: 'Never. There are no user accounts, no telemetry, no analytics, and no backend servers. The only optional network request is a once-daily check to GitHub Releases for app updates, which you can disable completely using Strict Offline Mode in Settings.',
+    a: 'Never. There are no user accounts, no telemetry, no analytics, and no backend servers. The only optional network request is the lightweight ETag check against GitHub Releases for app updates, which you can disable completely using Strict Offline Mode in Settings.',
   },
   {
     q: 'How does the boot-session Clipboard protect sensitive passwords?',
     a: 'KramaIsland automatically ignores concealed and transient pasteboard items from password managers (like 1Password or Bitwarden). History persists across app restarts only within the current boot (`kern.boottime`) and automatically wipes on macOS shutdown or restart.',
   },
   {
-    q: 'How do I enable full per-tab browser media controls?',
-    a: 'In Chromium browsers (Chrome, Brave, Edge, Arc, Vivaldi, Opera, Dia, Comet), enable View ▸ Developer ▸ Allow JavaScript from Apple Events. In Safari, enable Develop ▸ Allow JavaScript from Apple Events. Even without that toggle, browsers still appear through the system MediaRemote Now Playing feed.',
-  },
-  {
     q: 'Can I customize the island size and window tiling grid?',
-    a: 'Yes! Adjust open island width (360–760 pt) and height (320–860 pt) with live preview sliders in Settings ▸ General or drag the Shade’s bottom-right grip. For window tiling, configure any 1–4 Rows × 1–4 Columns project grid with 0, 6, or 12 pt gaps and tile instantly via ⌃⌥G.',
-  },
-  {
-    q: 'How do automatic updates work without breaking macOS permissions?',
-    a: 'Settings ▸ Updates checks GitHub Releases once daily (or on demand with Check Now). When you click Update Now, KramaIsland downloads the DMG, verifies that the new app is signed with the same certificate as your running copy, swaps it in place, and relaunches — preserving all TCC permission grants without re-triggering Gatekeeper.',
+    a: 'Yes! Adjust open island width (`360–760 pt`) and height (`320–860 pt`) with live preview sliders in Settings ▸ General or drag the Shade’s bottom-right corner grip directly. For window tiling, configure any `1–4 Rows × 1–4 Columns` project grid with 0, 6, or 12 pt gaps and tile instantly via `⌃⌥G`.',
   },
 ]

@@ -13,7 +13,10 @@ import {
   Layers,
   Lock,
   Menu,
+  Monitor,
   Music,
+  Radio,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -22,7 +25,7 @@ import {
   X,
 } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AsciiOcean } from './components/AsciiOcean'
 import { HeroNotchFrame } from './components/HeroNotchFrame'
 import { AnimatedWordmark } from './components/motion/AnimatedWordmark'
@@ -48,16 +51,17 @@ import { ProjectGridPreview } from './components/ProjectGridPreview'
 import {
   APP_META,
   CHANGELOG_ENTRIES,
-  CODE_TABS,
   FAQS,
   KEYBOARD_SHORTCUTS,
   LINKS,
   MARQUEE_ROW_ONE,
   MARQUEE_ROW_TWO,
   SHOWCASE_STATES,
+  buildCodeTabs,
   type CodeTabId,
   type ShowcaseState,
 } from './data/kramaData'
+import { useLatestRelease } from './hooks/useLatestRelease'
 import { playTick } from './lib/sound'
 
 function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -88,20 +92,33 @@ function InlineCodeText({ text }: { text: string }) {
   )
 }
 
-const HERO_TAGLINES = [
-  'v1.4.0 · Quiet Mode & Focus sync',
-  'Native CoreAudio Volume HUD · 120 fps',
-  'Custom Rows × Columns project grid · ⌃⌥G',
-  'Universal Now Playing · MediaRemoteAdapter',
-  'Pure Swift & AppKit · 100% on-device · MIT',
-]
-
 const FEATURE_CELLS = [
+  {
+    icon: Radio,
+    tint: 'text-[#007492] dark:text-[#53eafd]',
+    badge: 'v1.5',
+    title: 'Zero-lag AirDrop & File Shelf',
+    desc: 'Drag any file, folder, or web image near the notch to reveal dual AirDrop | File Shelf zones with pre-warmed native sharing and instant O(1) drag-out.',
+  },
+  {
+    icon: Monitor,
+    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
+    badge: 'v1.5',
+    title: 'Multi-display & full-screen hide',
+    desc: 'Runs across all connected monitors, Follow Cursor, or any pinned display — hiding automatically per-screen during full-screen videos.',
+  },
+  {
+    icon: RefreshCw,
+    tint: 'text-[#008138] dark:text-[#05df72]',
+    badge: 'v1.5',
+    title: 'Automatic update alerts',
+    desc: 'Zero-quota ETag checks pop an interactive Dynamic Island HUD, native Update Alert window, and Menu Bar badge — swapping in place cleanly.',
+  },
   {
     icon: Layers,
     tint: 'text-[#1447e6] dark:text-[#90c5ff]',
     title: 'Bezel-matched 120 fps surface',
-    desc: 'Measures your real physical NSScreen notch with smooth concave shoulders, 34 pt live ears, full H/V resizing (360–760 × 320–860 pt), and Quiet Mode.',
+    desc: 'Measures your real physical NSScreen notch with concave shoulders, 34 pt live ears, full H/V resizing (360–760 × 320–860 pt), and Quiet Mode.',
   },
   {
     icon: Volume2,
@@ -146,7 +163,7 @@ const PRIVACY_CELLS = [
     icon: WifiOff,
     tint: 'text-[#1447e6] dark:text-[#90c5ff]',
     title: 'Strict Offline Mode',
-    desc: 'The only optional network call is a once-daily GitHub Releases check. Flip Strict Offline Mode in Settings to cut off network access completely.',
+    desc: 'The only optional network call is a lightweight ETag check against GitHub Releases. Flip Strict Offline Mode in Settings to cut off network access completely.',
   },
   {
     icon: HardDrive,
@@ -169,17 +186,15 @@ const PRIVACY_CELLS = [
   {
     icon: Cpu,
     tint: 'text-[#c20039] dark:text-[#ffa2ae]',
-    title: 'Zero third-party dependencies',
-    desc: 'Pure Swift, SwiftUI, AppKit, and CoreAudio with no CocoaPods, no third-party SPM libraries, and full auditable MIT source code on GitHub.',
+    title: '~0.8% idle CPU · zero dependencies',
+    desc: 'Pure Swift, SwiftUI, AppKit, and CoreAudio with off-main-thread watchers, zero pasteboard IPC on mouse moves, and zero third-party packages.',
   },
 ]
-
-const INSTALL_CMD =
-  'curl -fL "https://github.com/Seavik2142/KramaIsland/raw/main/dist/KramaIsland.dmg" -o ~/Downloads/KramaIsland.dmg && open ~/Downloads/KramaIsland.dmg'
 
 const SHORTCUTS_JSON = `echo '{"title":"Build Complete","subtitle":"main · 12s","symbol":"hammer.fill","progress":1,"seconds":5}' > ~/Library/Application\\ Support/KramaIsland/activity.json`
 
 function LandingContent() {
+  const release = useLatestRelease()
   const [darkMode, setDarkMode] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -187,6 +202,25 @@ function LandingContent() {
   const [selectedCodeTab, setSelectedCodeTab] = useState<CodeTabId>('dmg')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [headerScrolled, setHeaderScrolled] = useState(false)
+
+  const heroTaglines = useMemo(
+    () => [
+      `${release.tag} · AirDrop, Multi-Display & Auto-Updates`,
+      'Zero-lag magnetic AirDrop & File Shelf drop zones',
+      'Multi-display + automatic full-screen video hiding',
+      'Native CoreAudio Volume HUD · 120 fps',
+      'Custom Rows × Columns project grid · ⌃⌥G',
+      'Pure Swift & AppKit · 100% on-device · MIT',
+    ],
+    [release.tag],
+  )
+
+  const codeTabs = useMemo(
+    () => buildCodeTabs(release.version, release.dmgUrl),
+    [release.version, release.dmgUrl],
+  )
+
+  const installCmd = `curl -fL "${release.dmgUrl}" -o ~/Downloads/KramaIsland.dmg && open ~/Downloads/KramaIsland.dmg`
 
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (latest) => {
@@ -252,7 +286,7 @@ function LandingContent() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [toggleTheme])
 
-  const activeCode = CODE_TABS.find((t) => t.id === selectedCodeTab) ?? CODE_TABS[0]
+  const activeCode = codeTabs.find((t) => t.id === selectedCodeTab) ?? codeTabs[0]
 
   const copyWithFeedback = async (id: string, text: string) => {
     await navigator.clipboard.writeText(text)
@@ -299,6 +333,9 @@ function LandingContent() {
             <span className="font-bold text-[#006ee8]">
               Krama<span className="font-mono font-medium text-[var(--ink)]">[Island]</span>
             </span>
+            <span className="hidden rounded-full border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--muted)] sm:inline">
+              {release.tag}
+            </span>
           </a>
 
           {/* Nav Links */}
@@ -306,6 +343,7 @@ function LandingContent() {
             {[
               { href: '#how-it-works', label: 'How it works' },
               { href: '#features', label: 'Features' },
+              { href: '#release-notes', label: "What's new" },
               { href: '#install', label: 'Install' },
               { href: '#questions', label: 'FAQ' },
             ].map((link) => (
@@ -343,11 +381,11 @@ function LandingContent() {
             </button>
 
             <a
-              href={LINKS.dmg}
+              href={release.dmgUrl}
               onClick={() => playTick(soundEnabled, 'confirm')}
               className="krama-pill-btn hidden sm:inline-flex"
             >
-              Download
+              Download {release.tag}
             </a>
 
             <button
@@ -378,6 +416,7 @@ function LandingContent() {
                 {[
                   { href: '#how-it-works', label: 'How it works' },
                   { href: '#features', label: 'Features' },
+                  { href: '#release-notes', label: "What's new" },
                   { href: '#install', label: 'Install' },
                   { href: '#questions', label: 'FAQ' },
                 ].map((link) => (
@@ -390,8 +429,8 @@ function LandingContent() {
                     {link.label}
                   </a>
                 ))}
-                <a href={LINKS.dmg} className="krama-btn-primary mt-2 w-full">
-                  Download KramaIsland.dmg
+                <a href={release.dmgUrl} className="krama-btn-primary mt-2 w-full">
+                  Download KramaIsland {release.tag}
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
@@ -415,7 +454,7 @@ function LandingContent() {
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#006ee8]" />
                 <TextSwap
-                  items={HERO_TAGLINES}
+                  items={heroTaglines}
                   intervalSec={3}
                   className="font-mono text-xs text-[var(--muted)]"
                 />
@@ -439,11 +478,11 @@ function LandingContent() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.14, ease: EASE_SETTLE }}
-                className="mx-auto mt-4 max-w-[34rem] text-sm leading-[22px] text-[var(--muted)] sm:text-[15px]"
+                className="mx-auto mt-4 max-w-[36rem] text-sm leading-[22px] text-[var(--muted)] sm:text-[15px]"
               >
-                Media, CoreAudio volume, custom <code className="text-[13px]">R×C</code> window
-                tiling, notifications, clipboard &amp;{' '}
-                <code className="text-[13px]">⌥ Space</code> launcher — pure Swift, 100% on-device.
+                Zero-lag AirDrop, multi-display support, full-screen video auto-hide, CoreAudio
+                volume, custom <code className="text-[13px]">R×C</code> window tiling,
+                notifications &amp; automatic updates — pure Swift, 100% on-device.
               </motion.p>
             </div>
 
@@ -455,17 +494,20 @@ function LandingContent() {
               className="rule-b flex flex-wrap items-center justify-center gap-2.5 px-4 pb-9 sm:pb-11"
             >
               <a
-                href={LINKS.dmg}
+                href={release.dmgUrl}
                 onClick={() => playTick(soundEnabled, 'confirm')}
                 className="krama-btn-primary group"
               >
                 Download KramaIsland.dmg
+                <span className="rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                  {release.tag} · {release.dmgSizeLabel}
+                </span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
               <button
                 type="button"
-                onClick={() => void copyWithFeedback('hero-install', INSTALL_CMD)}
+                onClick={() => void copyWithFeedback('hero-install', installCmd)}
                 className="krama-btn-secondary"
               >
                 <IconSwap activeKey={copiedId === 'hero-install' ? 'copied' : 'idle'}>
@@ -480,9 +522,7 @@ function LandingContent() {
                 </span>
                 {copiedId !== 'hero-install' && (
                   <span className="ml-1 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted)]">
-                    <span className="rounded bg-[var(--fill)] px-1 py-0.5">
-                      v{APP_META.version}
-                    </span>
+                    <span className="rounded bg-[var(--fill)] px-1 py-0.5">{release.tag}</span>
                     <span className="rounded bg-[var(--fill)] px-1 py-0.5">MIT</span>
                   </span>
                 )}
@@ -629,23 +669,23 @@ function LandingContent() {
                 {
                   num: '#1',
                   title: 'Download KramaIsland.dmg',
-                  spec: 'KramaIsland.dmg  ·  once',
-                  body: 'Drag KramaIsland into Applications and confirm Gatekeeper once in System Settings ▸ Privacy & Security, or clear quarantine with one xattr command.',
-                  meta: 'v1.4.0  ·  macOS 13+ Apple Silicon  ·  MIT License',
+                  spec: `KramaIsland.dmg  ·  ${release.tag}  ·  ${release.dmgSizeLabel}`,
+                  body: 'Drag KramaIsland into Applications and confirm Gatekeeper once in System Settings ▸ Privacy & Security, or clear quarantine with one xattr command. Future updates alert and install in place.',
+                  meta: `${release.tag}  ·  macOS 13+ Apple Silicon  ·  Auto-Updates via GitHub Releases`,
                 },
                 {
                   num: '#2',
                   title: 'Enable only the permissions you want',
                   spec: 'Settings ▸ Privacy  ·  on-demand',
-                  body: 'Grant Accessibility for CoreAudio Volume HUD and window tiling, or Full Disk Access for read-only Notification Center mirroring. Everything stays local.',
+                  body: 'Grant Accessibility for CoreAudio Volume HUD, native notification banner takeover, and window tiling, or Full Disk Access for read-only Notification Center mirroring. Everything stays local.',
                   meta: 'Accessibility  ·  Full Disk Access  ·  Calendar  ·  Camera  ·  Bluetooth',
                 },
                 {
                   num: '#3',
-                  title: 'Hover, scrub, tile, or press ⌥ Space',
-                  spec: '120 fps NSPanel  ·  zero resize lag',
-                  body: 'Glide over the notch for instant status, tap hardware volume keys to replace macOS’s overlay, or hit ⌃⌥G to snap open windows into your custom R×C grid.',
-                  meta: '⌥ Space Launcher  ·  ⌃⌥G Project Grid  ·  Quiet Mode  ·  Shortcuts JSON',
+                  title: 'Hover, drag to AirDrop, tile, or press ⌥ Space',
+                  spec: 'Multi-display 120 fps NSPanel  ·  ~0.8% idle CPU',
+                  body: 'Drag any file near the notch to AirDrop instantly, play full-screen video while the island hides automatically on that screen, or hit ⌃⌥G to snap open windows into your custom R×C grid.',
+                  meta: 'AirDrop Drop Zone  ·  All Displays  ·  ⌃⌥G Project Grid  ·  Auto-Update Alerts',
                 },
               ].map((step) => (
                 <RevealItem
@@ -668,12 +708,14 @@ function LandingContent() {
             </RevealGroup>
           </section>
 
-          {/* ================= 5. FEATURES (3×2 SWISS HAIRLINE GRID) ================= */}
+          {/* ================= 5. FEATURES (3×3 SWISS HAIRLINE GRID) ================= */}
           <section id="features" className="scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
               <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
                 Everything your notch needs{' '}
-                <sup className="font-mono text-xs font-normal text-[var(--muted)]">(6)</sup>
+                <sup className="font-mono text-xs font-normal text-[var(--muted)]">
+                  ({FEATURE_CELLS.length})
+                </sup>
               </h2>
             </Reveal>
 
@@ -683,7 +725,7 @@ function LandingContent() {
                   key={item.title}
                   className={`${
                     idx % 3 !== 2 ? 'md:border-r md:border-[var(--rule)]' : ''
-                  } ${idx < 3 ? 'border-b border-[var(--rule)]' : idx < 5 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
+                  } ${idx < 6 ? 'border-b border-[var(--rule)]' : idx < 8 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
                 >
                   <SpotlightCell className="h-full p-6 sm:p-7">
                     <div className="flex items-center gap-2">
@@ -691,11 +733,63 @@ function LandingContent() {
                         className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-115 ${item.tint}`}
                       />
                       <h3 className="text-[15px] font-medium text-[var(--ink)]">{item.title}</h3>
+                      {'badge' in item && item.badge && (
+                        <span className="ml-auto rounded-full bg-[#006ee8]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#006ee8] dark:bg-[#90c5ff]/15 dark:text-[#90c5ff]">
+                          {item.badge}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-2.5 text-[13.5px] leading-[21px] text-[var(--muted)]">
                       {item.desc}
                     </p>
                   </SpotlightCell>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </section>
+
+          {/* ================= 5B. LIVE GITHUB RELEASE HIGHLIGHTS ================= */}
+          <section id="release-notes" className="scroll-mt-[60px]">
+            <Reveal className="rule-b flex flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-[24px] leading-[30px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[26px]">
+                    What’s new in {release.tag}
+                  </h2>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#006ee8] dark:text-[#90c5ff]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#05df72]" />
+                    {release.isLive ? 'Live from GitHub Releases' : 'Latest Release'}
+                  </span>
+                </div>
+                <p className="mt-1 font-mono text-xs text-[var(--muted)]">
+                  Released {release.publishedDate} · {release.dmgSizeLabel} signed DMG · existing
+                  users receive an automatic in-app update alert
+                </p>
+              </div>
+              <a
+                href={release.releaseUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => playTick(soundEnabled)}
+                className="krama-btn-secondary h-9 text-xs"
+              >
+                Release {release.tag} on GitHub
+                <ExternalLink className="h-3.5 w-3.5 text-[var(--muted)]" />
+              </a>
+            </Reveal>
+
+            <RevealGroup className="rule-b divide-y divide-[var(--rule)] bg-[var(--surface)]/45">
+              {release.highlights.map((item, idx) => (
+                <RevealItem
+                  key={`${release.tag}-${idx}`}
+                  className="flex items-start gap-3 px-5 py-3.5 text-sm leading-relaxed text-[var(--ink-soft)] sm:px-8"
+                >
+                  <span className="mt-0.5 rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--muted)] tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <span>
+                    <InlineCodeText text={item} />
+                  </span>
                 </RevealItem>
               ))}
             </RevealGroup>
@@ -852,22 +946,23 @@ function LandingContent() {
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="text-2xl font-medium tracking-tight text-[var(--ink)]">
-                      v{APP_META.version}
+                      {release.tag}
                     </span>
                     <span className="font-mono text-xs text-[var(--muted)]">
-                      Apple Silicon · MIT
+                      {release.dmgSizeLabel} · Apple Silicon · MIT
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs text-[var(--muted)]">
-                    Ready-to-run signed app bundle with in-place GitHub Releases auto-updater.
+                    Ready-to-run signed app bundle with automatic ETag update alerts &amp; 1-click
+                    in-place updates.
                   </p>
 
                   <div className="mt-6 space-y-2.5 text-xs">
                     {[
                       { k: 'Architecture', v: 'Apple Silicon' },
-                      { k: 'Auto-updates', v: 'Signed in-place' },
+                      { k: 'Auto-updates', v: 'Alert HUD + 1-click' },
+                      { k: 'AirDrop & Displays', v: 'Included' },
                       { k: 'Telemetry', v: 'None' },
-                      { k: 'Quiet Mode', v: 'v1.4.0 included' },
                     ].map((row) => (
                       <div key={row.k} className="flex items-baseline">
                         <span className="text-[var(--muted)]">{row.k}</span>
@@ -878,9 +973,9 @@ function LandingContent() {
                   </div>
 
                   <div className="mt-4 space-y-1 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--muted)]">
-                    {CHANGELOG_ENTRIES.map((c) => (
+                    {CHANGELOG_ENTRIES.map((c, idx) => (
                       <div key={c.version} className="flex justify-between">
-                        <span>v{c.version}</span>
+                        <span>{idx === 0 ? release.tag : `v${c.version}`}</span>
                         <span>{c.tag}</span>
                       </div>
                     ))}
@@ -888,11 +983,11 @@ function LandingContent() {
                 </div>
 
                 <a
-                  href={LINKS.dmg}
+                  href={release.dmgUrl}
                   onClick={() => playTick(soundEnabled, 'confirm')}
                   className="krama-btn-primary mt-8 min-h-[44px] w-full"
                 >
-                  Download KramaIsland.dmg
+                  Download KramaIsland {release.tag}
                 </a>
               </RevealItem>
 
@@ -951,7 +1046,7 @@ function LandingContent() {
             <Reveal className="rule-b bg-[var(--surface)] px-5 py-5 sm:px-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1">
-                  {CODE_TABS.map((tab) => {
+                  {codeTabs.map((tab) => {
                     const selected = selectedCodeTab === tab.id
                     return (
                       <button
@@ -1092,11 +1187,11 @@ function LandingContent() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               <a
-                href={LINKS.dmg}
+                href={release.dmgUrl}
                 onClick={() => playTick(soundEnabled, 'confirm')}
                 className="krama-btn-primary group"
               >
-                Download KramaIsland.dmg
+                Download KramaIsland {release.tag}
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
               <a
@@ -1242,7 +1337,7 @@ function LandingContent() {
                 VERSION
               </div>
               <div className="mt-2.5 text-sm text-[var(--ink-soft)]">
-                v{APP_META.version} · 2026-11-12
+                {release.tag} · {release.publishedDate}
               </div>
             </div>
             <div className="p-5 sm:p-6">
@@ -1274,8 +1369,8 @@ function LandingContent() {
               >
                 github.com/Seavik2142/KramaIsland
               </a>
-              <a href={LINKS.dmg} className="editorial-link hover:text-[var(--ink)]">
-                KramaIsland.dmg
+              <a href={release.dmgUrl} className="editorial-link hover:text-[var(--ink)]">
+                KramaIsland.dmg ({release.tag})
               </a>
               <a
                 href={LINKS.issues}
@@ -1348,7 +1443,7 @@ function LandingContent() {
               >
                 <GitHubIcon className="h-4 w-4" />
               </a>
-              <a href={LINKS.dmg} aria-label="Download DMG" className="hover:text-[var(--ink)]">
+              <a href={release.dmgUrl} aria-label="Download DMG" className="hover:text-[var(--ink)]">
                 <Download className="h-4 w-4" />
               </a>
             </div>
