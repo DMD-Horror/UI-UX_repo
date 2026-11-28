@@ -162,18 +162,17 @@ export function AnimatedCurvedArrow({ delay = 0.45 }: { delay?: number }) {
 /* -------------------------------------------------------------------------- */
 const textSwapTransition: Transition = {
   type: 'spring',
-  visualDuration: 0.35,
+  visualDuration: 0.24,
   bounce: 0,
 }
 
 const textSwapVariants: Variants = {
-  initial: { y: '-0.35em', opacity: 0, filter: 'blur(3px)' },
-  animate: { y: '0em', opacity: 1, filter: 'blur(0px)' },
+  initial: { y: '-0.25em', opacity: 0 },
+  animate: { y: '0em', opacity: 1 },
   exit: {
-    y: '0.35em',
+    y: '0.25em',
     opacity: 0,
-    filter: 'blur(3px)',
-    transition: { duration: 0.18, ease: 'easeOut' },
+    transition: { duration: 0.14, ease: 'easeOut' },
   },
 }
 

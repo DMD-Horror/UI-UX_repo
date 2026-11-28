@@ -205,12 +205,12 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · AirDrop, Multi-Display & Auto-Updates`,
-      'Zero-lag magnetic AirDrop & File Shelf drop zones',
-      'Multi-display + automatic full-screen video hiding',
+      `${release.tag} · AirDrop & Multi-Display`,
+      'Per-display Dynamic Island sizing',
+      'Auto full-screen video hiding',
       'Native CoreAudio Volume HUD · 120 fps',
-      'Custom Rows × Columns project grid · ⌃⌥G',
-      'Pure Swift & AppKit · 100% on-device · MIT',
+      'Custom R×C project grid · ⌃⌥G',
+      'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],
   )
@@ -450,13 +450,13 @@ function LandingContent() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.36, ease: EASE_SETTLE }}
-                className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 sm:px-3"
+                className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#006ee8]" />
                 <TextSwap
                   items={heroTaglines}
-                  intervalSec={3}
-                  className="font-mono text-[11px] text-[var(--muted)] sm:text-xs"
+                  intervalSec={3.4}
+                  className="font-mono text-[11px] font-medium text-[var(--ink-soft)] sm:text-xs"
                 />
               </motion.div>
 
@@ -498,7 +498,8 @@ function LandingContent() {
                 onClick={() => playTick(soundEnabled, 'confirm')}
                 className="krama-btn-primary group w-full sm:w-auto"
               >
-                <span>Download KramaIsland.dmg</span>
+                <span className="sm:hidden">Download for Mac</span>
+                <span className="hidden sm:inline">Download KramaIsland.dmg</span>
                 <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal">
                   {release.tag} · {release.dmgSizeLabel}
                 </span>

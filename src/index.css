@@ -96,261 +96,297 @@
   }
 }
 
-.font-mono {
-  font-family: var(--font-mono);
-}
+/* Keep all custom component classes inside @layer components so Tailwind v4 utility classes
+   (e.g. `hidden sm:inline-flex`, `w-full`, `min-h-[44px]`) always take precedence cleanly. */
+@layer components {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
 
-.font-serif-accent {
-  font-family: var(--font-serif-accent);
-}
+  .font-serif-accent {
+    font-family: var(--font-serif-accent);
+  }
 
-.font-hand {
-  font-family: var(--font-hand);
-}
+  .font-hand {
+    font-family: var(--font-hand);
+  }
 
-/* Signature khqrpay.dev outer 12px dot-matrix canvas */
-.sheet-dots {
-  background-color: var(--paper);
-}
-
-@media (min-width: 768px) {
+  /* Signature khqrpay.dev outer 12px dot-matrix canvas */
   .sheet-dots {
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--ink) 6%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 12px 12px;
-    background-position: top center;
+    background-color: var(--paper);
   }
-}
 
-/* Centered 1024px paper sheet with continuous vertical 1px rails on sm+ */
-.sheet-frame {
-  width: 100%;
-  min-width: 0;
-  max-width: 1024px;
-  margin-inline: auto;
-  background-color: var(--paper);
-  border-inline: 0;
-}
+  @media (min-width: 768px) {
+    .sheet-dots {
+      background-image: radial-gradient(
+        color-mix(in oklab, var(--ink) 6%, transparent) 1px,
+        transparent 0
+      );
+      background-size: 12px 12px;
+      background-position: top center;
+    }
+  }
 
-@media (min-width: 640px) {
+  /* Centered 1024px paper sheet with continuous vertical 1px rails on sm+ */
   .sheet-frame {
-    border-inline: 1px solid var(--rule);
+    width: 100%;
+    min-width: 0;
+    max-width: 1024px;
+    margin-inline: auto;
+    background-color: var(--paper);
+    border-inline: 0;
   }
-}
 
-/* Touch-friendly horizontal scroll strip with hidden scrollbar */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+  @media (min-width: 640px) {
+    .sheet-frame {
+      border-inline: 1px solid var(--rule);
+    }
+  }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+  /* Touch-friendly horizontal scroll strip with hidden scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 
-.rule-b {
-  border-bottom: 1px solid var(--rule);
-}
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 
-.rule-t {
-  border-top: 1px solid var(--rule);
-}
+  .rule-b {
+    border-bottom: 1px solid var(--rule);
+  }
 
-/* Signature 45-degree diagonal hatched section divider band */
-.hatch-band {
-  height: 20px;
-  width: 100%;
-  border-bottom: 1px solid var(--rule);
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0,
-    transparent 6px,
-    color-mix(in oklab, var(--ink) 6%, transparent) 6px,
-    color-mix(in oklab, var(--ink) 6%, transparent) 7px
-  );
-}
+  .rule-t {
+    border-top: 1px solid var(--rule);
+  }
 
-/* Tactile glossy-bevel Primary CTA (exact khqrpay.dev .khqr-button-primary) */
-.krama-btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 1rem;
-  border-radius: 8px;
-  background-color: var(--brand-blue);
-  border: 1px solid var(--brand-blue-hover);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 140ms ease,
-    transform 100ms ease,
-    box-shadow 140ms ease;
-}
+  /* Signature 45-degree diagonal hatched section divider band */
+  .hatch-band {
+    height: 20px;
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 6px,
+      color-mix(in oklab, var(--ink) 6%, transparent) 6px,
+      color-mix(in oklab, var(--ink) 6%, transparent) 7px
+    );
+  }
 
-.krama-btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 7px;
-  pointer-events: none;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-}
+  /* Tactile glossy-bevel Primary CTA */
+  .krama-btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    background-color: var(--brand-blue);
+    border: 1px solid var(--brand-blue-hover);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      transform 100ms ease,
+      box-shadow 140ms ease;
+  }
 
-.krama-btn-primary:hover {
-  background-color: var(--brand-blue-hover);
-}
+  @media (min-width: 640px) {
+    .krama-btn-primary {
+      min-height: 40px;
+      padding: 0 1rem;
+      font-size: 14px;
+    }
+  }
 
-.krama-btn-primary:active {
-  transform: translateY(1px);
-}
+  .krama-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 7px;
+    pointer-events: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  }
 
-.dark .krama-btn-primary {
-  border-color: var(--brand-blue);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
+  .krama-btn-primary:hover {
+    background-color: var(--brand-blue-hover);
+  }
 
-/* Tactile Secondary CTA (exact khqrpay.dev .khqr-button-secondary) */
-.krama-btn-secondary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 1rem;
-  border-radius: 8px;
-  background-color: var(--paper);
-  border: 1px solid var(--edge);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.06);
-  transition:
-    background-color 140ms ease,
-    transform 100ms ease,
-    border-color 140ms ease;
-}
+  .krama-btn-primary:active {
+    transform: translateY(1px);
+  }
 
-.krama-btn-secondary:hover {
-  background-color: var(--surface);
-}
+  .dark .krama-btn-primary {
+    border-color: var(--brand-blue);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
 
-.krama-btn-secondary:active {
-  transform: translateY(1px);
-}
+  /* Tactile Secondary CTA */
+  .krama-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    background-color: var(--paper);
+    border: 1px solid var(--edge);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+    transition:
+      background-color 140ms ease,
+      transform 100ms ease,
+      border-color 140ms ease;
+  }
 
-.dark .krama-btn-secondary {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -2px 0 color-mix(in oklab, var(--edge) 70%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.35);
-}
+  @media (min-width: 640px) {
+    .krama-btn-secondary {
+      min-height: 40px;
+      padding: 0 1rem;
+      font-size: 14px;
+    }
+  }
 
-/* Header pill CTA button */
-.krama-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 9999px;
-  background-color: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  box-shadow:
-    0 0 0 1px var(--edge),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(0, 0, 0, 0.06);
-  transition: background-color 140ms ease;
-}
+  .krama-btn-secondary:hover {
+    background-color: var(--surface);
+  }
 
-.krama-pill-btn:hover {
-  background-color: var(--fill);
-}
+  .krama-btn-secondary:active {
+    transform: translateY(1px);
+  }
 
-.dark .krama-pill-btn {
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
+  .dark .krama-btn-secondary {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -2px 0 color-mix(in oklab, var(--edge) 70%, transparent),
+      0 1px 2px rgba(0, 0, 0, 0.35);
+  }
 
-/* Subtle editorial link underline */
-.editorial-link {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
-  transition: text-decoration-color 140ms ease, color 140ms ease;
-}
+  /* Header pill CTA button */
+  .krama-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow:
+      0 0 0 1px var(--edge),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: background-color 140ms ease;
+  }
 
-.editorial-link:hover {
-  text-decoration-color: currentColor;
-}
+  .krama-pill-btn:hover {
+    background-color: var(--fill);
+  }
 
-/* Hero dashboard/product showcase bezel */
-.hero-stage {
-  border-radius: 16px;
-  background-color: var(--surface);
-  padding: 6px;
-  box-shadow:
-    0 0 0 1px var(--rule),
-    0 30px 60px -24px rgba(0, 0, 0, 0.22);
-}
+  .dark .krama-pill-btn {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
 
-.dark .hero-stage {
-  box-shadow:
-    0 0 0 1px var(--rule),
-    0 30px 60px -24px rgba(0, 0, 0, 0.72);
-}
+  /* Subtle editorial link underline */
+  .editorial-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+    transition: text-decoration-color 140ms ease, color 140ms ease;
+  }
 
-/* Dotted ledger leader */
-.dotted-leader {
-  flex: 1;
-  min-width: 12px;
-  border-bottom: 1px dotted color-mix(in oklab, var(--muted) 45%, transparent);
-  margin: 0 8px;
-  transform: translateY(-4px);
-}
+  .editorial-link:hover {
+    text-decoration-color: currentColor;
+  }
 
-@media (min-width: 640px) {
+  /* Hero dashboard/product showcase bezel */
+  .hero-stage {
+    border-radius: 16px;
+    background-color: var(--surface);
+    padding: 6px;
+    box-shadow:
+      0 0 0 1px var(--rule),
+      0 30px 60px -24px rgba(0, 0, 0, 0.22);
+  }
+
+  .dark .hero-stage {
+    box-shadow:
+      0 0 0 1px var(--rule),
+      0 30px 60px -24px rgba(0, 0, 0, 0.72);
+  }
+
+  /* Dotted ledger leader */
   .dotted-leader {
-    min-width: 24px;
-    margin: 0 10px;
+    flex: 1;
+    min-width: 12px;
+    border-bottom: 1px dotted color-mix(in oklab, var(--muted) 45%, transparent);
+    margin: 0 8px;
+    transform: translateY(-4px);
   }
-}
 
-/* Infinite 2-row marquee */
-.marquee-mask {
-  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
+  @media (min-width: 640px) {
+    .dotted-leader {
+      min-width: 24px;
+      margin: 0 10px;
+    }
+  }
+
+  /* Infinite 2-row marquee */
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+
+  /* Footer pixel typography system */
+  .footer-type {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-type code,
+  .footer-type .font-mono {
+    font-family: var(--font-pixel);
+  }
 }
 
 @keyframes marquee-left {
@@ -389,17 +425,6 @@
   .animate-marquee-right {
     animation: none;
   }
-}
-
-/* Footer pixel typography system */
-.footer-type {
-  font-family: var(--font-pixel);
-  letter-spacing: 0.02em;
-}
-
-.footer-type code,
-.footer-type .font-mono {
-  font-family: var(--font-pixel);
 }
 
 /* chanhdai.com View Transition Circle-Blur Theme Toggle Effect */
