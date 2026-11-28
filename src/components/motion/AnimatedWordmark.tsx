@@ -91,17 +91,20 @@ export function AnimatedWordmark({ soundEnabled }: AnimatedWordmarkProps) {
       onMouseLeave={() => setIsPointerInside(false)}
     >
       {/* Subtle architectural dimension header that brightens on hover */}
-      <div className="mb-2 flex items-center justify-between px-1 font-mono text-[10px] text-[var(--muted)]/60 transition-opacity duration-300 group-hover:text-[var(--muted)]">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[9.5px] text-[var(--muted)]/60 transition-opacity duration-300 group-hover:text-[var(--muted)] sm:text-[10px]">
         <span>1024 × 156 · PIXEL WORDMARK</span>
-        <span>
+        <span className="hidden sm:inline">
           {pulseCount > 0 ? `CLICKED ×${pulseCount} · ` : ''}MOVE CURSOR · CLICK FOR METAL CLICK
+        </span>
+        <span className="sm:hidden">
+          {pulseCount > 0 ? `TAPPED ×${pulseCount}` : 'TAP FOR SOUND'}
         </span>
       </div>
 
       <motion.svg
         ref={svgRef}
         viewBox="0 0 1000 156"
-        className="w-full cursor-pointer overflow-visible touch-manipulation"
+        className="block h-auto w-full cursor-pointer overflow-hidden touch-manipulation"
         role="img"
         aria-label="KramaIsland interactive wordmark"
         whileTap={{ y: 4, scale: 0.992 }}

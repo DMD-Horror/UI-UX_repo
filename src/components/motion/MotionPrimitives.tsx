@@ -200,11 +200,14 @@ export function TextSwap({
   }, [inView, reduced, intervalSec, items.length])
 
   return (
-    <div ref={ref} className="inline-flex min-h-[1.5em] items-center justify-center overflow-hidden">
+    <div
+      ref={ref}
+      className="inline-flex min-h-[1.5em] max-w-full items-center justify-center overflow-hidden text-center"
+    >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={index}
-          className={`inline-block ${className}`}
+          className={`inline-block max-w-full truncate ${className}`}
           variants={textSwapVariants}
           initial="initial"
           animate="animate"
@@ -420,7 +423,7 @@ export function ScrollToTop({ onTrigger }: { onTrigger?: () => void }) {
       whileHover={{ opacity: 1, scale: 1.06 }}
       whileTap={{ scale: 0.92 }}
       transition={SPRING_SNAPPY}
-      className={`fixed right-4 bottom-5 z-50 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--edge)] bg-[var(--paper)]/90 text-[var(--ink)] shadow-sm backdrop-blur-md lg:right-7 ${
+      className={`fixed right-3 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--edge)] bg-[var(--paper)]/90 text-[var(--ink)] shadow-sm backdrop-blur-md sm:right-4 sm:h-9 sm:w-9 lg:right-7 ${
         visible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
     >

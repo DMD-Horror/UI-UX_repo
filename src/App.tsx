@@ -80,7 +80,7 @@ function InlineCodeText({ text }: { text: string }) {
         part.startsWith('`') && part.endsWith('`') ? (
           <code
             key={idx}
-            className="rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[12.5px] text-[var(--ink)]"
+            className="rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[12px] break-words [overflow-wrap:anywhere] text-[var(--ink)] sm:text-[12.5px]"
           >
             {part.slice(1, -1)}
           </code>
@@ -312,7 +312,7 @@ function LandingContent() {
     <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)]">
       {/* STICKY HEADER with chanhdai.com ScrollProgressBar + Scroll-aware shadow */}
       <header
-        className={`sticky top-0 z-50 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--paper)_86%,transparent)] px-2 backdrop-blur-md transition-shadow duration-200 ${
+        className={`sticky top-0 z-50 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--paper)_86%,transparent)] px-0 backdrop-blur-md transition-shadow duration-200 sm:px-2 ${
           headerScrolled ? 'shadow-[0_1px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]' : ''
         }`}
       >
@@ -440,23 +440,23 @@ function LandingContent() {
       </header>
 
       {/* MAIN DOT-MATRIX CANVAS WITH CENTERED 1024px ARCHITECTURAL SHEET */}
-      <main className="sheet-dots flex w-full flex-1 flex-col overflow-x-clip px-2">
+      <main className="sheet-dots flex w-full flex-1 flex-col overflow-x-clip px-0 sm:px-2">
         <div className="sheet-frame relative">
           {/* ================= 1. HERO SECTION (Choreographed Entrance Flow) ================= */}
           <section className="relative">
-            <div className="px-4 pt-11 pb-6 text-center sm:pt-15">
+            <div className="px-4 pt-9 pb-6 text-center sm:pt-15">
               {/* chanhdai.com TextSwap live rotating capability pill */}
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.36, ease: EASE_SETTLE }}
-                className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1"
+                className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 sm:px-3"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#006ee8]" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#006ee8]" />
                 <TextSwap
                   items={heroTaglines}
                   intervalSec={3}
-                  className="font-mono text-xs text-[var(--muted)]"
+                  className="font-mono text-[11px] text-[var(--muted)] sm:text-xs"
                 />
               </motion.div>
 
@@ -464,7 +464,7 @@ function LandingContent() {
                 initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 0.48, delay: 0.06, ease: EASE_SETTLE }}
-                className="mx-auto max-w-[38rem] text-[1.95rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-[var(--ink)] sm:text-[2.6rem]"
+                className="mx-auto max-w-[38rem] text-[1.85rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-[var(--ink)] sm:text-[2.6rem]"
               >
                 Turn your notch into a
                 <br />
@@ -491,24 +491,24 @@ function LandingContent() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.44, delay: 0.2, ease: EASE_SETTLE }}
-              className="rule-b flex flex-wrap items-center justify-center gap-2.5 px-4 pb-9 sm:pb-11"
+              className="rule-b flex flex-col items-stretch justify-center gap-2.5 px-4 pb-8 sm:flex-row sm:flex-wrap sm:items-center sm:pb-11"
             >
               <a
                 href={release.dmgUrl}
                 onClick={() => playTick(soundEnabled, 'confirm')}
-                className="krama-btn-primary group"
+                className="krama-btn-primary group w-full sm:w-auto"
               >
-                Download KramaIsland.dmg
-                <span className="rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                <span>Download KramaIsland.dmg</span>
+                <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal">
                   {release.tag} · {release.dmgSizeLabel}
                 </span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
               <button
                 type="button"
                 onClick={() => void copyWithFeedback('hero-install', installCmd)}
-                className="krama-btn-secondary"
+                className="krama-btn-secondary w-full sm:w-auto"
               >
                 <IconSwap activeKey={copiedId === 'hero-install' ? 'copied' : 'idle'}>
                   {copiedId === 'hero-install' ? (
@@ -521,7 +521,7 @@ function LandingContent() {
                   {copiedId === 'hero-install' ? 'Copied install command' : 'Copy install command'}
                 </span>
                 {copiedId !== 'hero-install' && (
-                  <span className="ml-1 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted)]">
+                  <span className="ml-1 inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[var(--muted)]">
                     <span className="rounded bg-[var(--fill)] px-1 py-0.5">{release.tag}</span>
                     <span className="rounded bg-[var(--fill)] px-1 py-0.5">MIT</span>
                   </span>
@@ -534,7 +534,7 @@ function LandingContent() {
               initial={{ opacity: 0, y: 18, scale: 0.99 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.56, delay: 0.26, ease: EASE_SETTLE }}
-              className="relative px-4 pt-8 pb-6 sm:px-10 sm:pt-10"
+              className="relative px-3 pt-6 pb-6 sm:px-10 sm:pt-10"
             >
               <HeroNotchFrame
                 soundEnabled={soundEnabled}
@@ -609,7 +609,7 @@ function LandingContent() {
             </Reveal>
 
             {/* Dotted-Leader Ledger with Staggered Reveal */}
-            <RevealGroup className="mt-6 space-y-3 px-5 text-sm sm:px-10">
+            <RevealGroup className="mt-6 space-y-3 px-4 text-xs sm:px-10 sm:text-sm">
               {[
                 {
                   label: 'Frame rate on ProMotion displays (click-through NSPanel)',
@@ -618,10 +618,10 @@ function LandingContent() {
                 { label: 'Third-party dependencies, accounts, or telemetry', value: '0' },
                 { label: 'Open-source license, auditable on GitHub', value: 'MIT' },
               ].map((row) => (
-                <RevealItem key={row.label} className="flex items-baseline">
-                  <span className="text-[var(--ink-soft)]">{row.label}</span>
+                <RevealItem key={row.label} className="flex items-baseline gap-1">
+                  <span className="min-w-0 text-[var(--ink-soft)]">{row.label}</span>
                   <span className="dotted-leader" />
-                  <span className="font-mono font-medium tabular-nums text-[var(--ink)]">
+                  <span className="shrink-0 font-mono font-medium whitespace-nowrap tabular-nums text-[var(--ink)]">
                     {row.value}
                   </span>
                 </RevealItem>
@@ -750,18 +750,18 @@ function LandingContent() {
 
           {/* ================= 5B. LIVE GITHUB RELEASE HIGHLIGHTS ================= */}
           <section id="release-notes" className="scroll-mt-[60px]">
-            <Reveal className="rule-b flex flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-[24px] leading-[30px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[26px]">
+            <Reveal className="rule-b flex flex-col gap-3 px-4 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-8">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-[22px] leading-[28px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[26px] sm:leading-[30px]">
                     What’s new in {release.tag}
                   </h2>
                   <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#006ee8] dark:text-[#90c5ff]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#05df72]" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#05df72]" />
                     {release.isLive ? 'Live from GitHub Releases' : 'Latest Release'}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-xs text-[var(--muted)]">
+                <p className="mt-1 font-mono text-[11.5px] leading-relaxed text-[var(--muted)] sm:text-xs">
                   Released {release.publishedDate} · {release.dmgSizeLabel} signed DMG · existing
                   users receive an automatic in-app update alert
                 </p>
@@ -771,7 +771,7 @@ function LandingContent() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playTick(soundEnabled)}
-                className="krama-btn-secondary h-9 text-xs"
+                className="krama-btn-secondary h-9 w-full text-xs sm:w-auto"
               >
                 Release {release.tag} on GitHub
                 <ExternalLink className="h-3.5 w-3.5 text-[var(--muted)]" />
@@ -782,12 +782,12 @@ function LandingContent() {
               {release.highlights.map((item, idx) => (
                 <RevealItem
                   key={`${release.tag}-${idx}`}
-                  className="flex items-start gap-3 px-5 py-3.5 text-sm leading-relaxed text-[var(--ink-soft)] sm:px-8"
+                  className="flex min-w-0 items-start gap-2.5 px-4 py-3.5 text-[13.5px] leading-relaxed text-[var(--ink-soft)] sm:gap-3 sm:px-8 sm:text-sm"
                 >
-                  <span className="mt-0.5 rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--muted)] tabular-nums">
+                  <span className="mt-0.5 shrink-0 rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--muted)] tabular-nums">
                     0{idx + 1}
                   </span>
-                  <span>
+                  <span className="min-w-0 break-words">
                     <InlineCodeText text={item} />
                   </span>
                 </RevealItem>
@@ -833,7 +833,7 @@ function LandingContent() {
                 <ProjectGridPreview soundEnabled={soundEnabled} />
               </div>
 
-              <div className="p-6">
+              <div className="min-w-0 p-4 sm:p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-base font-medium text-[var(--ink)]">Keyboard shortcuts</h3>
@@ -847,10 +847,10 @@ function LandingContent() {
                   {KEYBOARD_SHORTCUTS.map((row) => (
                     <div
                       key={row.action}
-                      className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                      className="flex flex-col items-start justify-between gap-1.5 py-2.5 sm:flex-row sm:items-center sm:gap-2"
                     >
                       <span className="text-[var(--ink-soft)]">{row.action}</span>
-                      <span className="flex shrink-0 items-center gap-1">
+                      <span className="flex shrink-0 flex-wrap items-center gap-1">
                         {row.keys.map((k) => (
                           <kbd
                             key={k}
@@ -1043,9 +1043,9 @@ function LandingContent() {
             </RevealGroup>
 
             {/* Compact Tabbed CLI & Architecture Strip with layoutId Spring Indicator */}
-            <Reveal className="rule-b bg-[var(--surface)] px-5 py-5 sm:px-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1">
+            <Reveal className="rule-b min-w-0 bg-[var(--surface)] px-4 py-5 sm:px-8">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="no-scrollbar flex flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                   {codeTabs.map((tab) => {
                     const selected = selectedCodeTab === tab.id
                     return (
@@ -1056,7 +1056,7 @@ function LandingContent() {
                           playTick(soundEnabled)
                           setSelectedCodeTab(tab.id)
                         }}
-                        className={`relative rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                        className={`relative shrink-0 rounded-md px-2.5 py-1.5 font-mono text-xs whitespace-nowrap transition-colors sm:py-1 ${
                           selected
                             ? 'font-medium text-[var(--ink)]'
                             : 'text-[var(--muted)] hover:text-[var(--ink)]'
@@ -1078,7 +1078,7 @@ function LandingContent() {
                 <button
                   type="button"
                   onClick={() => void copyWithFeedback(`tab-${activeCode.id}`, activeCode.code)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] hover:bg-[var(--fill)]"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] hover:bg-[var(--fill)] sm:self-auto"
                 >
                   <IconSwap activeKey={copiedId === `tab-${activeCode.id}` ? 'ok' : 'copy'}>
                     {copiedId === `tab-${activeCode.id}` ? (
@@ -1091,9 +1091,9 @@ function LandingContent() {
                 </button>
               </div>
 
-              <div className="mt-3 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-                <div className="flex items-center justify-between border-b border-[var(--rule)] px-3.5 py-2 font-mono text-[11px] text-[var(--muted)]">
-                  <span>{activeCode.commandHint}</span>
+              <div className="mt-3 min-w-0 max-w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--rule)] px-3 py-2 font-mono text-[11px] text-[var(--muted)] sm:px-3.5">
+                  <span className="min-w-0 truncate">{activeCode.commandHint}</span>
                   <Code2 className="h-3.5 w-3.5 shrink-0" />
                 </div>
                 <AnimatePresence mode="wait" initial={false}>
@@ -1103,7 +1103,7 @@ function LandingContent() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.16, ease: EASE_SETTLE }}
-                    className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--ink)]"
+                    className="max-w-full overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-[var(--ink)] sm:p-4 sm:text-xs"
                   >
                     <code>{activeCode.code}</code>
                   </motion.pre>
@@ -1185,11 +1185,11 @@ function LandingContent() {
               Free, open source, pure Swift at 120 fps. Drop KramaIsland in Applications and keep
               everything on-device.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={release.dmgUrl}
                 onClick={() => playTick(soundEnabled, 'confirm')}
-                className="krama-btn-primary group"
+                className="krama-btn-primary group w-full sm:w-auto"
               >
                 Download KramaIsland {release.tag}
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -1199,7 +1199,7 @@ function LandingContent() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playTick(soundEnabled)}
-                className="krama-btn-secondary"
+                className="krama-btn-secondary w-full sm:w-auto"
               >
                 Read the README
                 <ExternalLink className="h-3.5 w-3.5 text-[var(--muted)]" />
@@ -1212,7 +1212,7 @@ function LandingContent() {
       </main>
 
       {/* ================= 10. PIXEL-FONT ARCHITECTURAL FOOTER ================= */}
-      <footer className="footer-type sheet-dots overflow-x-clip px-2">
+      <footer className="footer-type sheet-dots overflow-x-clip px-0 sm:px-2">
         <div className="sheet-frame">
           {/* Brand Header Bar */}
           <div className="rule-b flex flex-wrap items-center justify-between gap-2 px-5 py-5 text-sm sm:px-8">
@@ -1360,12 +1360,12 @@ function LandingContent() {
             <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
               OFFICIAL REPOSITORY
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-soft)]">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-[var(--ink-soft)]">
               <a
                 href={LINKS.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="editorial-link hover:text-[var(--ink)]"
+                className="editorial-link break-all hover:text-[var(--ink)]"
               >
                 github.com/Seavik2142/KramaIsland
               </a>

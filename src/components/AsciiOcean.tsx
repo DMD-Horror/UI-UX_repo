@@ -28,8 +28,8 @@ export function AsciiOcean({ darkMode }: AsciiOceanProps) {
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = Math.max(320, rect.width)
-      height = Math.max(170, rect.height)
+      width = Math.max(200, rect.width)
+      height = Math.max(150, rect.height)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -37,6 +37,8 @@ export function AsciiOcean({ darkMode }: AsciiOceanProps) {
 
     resize()
     window.addEventListener('resize', resize)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null
+    ro?.observe(canvas)
 
     const cellW = 10
     const cellH = 13
@@ -115,6 +117,7 @@ export function AsciiOcean({ darkMode }: AsciiOceanProps) {
     return () => {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
+      ro?.disconnect()
     }
   }, [darkMode])
 

@@ -50,8 +50,8 @@ export function ProjectGridPreview({ soundEnabled }: { soundEnabled: boolean }) 
   }
 
   return (
-    <div className="p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="min-w-0 p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <h3 className="text-base font-medium text-[var(--ink)]">
             Interactive project grid ({rows}×{cols})
@@ -166,10 +166,10 @@ export function ProjectGridPreview({ soundEnabled }: { soundEnabled: boolean }) 
       </div>
 
       {/* Live Miniature Screen Grid with Spring Layout Choreography */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] p-2.5">
+      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] p-2 sm:p-2.5">
         <div className="mx-auto mb-2 h-2 w-16 rounded-b-md bg-[var(--ink)]/20" />
         <div
-          className="grid h-48 w-full"
+          className="grid h-44 w-full sm:h-48"
           style={{
             gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
             gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -191,16 +191,16 @@ export function ProjectGridPreview({ soundEnabled }: { soundEnabled: boolean }) 
                   playTick(soundEnabled)
                   setSelectedCell(idx)
                 }}
-                className={`relative flex flex-col items-start justify-between rounded-lg border p-2 text-left transition-colors ${
+                className={`relative flex min-w-0 flex-col items-start justify-between overflow-hidden rounded-lg border p-1.5 text-left transition-colors sm:p-2 ${
                   active
                     ? 'border-[#006ee8] bg-[#006ee8]/10 text-[var(--ink)]'
                     : 'border-[var(--line)] bg-[var(--paper)] text-[var(--muted)] hover:border-[var(--edge)]'
                 }`}
               >
-                <span className="font-mono text-[10px] font-medium text-[#006ee8]">
+                <span className="font-mono text-[9.5px] font-medium text-[#006ee8] sm:text-[10px]">
                   R{r}·C{c}
                 </span>
-                <span className="w-full truncate text-[11px]">
+                <span className="w-full truncate text-[10px] sm:text-[11px]">
                   {SAMPLE_WINDOWS[idx % SAMPLE_WINDOWS.length]}
                 </span>
               </motion.button>

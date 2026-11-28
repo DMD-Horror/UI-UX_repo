@@ -66,6 +66,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--paper);
     color: var(--ink);
@@ -78,6 +79,7 @@
   body {
     margin: 0;
     min-height: 100svh;
+    overflow-x: clip;
     background-color: var(--paper);
     color: var(--ink);
     font-size: 16px;
@@ -122,13 +124,30 @@
   }
 }
 
-/* Centered 1024px paper sheet with continuous vertical 1px rails */
+/* Centered 1024px paper sheet with continuous vertical 1px rails on sm+ */
 .sheet-frame {
   width: 100%;
+  min-width: 0;
   max-width: 1024px;
   margin-inline: auto;
   background-color: var(--paper);
-  border-inline: 1px solid var(--rule);
+  border-inline: 0;
+}
+
+@media (min-width: 640px) {
+  .sheet-frame {
+    border-inline: 1px solid var(--rule);
+  }
+}
+
+/* Touch-friendly horizontal scroll strip with hidden scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .rule-b {
@@ -309,10 +328,17 @@
 /* Dotted ledger leader */
 .dotted-leader {
   flex: 1;
-  min-width: 24px;
+  min-width: 12px;
   border-bottom: 1px dotted color-mix(in oklab, var(--muted) 45%, transparent);
-  margin: 0 10px;
+  margin: 0 8px;
   transform: translateY(-4px);
+}
+
+@media (min-width: 640px) {
+  .dotted-leader {
+    min-width: 24px;
+    margin: 0 10px;
+  }
 }
 
 /* Infinite 2-row marquee */

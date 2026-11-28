@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.0',
+  version: '1.5.1',
   releaseDate: '2026-11-28',
-  dmgSize: '3.6 MB',
+  dmgSize: '3.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -273,15 +273,15 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.0',
+    version: '1.5.1',
     date: '2026-11-28',
     tag: 'Latest',
     highlights: [
+      'Per-Display Dynamic Island Sizing — Configure independent Horizontal width, Vertical height, and Compact bar dimensions for All Displays (Default), Main Display, and each External Monitor right inside Settings ▸ General.',
+      'Per-Screen Live Preview & Corner Resize — Live Preview jumps directly onto the selected display, and dragging the Shade corner grip resizes that display independently.',
       'Automatic Update Alerts & 1-Click In-Place Updates — ETag checks on launch, wake, and every 2 hours trigger an interactive Dynamic Island HUD, a native Update Alert window with What’s New notes, and a Menu Bar badge while keeping all macOS permissions.',
       'Zero-Lag AirDrop & File Shelf — Drag any file, folder, or browser image toward any display’s notch to open side-by-side AirDrop | File Shelf drop zones with pre-warmed native AirDrop and O(1) drag-out.',
-      'Multi-Display Support & Per-Display Full-Screen Video Auto-Hide — Runs simultaneously across all connected displays (or Follow Cursor / pinned screen) and hides automatically on displays playing full-screen videos.',
-      '120 fps Smoothness Overhaul — Off-main-thread visibility & downloads watchers, zero pasteboard IPC on mouse movement, diffed settings sync, and tuned 120 Hz spring physics (~0.8% idle CPU).',
-      'Custom 1–4 × 1–4 Rows × Columns project window grid (`⌃⌥G`) and full horizontal & vertical Dynamic Island resizing with Live Preview.',
+      'Multi-Display Support & Per-Display Full-Screen Video Auto-Hide — Runs simultaneously across all connected displays and hides automatically on displays playing full-screen videos.',
     ],
   },
   {
