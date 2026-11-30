@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.2',
+  version: '1.5.3',
   releaseDate: '2026-11-30',
-  dmgSize: '3.7 MB',
+  dmgSize: '3.9 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -205,6 +205,8 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
 │   ├── IslandLayout.swift         # Layout state machine (9 island states incl. Hello)
 │   ├── HelloGreetingView.swift    # 120 Hz Canvas cursive "hello" calligraphy & shimmer
+│   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
+│   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
 │   ├── NotchView.swift            # Concave liquid surface, ears & interactive update row
 │   ├── ShadeView.swift            # Toggles, window snap, media, AirDrop shelf, clipboard
 │   ├── VolumeController.swift     # CoreAudio + CGEventTap OSD replacement
@@ -274,15 +276,25 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.2',
+    version: '1.5.3',
     date: '2026-11-30',
     tag: 'Latest',
+    highlights: [
+      'Studio Mouse Click Sounds (8 Profiles · 16 Tones) — Zero-latency 48 kHz polyphonic acoustic engine with distinct Left and Right click sounds across macOS, 2-pole Butterworth analog warmth filtering, and automatic 10-second idle sleep (0% background CPU).',
+      '4 Ultra-Smooth Zero-Fatigue Profiles + 4 Signature Packs — Silk Pebble (Smooth), Creamy Thock (ASMR), Raindrop (Clean Minnaert droplets), and Velvet Pulse (Focus), alongside Apple Tactile, Studio Mechanical, Vision Glass, and Opal Wood.',
+      'Dedicated Mouse Sound Studio in Settings — Interactive animated Left/Right mouse pad, Left → Right profile auditioning, independent Left & Right button toggles and tone pickers, Volume slider, Warm ↔ Crisp pitch tuning, optional release micro-tick, natural variation, and Quiet Mode auto-mute.',
+      'Quick Access Everywhere — One-click Mouse Click Sounds toggle in the Menu Bar and Toggle / Settings actions inside the Command Launcher (⌥ Space).',
+      'Includes all v1.5.2 highlights — 120 Hz synchronized multi-display cursive "hello" startup greeting, one-click Restart controls, per-display island sizing, zero-lag AirDrop, and signed automatic updates.',
+    ],
+  },
+  {
+    version: '1.5.2',
+    date: '2026-11-30',
+    tag: 'Hello & Restart',
     highlights: [
       '120 Hz Apple-Style Cursive "hello" Greeting — Smoothly draws the iconic cursive hello inside the Dynamic Island on start and restart with a luminous pen nib, diagonal platinum specular sheen, live time-of-day caption, and Apple’s signature un-draw exit.',
       'Synchronized Across All Connected Displays — Plays in millisecond lockstep across both your MacBook display and external monitors, with Every start & restart or Mac reboot only modes plus an instant Preview button in Settings ▸ General.',
       'One-Click Restart Controls — Dedicated Restart button right alongside Quit in the Settings sidebar footer, Restart KramaIsland in the Menu Bar, and a quick action in the Command Launcher (⌥ Space).',
-      'Per-Display Dynamic Island Sizing & Live Preview — Independently size All Displays, Main Display, and each External Monitor with per-screen Live Preview and corner drag-to-resize.',
-      'Zero-Lag AirDrop, Full-Screen Video Auto-Hide & Automatic Updates — Pre-warmed drag-to-AirDrop drop zones, per-display video hiding, CoreAudio volume HUD, and 1-click signed in-place updates.',
     ],
   },
   {

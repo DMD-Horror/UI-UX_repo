@@ -205,11 +205,11 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · 120 Hz "hello" Greeting & Restart`,
+      `${release.tag} · Studio Mouse Sounds & "hello"`,
+      '8 zero-fatigue left/right click profiles',
+      '120 Hz multi-display "hello" greeting',
       'Per-display Dynamic Island sizing',
-      'Zero-lag AirDrop & multi-display',
-      'Auto full-screen video hiding',
-      'Native CoreAudio Volume HUD · 120 fps',
+      'Zero-lag AirDrop & fullscreen auto-hide',
       'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],
