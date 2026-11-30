@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.1',
-  releaseDate: '2026-11-28',
+  version: '1.5.2',
+  releaseDate: '2026-11-30',
   dmgSize: '3.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -184,7 +184,7 @@ echo '{
 KRAMAISLAND_DEMO=1 KRAMAISLAND_PREVIEW=shade swift run
 
 # Available KRAMAISLAND_PREVIEW states:
-#   volume | shade | expanded | launcher | banner | activity | settings
+#   hello | volume | shade | expanded | launcher | banner | activity | settings
 
 # Open a specific Settings tab directly:
 KRAMAISLAND_PREVIEW=settings KRAMAISLAND_SETTINGS_TAB=updates swift run
@@ -203,7 +203,8 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
 │   ├── NotchGeometry.swift        # Physical notch & multi-display screen geometry
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
-│   ├── IslandLayout.swift         # Layout state machine (8 island states)
+│   ├── IslandLayout.swift         # Layout state machine (9 island states incl. Hello)
+│   ├── HelloGreetingView.swift    # 120 Hz Canvas cursive "hello" calligraphy & shimmer
 │   ├── NotchView.swift            # Concave liquid surface, ears & interactive update row
 │   ├── ShadeView.swift            # Toggles, window snap, media, AirDrop shelf, clipboard
 │   ├── VolumeController.swift     # CoreAudio + CGEventTap OSD replacement
@@ -273,9 +274,21 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.2',
+    date: '2026-11-30',
+    tag: 'Latest',
+    highlights: [
+      '120 Hz Apple-Style Cursive "hello" Greeting — Smoothly draws the iconic cursive hello inside the Dynamic Island on start and restart with a luminous pen nib, diagonal platinum specular sheen, live time-of-day caption, and Apple’s signature un-draw exit.',
+      'Synchronized Across All Connected Displays — Plays in millisecond lockstep across both your MacBook display and external monitors, with Every start & restart or Mac reboot only modes plus an instant Preview button in Settings ▸ General.',
+      'One-Click Restart Controls — Dedicated Restart button right alongside Quit in the Settings sidebar footer, Restart KramaIsland in the Menu Bar, and a quick action in the Command Launcher (⌥ Space).',
+      'Per-Display Dynamic Island Sizing & Live Preview — Independently size All Displays, Main Display, and each External Monitor with per-screen Live Preview and corner drag-to-resize.',
+      'Zero-Lag AirDrop, Full-Screen Video Auto-Hide & Automatic Updates — Pre-warmed drag-to-AirDrop drop zones, per-display video hiding, CoreAudio volume HUD, and 1-click signed in-place updates.',
+    ],
+  },
+  {
     version: '1.5.1',
     date: '2026-11-28',
-    tag: 'Latest',
+    tag: 'Per-Display Sizing',
     highlights: [
       'Per-Display Dynamic Island Sizing — Configure independent Horizontal width, Vertical height, and Compact bar dimensions for All Displays (Default), Main Display, and each External Monitor right inside Settings ▸ General.',
       'Per-Screen Live Preview & Corner Resize — Live Preview jumps directly onto the selected display, and dragging the Shade corner grip resizes that display independently.',

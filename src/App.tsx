@@ -205,11 +205,11 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · AirDrop & Multi-Display`,
+      `${release.tag} · 120 Hz "hello" Greeting & Restart`,
       'Per-display Dynamic Island sizing',
+      'Zero-lag AirDrop & multi-display',
       'Auto full-screen video hiding',
       'Native CoreAudio Volume HUD · 120 fps',
-      'Custom R×C project grid · ⌃⌥G',
       'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],
