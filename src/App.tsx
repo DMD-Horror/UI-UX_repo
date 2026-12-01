@@ -205,8 +205,8 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Studio Mouse Sounds & "hello"`,
-      '8 zero-fatigue left/right click profiles',
+      `${release.tag} · Full & Low Battery Chimes`,
+      'Studio Mouse Sounds · 8 smooth profiles',
       '120 Hz multi-display "hello" greeting',
       'Per-display Dynamic Island sizing',
       'Zero-lag AirDrop & fullscreen auto-hide',

@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.3',
-  releaseDate: '2026-11-30',
+  version: '1.5.4',
+  releaseDate: '2026-12-01',
   dmgSize: '3.9 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -207,6 +207,7 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── HelloGreetingView.swift    # 120 Hz Canvas cursive "hello" calligraphy & shimmer
 │   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
 │   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
+│   ├── BatteryAlertSound.swift    # 48 kHz harmonic chimes for Full, Low & Charger alerts
 │   ├── NotchView.swift            # Concave liquid surface, ears & interactive update row
 │   ├── ShadeView.swift            # Toggles, window snap, media, AirDrop shelf, clipboard
 │   ├── VolumeController.swift     # CoreAudio + CGEventTap OSD replacement
@@ -276,15 +277,24 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.4',
+    date: '2026-12-01',
+    tag: 'Latest',
+    highlights: [
+      'Full & Low Battery Alerts with 48 kHz Studio Chimes — Automatically alerts in the Dynamic Island with bespoke harmonic chimes when your MacBook finishes charging (100% Full or 80% / 90% / 95% battery-health target), drops to Low / Critical Battery (30%–15% + 10% & 5% critical), or connects to power.',
+      'Native Original MacBook Battery Support — Reads strictly read-only from Apple’s official IOKit InternalBattery source (safe alongside Optimized Battery Charging) with estimated time-to-full / time-remaining and a live percentage badge in the island.',
+      'Battery Controls & Live Test Buttons in Settings — Customize Full & Low thresholds, toggle Charger chime, adjust chime volume, and audition every alert live in Settings ▸ Modules ▸ Battery & Charger or via Command Launcher (⌥ Space).',
+      'Includes all v1.5.3 highlights — Studio Mouse Click Sounds (8 zero-fatigue profiles / 16 tones), 120 Hz synchronized multi-display cursive "hello" greeting, one-click Restart controls, per-display island sizing, zero-lag AirDrop, and signed automatic updates.',
+    ],
+  },
+  {
     version: '1.5.3',
     date: '2026-11-30',
-    tag: 'Latest',
+    tag: 'Mouse Sound Studio',
     highlights: [
       'Studio Mouse Click Sounds (8 Profiles · 16 Tones) — Zero-latency 48 kHz polyphonic acoustic engine with distinct Left and Right click sounds across macOS, 2-pole Butterworth analog warmth filtering, and automatic 10-second idle sleep (0% background CPU).',
       '4 Ultra-Smooth Zero-Fatigue Profiles + 4 Signature Packs — Silk Pebble (Smooth), Creamy Thock (ASMR), Raindrop (Clean Minnaert droplets), and Velvet Pulse (Focus), alongside Apple Tactile, Studio Mechanical, Vision Glass, and Opal Wood.',
       'Dedicated Mouse Sound Studio in Settings — Interactive animated Left/Right mouse pad, Left → Right profile auditioning, independent Left & Right button toggles and tone pickers, Volume slider, Warm ↔ Crisp pitch tuning, optional release micro-tick, natural variation, and Quiet Mode auto-mute.',
-      'Quick Access Everywhere — One-click Mouse Click Sounds toggle in the Menu Bar and Toggle / Settings actions inside the Command Launcher (⌥ Space).',
-      'Includes all v1.5.2 highlights — 120 Hz synchronized multi-display cursive "hello" startup greeting, one-click Restart controls, per-display island sizing, zero-lag AirDrop, and signed automatic updates.',
     ],
   },
   {
