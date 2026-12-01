@@ -205,11 +205,11 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Full & Low Battery Chimes`,
+      `${release.tag} · MacBook Face Scan Security`,
+      'Full & Low Battery 48 kHz studio chimes',
       'Studio Mouse Sounds · 8 smooth profiles',
       '120 Hz multi-display "hello" greeting',
-      'Per-display Dynamic Island sizing',
-      'Zero-lag AirDrop & fullscreen auto-hide',
+      'Per-display sizing & zero-lag AirDrop',
       'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],

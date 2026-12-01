@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.4',
+  version: '1.5.5',
   releaseDate: '2026-12-01',
-  dmgSize: '3.9 MB',
+  dmgSize: '4.2 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -184,7 +184,7 @@ echo '{
 KRAMAISLAND_DEMO=1 KRAMAISLAND_PREVIEW=shade swift run
 
 # Available KRAMAISLAND_PREVIEW states:
-#   hello | volume | shade | expanded | launcher | banner | activity | settings
+#   facescan | hello | volume | shade | expanded | launcher | banner | activity | settings
 
 # Open a specific Settings tab directly:
 KRAMAISLAND_PREVIEW=settings KRAMAISLAND_SETTINGS_TAB=updates swift run
@@ -203,7 +203,10 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
 │   ├── NotchGeometry.swift        # Physical notch & multi-display screen geometry
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
-│   ├── IslandLayout.swift         # Layout state machine (9 island states incl. Hello)
+│   ├── IslandLayout.swift         # Layout state machine (10 island states incl. Face Scan)
+│   ├── FaceScanEngine.swift       # On-device Vision biometrics, Keychain, Liveness & Touch ID
+│   ├── FaceScanView.swift         # 120 Hz 60-tick Biometric Dial & Privacy Shield overlay
+│   ├── FaceScanSettingsView.swift # MacBook Security Control Center & Audit Log in Settings
 │   ├── HelloGreetingView.swift    # 120 Hz Canvas cursive "hello" calligraphy & shimmer
 │   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
 │   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
@@ -255,8 +258,8 @@ export const PERMISSIONS_MATRIX: {
   },
   {
     name: 'Camera',
-    requiredFor: 'On-demand Camera Mirror check inside the Shade before calls',
-    privacyNote: 'Activated only when you open Mirror — never runs in background',
+    requiredFor: 'On-device Face Scan Security, Away Auto-Lock, and Camera Mirror check before calls',
+    privacyNote: '100% on-device Apple Vision — Keychain feature prints only, zero photos ever saved',
   },
   {
     name: 'Bluetooth',
@@ -277,14 +280,24 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.4',
+    version: '1.5.5',
     date: '2026-12-01',
     tag: 'Latest',
+    highlights: [
+      'MacBook Face Scan Security (100% On-Device) — Pro 120 Hz Dynamic Island Biometric Scanner with a 60-tick radial Apple Face ID calibration dial, live face-tracking landmark lock dots, emerald checkmark morph with match %, and automatic verification on MacBook wake and unlock.',
+      'Keychain-Encrypted Dual Biometrics & Anti-Spoof Liveness — Enrolls 7 multi-angle Apple Vision neural feature prints plus scale-invariant craniofacial geometry encrypted inside macOS Keychain (zero photos saved), with live micro-motion & eye-aspect liveness verification.',
+      'Privacy Shield, Intruder Auto-Lock & Touch ID Fallback — Full-screen multi-display frosted MacBook Privacy Shield unlocked by Face Scan or native Touch ID / Password, optional Auto-Lock on unauthorized face, multi-face Shoulder-Surfer warnings, Face-locked Shade privacy, Away Auto-Lock, and a Security Activity Log.',
+      'Includes all v1.5.4 highlights — Full & Low Battery alerts with 48 kHz studio chimes, Studio Mouse Click Sounds (8 zero-fatigue profiles), 120 Hz cursive "hello" greeting, per-display sizing, zero-lag AirDrop, and signed automatic updates.',
+    ],
+  },
+  {
+    version: '1.5.4',
+    date: '2026-12-01',
+    tag: 'Battery Chimes',
     highlights: [
       'Full & Low Battery Alerts with 48 kHz Studio Chimes — Automatically alerts in the Dynamic Island with bespoke harmonic chimes when your MacBook finishes charging (100% Full or 80% / 90% / 95% battery-health target), drops to Low / Critical Battery (30%–15% + 10% & 5% critical), or connects to power.',
       'Native Original MacBook Battery Support — Reads strictly read-only from Apple’s official IOKit InternalBattery source (safe alongside Optimized Battery Charging) with estimated time-to-full / time-remaining and a live percentage badge in the island.',
       'Battery Controls & Live Test Buttons in Settings — Customize Full & Low thresholds, toggle Charger chime, adjust chime volume, and audition every alert live in Settings ▸ Modules ▸ Battery & Charger or via Command Launcher (⌥ Space).',
-      'Includes all v1.5.3 highlights — Studio Mouse Click Sounds (8 zero-fatigue profiles / 16 tones), 120 Hz synchronized multi-display cursive "hello" greeting, one-click Restart controls, per-display island sizing, zero-lag AirDrop, and signed automatic updates.',
     ],
   },
   {
