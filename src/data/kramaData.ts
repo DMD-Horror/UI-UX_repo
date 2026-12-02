@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.6',
+  version: '1.5.7',
   releaseDate: '2026-12-02',
   dmgSize: '4.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -280,9 +280,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.6',
+    version: '1.5.7',
     date: '2026-12-02',
     tag: 'Latest',
+    highlights: [
+      'Full Native macOS Battery System Sync — Reads directly from AppleSmartBattery IOKit telemetry and macOS Battery Health to report exact Maximum Capacity %, Cycle Count, Condition, adapter wattage, and remaining time, plus real-time Low Power Mode and Optimized Battery Charging ("Charging On Hold") detection.',
+      'Live MacBook Battery Card in Shade, Hover & Settings — Sleek battery health card inside the Shade with live progress bar and 1-click macOS Battery Settings shortcut, native Low Power yellow & Optimized Charging indicators in the hover badge, and a live Battery status row inside Settings ▸ Modules.',
+      'Clean Native macOS Settings Redesign — Unified Dynamic Island Size studio with 2×2 precision sliders and dark-glass preview, visual Project Grid inspector, focused Modules cards, Display Placement studio with compact Quiet Mode breakthrough pills, and calm status-dot Privacy & Permissions cards.',
+    ],
+  },
+  {
+    version: '1.5.6',
+    date: '2026-12-02',
+    tag: 'Face ID 360°',
     highlights: [
       '30 fps Apple Face ID 360° Head-Pose Setup — Instant VNDetectFaceRectanglesRequestRevision3 (~6–10 ms/frame) live face tracking reticle and 64-tick spatial directional ring that tracks real 3D head yaw & pitch across 8 directions + center while encoding Keychain biometrics off-thread.',
       'Hands-Free Sleep, Wake & Away Face Unlock — Automatically shields all displays on sleep/display sleep or when stepping away, unlocking hands-free via Face Scan the moment you wake your Mac or return in front of the camera (with exact 15s / 30s / 1m / 2m / 5m timing and native SACLockScreenImmediate option).',
