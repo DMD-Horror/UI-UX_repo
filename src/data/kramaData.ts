@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.5',
-  releaseDate: '2026-12-01',
-  dmgSize: '4.2 MB',
+  version: '1.5.6',
+  releaseDate: '2026-12-02',
+  dmgSize: '4.1 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -280,9 +280,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.6',
+    date: '2026-12-02',
+    tag: 'Latest',
+    highlights: [
+      '30 fps Apple Face ID 360° Head-Pose Setup — Instant VNDetectFaceRectanglesRequestRevision3 (~6–10 ms/frame) live face tracking reticle and 64-tick spatial directional ring that tracks real 3D head yaw & pitch across 8 directions + center while encoding Keychain biometrics off-thread.',
+      'Hands-Free Sleep, Wake & Away Face Unlock — Automatically shields all displays on sleep/display sleep or when stepping away, unlocking hands-free via Face Scan the moment you wake your Mac or return in front of the camera (with exact 15s / 30s / 1m / 2m / 5m timing and native SACLockScreenImmediate option).',
+      'Clean Native macOS Face Scan UI Redesign — Streamlined 3-section Face Scan settings studio, minimalist Dynamic Island biometric HUD without header clutter, and an authentic macOS Lock Screen Privacy Shield with unified frosted controls.',
+      'Camera & Vision Reliability Fixes — Fixed the capture-mode reset ordering bug, async stop/start session race condition, read-only Vision KVC issue, and AVCaptureVideoPreviewLayer circular layout/mirroring lifecycle.',
+    ],
+  },
+  {
     version: '1.5.5',
     date: '2026-12-01',
-    tag: 'Latest',
+    tag: 'Face Scan',
     highlights: [
       'MacBook Face Scan Security (100% On-Device) — Pro 120 Hz Dynamic Island Biometric Scanner with a 60-tick radial Apple Face ID calibration dial, live face-tracking landmark lock dots, emerald checkmark morph with match %, and automatic verification on MacBook wake and unlock.',
       'Keychain-Encrypted Dual Biometrics & Anti-Spoof Liveness — Enrolls 7 multi-angle Apple Vision neural feature prints plus scale-invariant craniofacial geometry encrypted inside macOS Keychain (zero photos saved), with live micro-motion & eye-aspect liveness verification.',
