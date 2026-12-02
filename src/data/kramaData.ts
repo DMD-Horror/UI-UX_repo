@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.7',
+  version: '1.5.8',
   releaseDate: '2026-12-02',
   dmgSize: '4.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -280,9 +280,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.7',
+    version: '1.5.8',
     date: '2026-12-02',
     tag: 'Latest',
+    highlights: [
+      'Automatic 3-Attempt Face Scan Retry — Face Scan now automatically performs up to 3 full biometric scan attempts (1/3 → 2/3 → 3/3) on mismatch or face-not-found before falling back to macOS Touch ID / Password or triggering Intruder Auto-Lock.',
+      'Smarter Camera Exposure Warm-Up — Ignores dark cold-start frames for the first 0.45 s after opening the MacBook camera and raises per-attempt mismatch tolerance so valid owner unlocks succeed smoothly on the first pass.',
+      'Live Attempt Progress Across HUD & Lock Screen — Clear retry indicators (Try Again 1/3, Retrying 2/3, Final Scan 3/3) in both the Dynamic Island HUD and Full-Screen Privacy Shield.',
+    ],
+  },
+  {
+    version: '1.5.7',
+    date: '2026-12-02',
+    tag: 'Battery + UI',
     highlights: [
       'Full Native macOS Battery System Sync — Reads directly from AppleSmartBattery IOKit telemetry and macOS Battery Health to report exact Maximum Capacity %, Cycle Count, Condition, adapter wattage, and remaining time, plus real-time Low Power Mode and Optimized Battery Charging ("Charging On Hold") detection.',
       'Live MacBook Battery Card in Shade, Hover & Settings — Sleek battery health card inside the Shade with live progress bar and 1-click macOS Battery Settings shortcut, native Low Power yellow & Optimized Charging indicators in the hover badge, and a live Battery status row inside Settings ▸ Modules.',

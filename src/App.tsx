@@ -205,7 +205,7 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Native Battery Health & Clean macOS UI`,
+      `${release.tag} · 3-Attempt Face Scan & Native Battery`,
       '30 fps Head-Pose Face ID & Sleep Shield',
       'Full & Low Battery 48 kHz studio chimes',
       'Studio Mouse Sounds · 8 smooth profiles',
