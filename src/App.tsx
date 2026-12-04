@@ -205,11 +205,11 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · 3-Attempt Face Scan & Native Battery`,
+      `${release.tag} · Always-On Persistence & Wake Recovery`,
+      '3-Attempt Face Scan Retry & Native Battery',
       '30 fps Head-Pose Face ID & Sleep Shield',
       'Full & Low Battery 48 kHz studio chimes',
       'Studio Mouse Sounds · 8 smooth profiles',
-      '120 Hz multi-display "hello" greeting',
       'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],

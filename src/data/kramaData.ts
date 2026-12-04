@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.8',
-  releaseDate: '2026-12-02',
-  dmgSize: '4.1 MB',
+  version: '1.5.9',
+  releaseDate: '2026-12-04',
+  dmgSize: '4.3 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -280,9 +280,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.9',
+    date: '2026-12-04',
+    tag: 'Latest',
+    highlights: [
+      'Fixed Dynamic Island Disappearing Over Long Sessions — Full-screen detection now ignores persistent macOS system overlays (such as Screenshot / screencaptureui’s lingering layer-24 window), invisible zero-alpha helpers, and non-regular agents so the Dynamic Island never falsely hides on your display.',
+      'Automatic Sleep/Wake, Unlock & Space Recovery — Dynamic Island panels now self-heal across MacBook sleep/wake, display wake, screen unlock, Space switches, lid close/open transitions, and Privacy Shield dismissal, backed by an 8 s WindowServer watchdog and App Nap exemption (while still allowing normal Mac sleep).',
+      'Resilient Accessibility & Async Startup — Added a 250 ms AX IPC timeout so unresponsive apps can never stall visibility checks, moved Face Scan Keychain loading off the main thread so startup never blocks panel creation, and added Refresh Dynamic Island to the Menu Bar.',
+    ],
+  },
+  {
     version: '1.5.8',
     date: '2026-12-02',
-    tag: 'Latest',
+    tag: 'Face Scan 3×',
     highlights: [
       'Automatic 3-Attempt Face Scan Retry — Face Scan now automatically performs up to 3 full biometric scan attempts (1/3 → 2/3 → 3/3) on mismatch or face-not-found before falling back to macOS Touch ID / Password or triggering Intruder Auto-Lock.',
       'Smarter Camera Exposure Warm-Up — Ignores dark cold-start frames for the first 0.45 s after opening the MacBook camera and raises per-attempt mismatch tolerance so valid owner unlocks succeed smoothly on the first pass.',
