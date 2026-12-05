@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.9',
-  releaseDate: '2026-12-04',
-  dmgSize: '4.3 MB',
+  version: '1.5.10',
+  releaseDate: '2026-12-05',
+  dmgSize: '4.4 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -280,9 +280,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.10',
+    date: '2026-12-05',
+    tag: 'Latest',
+    highlights: [
+      'Reliable Sleep & Lid-Open Face Scan — Added real-time IOKit AppleClamshellState lid monitoring, live WindowServer lock-state checks, DarkWake filtering, and 4× automatic camera-wake retries so lifting your MacBook lid or waking from idle sleep reliably launches Face Scan.',
+      'MacBook Password Gate Before Face Scan Setup — Enrolling, updating, resetting, or disabling Face Scan now requires native MacBook login password verification first via Apple LocalAuthentication (SecAccessControl .devicePasscode), and Touch ID fallback switches cleanly to password entry.',
+      'Refined Visibility Settings UI — Fixed cramped and clipped rows in Settings ▸ Visibility with multi-line display summaries, two-row Quiet Mode breakthrough pills, full-width Hidden Apps input, properly sized segmented controls, and non-truncating row titles.',
+    ],
+  },
+  {
     version: '1.5.9',
     date: '2026-12-04',
-    tag: 'Latest',
+    tag: 'Persistence',
     highlights: [
       'Fixed Dynamic Island Disappearing Over Long Sessions — Full-screen detection now ignores persistent macOS system overlays (such as Screenshot / screencaptureui’s lingering layer-24 window), invisible zero-alpha helpers, and non-regular agents so the Dynamic Island never falsely hides on your display.',
       'Automatic Sleep/Wake, Unlock & Space Recovery — Dynamic Island panels now self-heal across MacBook sleep/wake, display wake, screen unlock, Space switches, lid close/open transitions, and Privacy Shield dismissal, backed by an 8 s WindowServer watchdog and App Nap exemption (while still allowing normal Mac sleep).',

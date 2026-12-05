@@ -205,10 +205,10 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Always-On Persistence & Wake Recovery`,
+      `${release.tag} · Sleep/Lid Face Scan & Password Gate`,
+      'Always-On Dynamic Island Persistence',
       '3-Attempt Face Scan Retry & Native Battery',
       '30 fps Head-Pose Face ID & Sleep Shield',
-      'Full & Low Battery 48 kHz studio chimes',
       'Studio Mouse Sounds · 8 smooth profiles',
       'Pure Swift · 100% on-device · MIT',
     ],
