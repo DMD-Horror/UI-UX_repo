@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.0',
+  version: '1.6.1',
   releaseDate: '2026-12-09',
   dmgSize: '4.7 MB',
   minMacOs: 'macOS 13.0+',
@@ -298,9 +298,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.0',
+    version: '1.6.1',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Instant ⌃⌥L Lock with Dynamic Island (Privacy Shield) — Added a dedicated global ⌃⌥L hotkey (via CGEventTap + fallback monitors) to lock all displays immediately with KramaIsland’s full-screen Privacy Shield and live Dynamic Island Face Scan (plus Touch ID & MacBook password fallback), bypassing Apple’s isolated native Lock Screen.',
+      'One-Click Lock Everywhere — Promoted Lock with Dynamic Island (⌃⌥L) to the top of the Control Center Power menu (always visible), updated the Menu Bar shortcut, added it to the ⌥ Space Command Launcher, and documented ⌃⌥L inside Settings ▸ Face Scan.',
+      'Includes All v1.6.0 Upgrades — Apple Native Monochrome Horizontal Control Center (Controls · Shelf · Inbox), drag-to-notch Dynamic Island Smart Window Tiling across 7 native layouts, refined monochrome Hover Island, and 18 native macOS system controls.',
+    ],
+  },
+  {
+    version: '1.6.0',
+    date: '2026-12-09',
+    tag: 'Control Center',
     highlights: [
       'Apple Native Monochrome Horizontal Control Center — Redesigned the Dynamic Island Shade into a compact, space-efficient horizontal Control Center on frosted dark glass with unified monochrome surfaces, segmented navigation (Controls · Shelf · Inbox with ⌘1–⌘3), shared Quick Controls + expandable More Controls, and an upgraded monochrome Hover Island.',
       'Dynamic Island Smart Window Tiling — Drag any application window by its title bar up to the Dynamic Island (MacBook notch or external display) to arrange 7 native layouts (Fill Screen, Left/Right Half, Centered, Three Columns, Four Grid 2×2, Focus + Two Side) with persistent multi-window slot sessions, manual & previewed Auto-Fill, Escape cancel restore, and Undo.',
