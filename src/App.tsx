@@ -17,8 +17,11 @@ import {
   Music,
   Radio,
   RefreshCw,
+  ScanFace,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
+  Sun,
   Terminal,
   Volume2,
   WifiOff,
@@ -94,49 +97,56 @@ function InlineCodeText({ text }: { text: string }) {
 
 const FEATURE_CELLS = [
   {
-    icon: Radio,
-    tint: 'text-[#007492] dark:text-[#53eafd]',
-    badge: 'v1.5',
-    title: 'Zero-lag AirDrop & File Shelf',
-    desc: 'Drag any file, folder, or web image near the notch to reveal dual AirDrop | File Shelf zones with pre-warmed native sharing and instant O(1) drag-out.',
-  },
-  {
-    icon: Monitor,
+    icon: SlidersHorizontal,
     tint: 'text-[#1447e6] dark:text-[#90c5ff]',
-    badge: 'v1.5',
-    title: 'Multi-display & full-screen hide',
-    desc: 'Runs across all connected monitors, Follow Cursor, or any pinned display — hiding automatically per-screen during full-screen videos.',
-  },
-  {
-    icon: RefreshCw,
-    tint: 'text-[#008138] dark:text-[#05df72]',
-    badge: 'v1.5',
-    title: 'Automatic update alerts',
-    desc: 'Zero-quota ETag checks pop an interactive Dynamic Island HUD, native Update Alert window, and Menu Bar badge — swapping in place cleanly.',
-  },
-  {
-    icon: Layers,
-    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
-    title: 'Bezel-matched 120 fps surface',
-    desc: 'Measures your real physical NSScreen notch with concave shoulders, 34 pt live ears, full H/V resizing (360–760 × 320–860 pt), and Quiet Mode.',
-  },
-  {
-    icon: Volume2,
-    tint: 'text-[#007492] dark:text-[#53eafd]',
-    title: 'Native CoreAudio Volume HUD',
-    desc: 'Intercepts hardware volume and mute keys via CGEventTap to replace macOS’s default overlay with a zero-latency scrub bar and ⌥⇧ 1/64-step precision.',
+    badge: 'v1.6',
+    title: 'Monochrome horizontal Control Center',
+    desc: 'Apple Native dark glass horizontal workspace with Controls, Shelf & Inbox tabs (⌘1–⌘3), shared Quick Controls, expandable More Controls, and a clean monochrome Hover Island.',
   },
   {
     icon: Grid2X2,
     tint: 'text-[#b75000] dark:text-[#ffd236]',
-    title: 'Snap layouts & R×C project grid',
-    desc: 'One-click 50/50 split, 2/3 focus split, 3-column, and customizable 1–4 Rows × 1–4 Columns tiling (⌃⌥G) with 0, 6, or 12 pt gaps across apps.',
+    badge: 'v1.6',
+    title: 'Dynamic Island Smart Window Tiling',
+    desc: 'Drag any window onto the notch to pick from 7 layouts (Fill, Left/Right, Center, 3 Columns, 2×2 Grid, Focus + 2) with multi-window slot sessions, Auto-Fill preview, Esc restore & Undo.',
+  },
+  {
+    icon: Sun,
+    tint: 'text-[#007492] dark:text-[#53eafd]',
+    badge: 'v1.6',
+    title: '18 native macOS controls & tools',
+    desc: 'Real DisplayServices brightness, Apple Silicon keyboard backlight, IOBluetooth devices, CoreAudio Output/Input & Mic Mute, Battery Health, Power menu, Network/VPN, Quick Files & Launch.',
+  },
+  {
+    icon: ScanFace,
+    tint: 'text-[#008138] dark:text-[#05df72]',
+    badge: '⌃⌥L',
+    title: 'Face Scan & Privacy Shield lock',
+    desc: 'On-device 360° Apple Vision biometrics encrypted in Keychain, MacBook password gate, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
+  },
+  {
+    icon: Radio,
+    tint: 'text-[#007492] dark:text-[#53eafd]',
+    title: 'Zero-lag AirDrop & File Shelf',
+    desc: 'Drag any file, folder, or web image near the notch to reveal dual AirDrop | File Shelf zones with pre-warmed native sharing and instant O(1) drag-out.',
+  },
+  {
+    icon: Volume2,
+    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
+    title: 'Native CoreAudio Volume & devices',
+    desc: 'Intercepts hardware volume and mute keys via CGEventTap, replaces macOS’s default HUD, switches Output/Input devices, and toggles hardware Microphone Mute.',
+  },
+  {
+    icon: Monitor,
+    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
+    title: 'Multi-display & full-screen auto-hide',
+    desc: 'Runs across MacBook built-in notch + external monitors with per-display sizing, stacked-display seam support, and automatic per-screen hiding during full-screen videos.',
   },
   {
     icon: Music,
     tint: 'text-[#7008e7] dark:text-[#c4b4ff]',
     title: 'Universal Now Playing',
-    desc: 'Bundled MediaRemoteAdapter dylib for macOS 15.4+ plus direct controls for Apple Music, Spotify, VLC, TV, Podcasts, IINA, Safari, and Chromium tabs.',
+    desc: 'Bundled MediaRemoteAdapter dylib for macOS 15.4+ plus direct controls for Apple Music, Spotify, VLC, TV, Podcasts, IINA, Safari, and Chromium browser tabs.',
   },
   {
     icon: Bell,
@@ -148,7 +158,19 @@ const FEATURE_CELLS = [
     icon: ClipboardCheck,
     tint: 'text-[#008138] dark:text-[#05df72]',
     title: 'Boot-session clipboard & launcher',
-    desc: 'Raycast-style ⌥ Space launcher with fuzzy search, Spotlight files, calculator, and unit converter — plus clipboard history that wipes on shutdown.',
+    desc: 'Raycast-style ⌥ Space launcher with fuzzy search, Spotlight files, calculator, and unit converter — plus clipboard history that wipes automatically on shutdown.',
+  },
+  {
+    icon: Layers,
+    tint: 'text-[#7008e7] dark:text-[#c4b4ff]',
+    title: 'Studio Mouse Sounds & cursive "hello"',
+    desc: '48 kHz polyphonic left/right click acoustic studio (8 smooth profiles, 0% idle CPU) plus a synchronized 120 Hz Apple-style cursive "hello" startup greeting.',
+  },
+  {
+    icon: RefreshCw,
+    tint: 'text-[#008138] dark:text-[#05df72]',
+    title: 'Automatic signed in-place updates',
+    desc: 'Zero-quota ETag checks pop an interactive Dynamic Island HUD, native Update Alert window, and Menu Bar badge — verifying the signature and preserving macOS permissions.',
   },
 ]
 
@@ -480,9 +502,9 @@ function LandingContent() {
                 transition={{ duration: 0.45, delay: 0.14, ease: EASE_SETTLE }}
                 className="mx-auto mt-4 max-w-[36rem] text-sm leading-[22px] text-[var(--muted)] sm:text-[15px]"
               >
-                Zero-lag AirDrop, multi-display support, full-screen video auto-hide, CoreAudio
-                volume, custom <code className="text-[13px]">R×C</code> window tiling,
-                notifications &amp; automatic updates — pure Swift, 100% on-device.
+                Monochrome horizontal Control Center, drag-to-notch Smart Window Tiling, 18 native
+                macOS controls, on-device Face Scan &amp; Privacy Shield (<code>⌃⌥L</code>), zero-lag
+                AirDrop &amp; automatic updates — pure Swift, 100% on-device.
               </motion.p>
             </div>
 
@@ -683,10 +705,10 @@ function LandingContent() {
                 },
                 {
                   num: '#3',
-                  title: 'Hover, drag to AirDrop, tile, or press ⌥ Space',
-                  spec: 'Multi-display 120 fps NSPanel  ·  ~0.8% idle CPU',
-                  body: 'Drag any file near the notch to AirDrop instantly, play full-screen video while the island hides automatically on that screen, or hit ⌃⌥G to snap open windows into your custom R×C grid.',
-                  meta: 'AirDrop Drop Zone  ·  All Displays  ·  ⌃⌥G Project Grid  ·  Auto-Update Alerts',
+                  title: 'Hover, open Control Center, drag windows to tile, or lock with ⌃⌥L',
+                  spec: 'Multi-display 120 fps NSPanel  ·  Monochrome Dark Glass  ·  0% idle network CPU',
+                  body: 'Click the notch for the horizontal Control Center (⌘1–⌘3), drag any window onto the Dynamic Island to tile across 7 layouts and multi-window sessions, drag files to AirDrop, or press ⌃⌥L for Privacy Shield + Face Scan.',
+                  meta: 'Horizontal Control Center  ·  Smart Window Tiling  ·  18 Native Controls  ·  ⌃⌥L Privacy Shield',
                 },
               ].map((step) => (
                 <RevealItem
@@ -726,7 +748,7 @@ function LandingContent() {
                   key={item.title}
                   className={`${
                     idx % 3 !== 2 ? 'md:border-r md:border-[var(--rule)]' : ''
-                  } ${idx < 6 ? 'border-b border-[var(--rule)]' : idx < 8 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
+                  } ${idx < FEATURE_CELLS.length - 3 ? 'border-b border-[var(--rule)]' : idx < FEATURE_CELLS.length - 1 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
                 >
                   <SpotlightCell className="h-full p-6 sm:p-7">
                     <div className="flex items-center gap-2">

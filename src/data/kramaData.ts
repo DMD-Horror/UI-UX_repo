@@ -36,48 +36,72 @@ export const MARQUEE_ROW_ONE = [
 ] as const
 
 export const MARQUEE_ROW_TWO = [
+  'Smart Tiling',
   'AirDrop',
   'Multi-Display',
+  'Display Brightness',
+  'CoreAudio',
+  'IOBluetooth',
+  'Apple Vision',
   'Safari',
   'Google Chrome',
   'Arc Browser',
-  'Brave',
-  'Microsoft Edge',
   'AirPods Pro',
-  'Zoom',
-  'Google Meet',
-  'Microsoft Teams',
-  'Apple Shortcuts',
+  'Zoom · Meet',
 ] as const
 
 export interface ShowcaseState {
-  id: 'shade' | 'hover' | 'launcher' | 'banner' | 'activity' | 'compact'
+  id: 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
   label: string
   badge: string
   image: string
   headline: string
   caption: string
   shortcut?: string
+  interactive?: boolean
 }
 
 export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'shade',
     label: 'Control Center',
-    badge: 'Click Notch',
+    badge: 'Live Interactive · Click Notch · ⌘1–⌘3',
     image: '/assets/shade.png',
     headline: 'Monochrome Horizontal Control Center, Shelf & Inbox',
     caption:
-      'Apple Native monochrome dark glass with Controls, Shelf, and Inbox tabs (⌘1–⌘3), Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health & Power menu, Quick Files, and Clipboard.',
+      'Apple Native monochrome dark glass with Controls, Shelf, and Inbox tabs, Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health, Power menu, Quick Files & Clipboard.',
+    interactive: true,
+  },
+  {
+    id: 'tiling',
+    label: 'Smart Tiling',
+    badge: 'Live Interactive · Drag Window to Notch',
+    image: '/assets/shade.png',
+    headline: 'Drag Any App Window onto the Dynamic Island to Tile',
+    caption:
+      'Grab any window by its title bar and drag up to the notch to pick from 7 monochrome layouts — Fill, Left/Right Half, Centered, 3 Columns, 2×2 Grid, and Focus + 2 — with persistent multi-window slot sessions, Esc cancel & Undo.',
+    interactive: true,
   },
   {
     id: 'hover',
-    label: 'Hover & Smart Tiling',
-    badge: '120 fps · Drag Window',
+    label: 'Hover Island',
+    badge: 'Live Interactive · 120 fps Dark Glass',
     image: '/assets/hover.png',
-    headline: 'Refined Monochrome Hover & Drag-to-Island Smart Window Tiling',
+    headline: 'Clean Monochrome Hover Surface & Instant Audio Mute',
     caption:
-      'Hover any notch for instant time, battery, audio mute & shortcuts — drag files to AirDrop | File Shelf, or drag any app window onto the Dynamic Island to arrange 7 native layouts including multi-window 3-Column, 2×2 Grid & Focus + 2 sessions.',
+      'Compact frosted dark glass hover readout with time, date, battery, Search, Inbox, Control Center, and one-click speaker mute — or drag any file near the notch to reveal AirDrop | File Shelf.',
+    interactive: true,
+  },
+  {
+    id: 'facescan',
+    label: 'Face Scan',
+    badge: 'Live Interactive · ⌃⌥L Privacy Shield',
+    image: '/assets/compact.png',
+    headline: 'On-Device Face Scan Security & Privacy Shield Lock',
+    caption:
+      'Keychain-encrypted 360° Apple Vision biometrics with MacBook password gate, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
+    shortcut: '⌃⌥L',
+    interactive: true,
   },
   {
     id: 'launcher',
@@ -86,7 +110,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     image: '/assets/launcher.png',
     headline: 'Raycast-Style Command Bar',
     caption:
-      'Fuzzy app search ranked by frequency, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), AirDrop actions, window tiling, and instant update checks.',
+      'Fuzzy app search ranked by frequency, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), clipboard lookup, Privacy Shield lock, and quick system actions.',
     shortcut: '⌥ Space',
   },
   {
@@ -105,16 +129,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     image: '/assets/activity.png',
     headline: 'Update Alerts, AirPods Battery, Charger & Downloads HUD',
     caption:
-      'Drops interactive Update Available alerts with 1-click install, AirPods L/R/Case battery, charger alerts, ~/Downloads progress rings, AirDrop status, and Shortcuts JSON activities.',
-  },
-  {
-    id: 'compact',
-    label: 'Multi-Display',
-    badge: 'All Monitors',
-    image: '/assets/compact.png',
-    headline: 'Bezel-Matched Notch Ears & External Display Pills',
-    caption:
-      'Runs across All Connected Displays, Follow Cursor, or any pinned monitor — automatically hiding per-display during full-screen videos while keeping other screens active.',
+      'Drops interactive Update Available alerts with 1-click install, AirPods L/R/Case battery, charger chimes, ~/Downloads progress rings, AirDrop status, and Shortcuts JSON activities.',
   },
 ]
 
@@ -229,12 +244,12 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 
 export const KEYBOARD_SHORTCUTS: { keys: string[]; action: string; category: string }[] = [
   { keys: ['⌥', 'Space'], action: 'Open / close KramaIsland Launcher (configurable)', category: 'Launcher' },
-  { keys: ['Vol ↑', 'Vol ↓', 'Mute'], action: 'CoreAudio Volume HUD (replaces macOS OSD)', category: 'Volume' },
-  { keys: ['⌥', '⇧', 'Vol ↑/↓'], action: 'Fine 1/64-step CoreAudio volume precision', category: 'Volume' },
-  { keys: ['⌃', '⌥', '← / → / ↑ / ↓'], action: 'Snap active window to Left / Right / Top / Bottom half', category: 'Windows' },
-  { keys: ['⌃', '⌥', '↩'], action: 'Maximize / fill active display', category: 'Windows' },
-  { keys: ['⌃', '⌥', 'C'], action: 'Center active window', category: 'Windows' },
-  { keys: ['⌃', '⌥', '⌫'], action: 'Restore window to previous size & position', category: 'Windows' },
+  { keys: ['⌘', '1 / 2 / 3'], action: 'Switch Control Center tabs: Controls, Shelf, Inbox', category: 'Control Center' },
+  { keys: ['⌃', '⌥', 'L'], action: 'Lock MacBook with Dynamic Island Privacy Shield + Face Scan', category: 'Security' },
+  { keys: ['Drag', '→ Notch'], action: 'Activate Smart Window Tiling (7 layouts + multi-window slots)', category: 'Tiling' },
+  { keys: ['Esc'], action: 'Cancel Smart Window Tiling drag & restore original frame', category: 'Tiling' },
+  { keys: ['Vol ↑ / ↓'], action: 'CoreAudio Volume HUD (⌥⇧ for fine 1/64-step precision)', category: 'Volume' },
+  { keys: ['⌃', '⌥', '← / →'], action: 'Snap active window to Left / Right half (↩ Fill · C Center · ⌫ Restore)', category: 'Windows' },
   { keys: ['⌃', '⌥', '2 / 3 / 4'], action: 'Tile 2 apps (50/50), 3 columns, or 4 apps (2×2 grid)', category: 'Tiling' },
   { keys: ['⌃', '⌥', 'G'], action: 'Tile open project windows into custom Rows × Columns grid', category: 'Tiling' },
 ]
@@ -429,6 +444,18 @@ export const CHANGELOG_ENTRIES: {
 
 export const FAQS: { q: string; a: string }[] = [
   {
+    q: 'How does Dynamic Island Smart Window Tiling work?',
+    a: 'Grab any application window by its title bar and drag it up toward the Dynamic Island on your MacBook screen or an external monitor. The island expands automatically into a 7-layout monochrome picker (Fill Screen, Left/Right Half, Centered, Three Columns, Four Grid 2×2, and Focus + Two Side) with a live target-frame preview on your desktop. Multi-window layouts keep an interactive slot session open so you can drag additional windows into empty slots, pick open windows manually, or preview Auto-Fill — and pressing `Esc` or clicking Undo restores your original window size.',
+  },
+  {
+    q: 'Can the Dynamic Island stay visible when I lock my MacBook?',
+    a: 'Apple’s macOS security model isolates the native Lock Screen (`⌃⌘Q` / loginwindow) so no third-party app can draw over it. Instead, press `⌃⌥L` (or click Power ▸ Lock with Dynamic Island) to activate KramaIsland’s full-screen Privacy Shield — which locks all displays with the live Dynamic Island Face Scan (plus Touch ID and MacBook password fallback). You can also pair Privacy Shield with Sleep & Lid Open in Settings ▸ Face Scan.',
+  },
+  {
+    q: 'Are the 18 Control Center controls real native macOS APIs?',
+    a: 'Yes — zero simulated or fake buttons. Display Brightness uses native `DisplayServices`, Keyboard Backlight uses Apple Silicon `CoreBrightness`, Bluetooth uses `IOBluetooth`, Audio Output/Input switching & hardware Microphone Mute use `CoreAudio`, Battery Health uses `IOKit AppleSmartBattery`, and Network Speed & VPN use POSIX `getifaddrs` + `SystemConfiguration` (polling only while `More Controls` is expanded for 0% idle CPU). Unsupported controls on specific hardware hide or disable gracefully.',
+  },
+  {
     q: 'How do automatic update alerts work without breaking macOS permissions?',
     a: 'KramaIsland checks GitHub Releases on launch, after waking from sleep, and every 2 hours using lightweight HTTP ETag requests (`304 Not Modified` uses zero rate-limit quota and sends zero telemetry). When a new version ships, KramaIsland alerts you in the Dynamic Island and with a clean Update Alert window. Clicking Update & Relaunch downloads the DMG, verifies the signing certificate matches your running copy, swaps it in place, and relaunches — preserving all TCC permissions with no repeat Gatekeeper prompt.',
   },
@@ -453,7 +480,7 @@ export const FAQS: { q: string; a: string }[] = [
     a: 'KramaIsland automatically ignores concealed and transient pasteboard items from password managers (like 1Password or Bitwarden). History persists across app restarts only within the current boot (`kern.boottime`) and automatically wipes on macOS shutdown or restart.',
   },
   {
-    q: 'Can I customize the island size and window tiling grid?',
-    a: 'Yes! Adjust open island width (`360–760 pt`) and height (`320–860 pt`) with live preview sliders in Settings ▸ General or drag the Shade’s bottom-right corner grip directly. For window tiling, configure any `1–4 Rows × 1–4 Columns` project grid with 0, 6, or 12 pt gaps and tile instantly via `⌃⌥G`.',
+    q: 'Can I customize the island size and window tiling spacing?',
+    a: 'Yes! Adjust open island width (`360–920 pt`) and height (`280–860 pt`) per display with live preview sliders in Settings ▸ General or drag the Control Center’s bottom-right corner grip directly. Smart Window Tiling and `⌃⌥G` project grids both respect your configurable `0`, `6`, or `12 pt` window gap.',
   },
 ]
