@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.11',
+  version: '1.6.0',
   releaseDate: '2026-12-09',
-  dmgSize: '4.4 MB',
+  dmgSize: '4.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -63,21 +63,21 @@ export interface ShowcaseState {
 export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'shade',
-    label: 'Shade',
+    label: 'Control Center',
     badge: 'Click Notch',
     image: '/assets/shade.png',
-    headline: 'Control Center, AirDrop Shelf, Grid Tiling, Media & Clipboard',
+    headline: 'Monochrome Horizontal Control Center, Shelf & Inbox',
     caption:
-      'Six quick toggles, custom R×C window tiling, Pomodoro timer, one-click meeting Join, Now Playing, always-ready AirDrop & File Shelf card, and boot-session clipboard.',
+      'Apple Native monochrome dark glass with Controls, Shelf, and Inbox tabs (⌘1–⌘3), Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health & Power menu, Quick Files, and Clipboard.',
   },
   {
     id: 'hover',
-    label: 'Hover & AirDrop',
-    badge: '120 fps · Drop Zone',
+    label: 'Hover & Smart Tiling',
+    badge: '120 fps · Drag Window',
     image: '/assets/hover.png',
-    headline: 'Zero-Lag Hover Surface & Magnetic AirDrop Drop Zone',
+    headline: 'Refined Monochrome Hover & Drag-to-Island Smart Window Tiling',
     caption:
-      'Glide over any display’s notch for instant status — or drag any file, folder, or browser image toward the notch to open side-by-side AirDrop | File Shelf drop zones with zero Finder lag.',
+      'Hover any notch for instant time, battery, audio mute & shortcuts — drag files to AirDrop | File Shelf, or drag any app window onto the Dynamic Island to arrange 7 native layouts including multi-window 3-Column, 2×2 Grid & Focus + 2 sessions.',
   },
   {
     id: 'launcher',
@@ -203,7 +203,10 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
 │   ├── NotchGeometry.swift        # Physical notch & multi-display screen geometry
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
-│   ├── IslandLayout.swift         # Layout state machine (10 island states incl. Face Scan)
+│   ├── IslandLayout.swift         # Layout state machine (11 island states incl. Smart Tiling)
+│   ├── SmartWindowTilingEngine.swift # Window drag detection, multi-display frames & sessions
+│   ├── SmartWindowTilingView.swift   # Monochrome 7-layout drag picker & multi-window slots
+│   ├── SystemControlCenter.swift  # Native Brightness, Keyboard Light, Bluetooth, Net/VPN, Files
 │   ├── FaceScanEngine.swift       # On-device Vision biometrics, Keychain, Liveness & Touch ID
 │   ├── FaceScanView.swift         # 120 Hz 60-tick Biometric Dial & Privacy Shield overlay
 │   ├── FaceScanSettingsView.swift # MacBook Security Control Center & Audit Log in Settings
@@ -211,9 +214,9 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
 │   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
 │   ├── BatteryAlertSound.swift    # 48 kHz harmonic chimes for Full, Low & Charger alerts
-│   ├── NotchView.swift            # Concave liquid surface, ears & interactive update row
-│   ├── ShadeView.swift            # Toggles, window snap, media, AirDrop shelf, clipboard
-│   ├── VolumeController.swift     # CoreAudio + CGEventTap OSD replacement
+│   ├── NotchView.swift            # Concave liquid glass surface, refined hover & ears
+│   ├── ShadeView.swift            # Horizontal monochrome Control Center, Shelf & Inbox
+│   ├── VolumeController.swift     # CoreAudio Output/Input switcher, Mic Mute & HUD
 │   ├── WindowManager.swift        # Accessibility snap & R×C project grid tiling
 │   ├── Monitors.swift             # Off-main-thread fullscreen video hide, downloads & clipboard
 │   ├── NotificationWatcher.swift  # On-device WAL + Live AX banner takeover
@@ -280,9 +283,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.5.11',
+    version: '1.6.0',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Apple Native Monochrome Horizontal Control Center — Redesigned the Dynamic Island Shade into a compact, space-efficient horizontal Control Center on frosted dark glass with unified monochrome surfaces, segmented navigation (Controls · Shelf · Inbox with ⌘1–⌘3), shared Quick Controls + expandable More Controls, and an upgraded monochrome Hover Island.',
+      'Dynamic Island Smart Window Tiling — Drag any application window by its title bar up to the Dynamic Island (MacBook notch or external display) to arrange 7 native layouts (Fill Screen, Left/Right Half, Centered, Three Columns, Four Grid 2×2, Focus + Two Side) with persistent multi-window slot sessions, manual & previewed Auto-Fill, Escape cancel restore, and Undo.',
+      '18 Native macOS System Controls & Productivity Tools — Added Display Brightness (DisplayServices), Apple Silicon Keyboard Backlight (CoreBrightness), Bluetooth power & paired devices (IOBluetooth), CoreAudio Output/Input switching & hardware Mic Mute, Battery Health & Power menu (Lock Screen, Sleep Mac), Screenshot/Record triggers, live Network Speed & VPN monitor, Quick Launch, and Quick Files.',
+    ],
+  },
+  {
+    version: '1.5.11',
+    date: '2026-12-09',
+    tag: 'Privacy Shield',
     highlights: [
       'Instant Sleep & Lid-Open Privacy Shield Handoff — Keeps KramaIsland’s Privacy Shield armed across macOS’s brief display-sleep wake curtain so waking from sleep or lifting your MacBook lid immediately shows the full-screen Privacy Shield + Dynamic Island Face Scan for hands-free unlock.',
       'Zero-Flash Lid-Close Pre-Shielding — Pre-raises the Privacy Shield on single-display lid close (with the camera completely off while asleep) while leaving external monitors uninterrupted in clamshell desk mode.',

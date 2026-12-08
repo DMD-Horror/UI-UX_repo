@@ -205,10 +205,10 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Instant Sleep & Lid Face Scan`,
-      'MacBook Password Gate & Privacy Shield',
-      'Always-On Dynamic Island Persistence',
-      '3-Attempt Face Scan Retry & Native Battery',
+      `${release.tag} · Monochrome Horizontal Control Center`,
+      'Drag Any Window to Dynamic Island · Smart Tiling',
+      '18 Native macOS Controls · Brightness, BT, Audio & VPN',
+      'Instant Sleep & Lid Face Scan · Password Gate',
       'Studio Mouse Sounds · 8 smooth profiles',
       'Pure Swift · 100% on-device · MIT',
     ],
