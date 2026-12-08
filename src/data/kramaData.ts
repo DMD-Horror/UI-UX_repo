@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.5.10',
-  releaseDate: '2026-12-05',
+  version: '1.5.11',
+  releaseDate: '2026-12-09',
   dmgSize: '4.4 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -280,9 +280,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.5.11',
+    date: '2026-12-09',
+    tag: 'Latest',
+    highlights: [
+      'Instant Sleep & Lid-Open Privacy Shield Handoff — Keeps KramaIsland’s Privacy Shield armed across macOS’s brief display-sleep wake curtain so waking from sleep or lifting your MacBook lid immediately shows the full-screen Privacy Shield + Dynamic Island Face Scan for hands-free unlock.',
+      'Zero-Flash Lid-Close Pre-Shielding — Pre-raises the Privacy Shield on single-display lid close (with the camera completely off while asleep) while leaving external monitors uninterrupted in clamshell desk mode.',
+      'Clear macOS Lock Screen Guidance — Explains Apple’s native Lock Screen isolation inside Settings ▸ Face Scan with one-click Lock Screen… setup for hands-free Face ID unlock on every wake.',
+    ],
+  },
+  {
     version: '1.5.10',
     date: '2026-12-05',
-    tag: 'Latest',
+    tag: 'Lid + Auth',
     highlights: [
       'Reliable Sleep & Lid-Open Face Scan — Added real-time IOKit AppleClamshellState lid monitoring, live WindowServer lock-state checks, DarkWake filtering, and 4× automatic camera-wake retries so lifting your MacBook lid or waking from idle sleep reliably launches Face Scan.',
       'MacBook Password Gate Before Face Scan Setup — Enrolling, updating, resetting, or disabling Face Scan now requires native MacBook login password verification first via Apple LocalAuthentication (SecAccessControl .devicePasscode), and Touch ID fallback switches cleanly to password entry.',
