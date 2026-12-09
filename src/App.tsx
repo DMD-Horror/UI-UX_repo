@@ -227,8 +227,8 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · On-Device Very High Security Guard`,
-      'Malware, Fake Apple App, Cookie-Port & Intrusion Defense',
+      `${release.tag} · Deep Hidden Files & Patched-App Scanner`,
+      'On-Device Very High Security Guard · UF_HIDDEN, Dylibs & CDP 9222',
       'Instant ⌃⌥L Lock · Monochrome Horizontal Control Center',
       'Drag Any Window to Dynamic Island · Smart Tiling',
       '18 Native macOS Controls · Brightness, BT, Audio & VPN',

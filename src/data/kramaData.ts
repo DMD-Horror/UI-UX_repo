@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.2',
+  version: '1.6.3',
   releaseDate: '2026-12-09',
   dmgSize: '5.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -301,9 +301,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.2',
+    version: '1.6.3',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Deep Hidden Files & chflags UF_HIDDEN Scanner — Added a dedicated one-click Hidden Files Scan (in Settings ▸ Security, Menu Bar ▸ Security Guard, ⌥ Space Launcher, and automatically inside Deep Mac Checks) that sweeps hidden dotfiles, macOS UF_HIDDEN stealth executables, /Users/Shared, /tmp, ~/Library/Caches, ~/Library/Scripts, and hidden setuid-root binaries with zero TCC popups.',
+      'Cracked, Self-Signed & Dylib-Injected App Detector — Audits /Applications and ~/Applications to catch re-signed apps with no Apple Developer Team ID, tampered signatures, invisible UF_HIDDEN non-Apple apps, injected crack/patch libraries (such as CoreInject.dylib), and app-patcher leftovers (CorePatch).',
+      'Root Helpers & Browser Native Hosts Audit — Verifies code signatures across /Library/PrivilegedHelperTools, flags deprecated /Library/StartupItems, and inspects Chrome/Firefox NativeMessagingHosts bridges alongside all v1.6.2 Very High Security Guard protections.',
+    ],
+  },
+  {
+    version: '1.6.2',
+    date: '2026-12-09',
+    tag: 'Security Guard',
     highlights: [
       'On-Device Very High Security Guard — Added selectable Standard, High, and Very High protection levels with live Dynamic Island alerts, drag-to-notch Scan File, one-click Stop Process & Move to Trash, and an interactive Settings ▸ Security dashboard (100% local, zero cloud uploads).',
       'Real-Time Malware, Infostealer & Fake Apple App Hunter — Event-driven kernel watchers on ~/Downloads, ~/Library/Caches, and LaunchAgents/LaunchDaemons catch fake Apple system apps (such as unsigned Finder.app in Caches), stealth background apps, Unicode RLO / double-extension spoofing, tampered signatures, Mach-O infostealer strings, and hidden BTM login items (sfltool dumpbtm).',
