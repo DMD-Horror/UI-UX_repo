@@ -26,7 +26,7 @@ import {
   VolumeX,
   Wifi,
 } from 'lucide-react'
-import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react'
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { SHOWCASE_STATES, type ShowcaseState } from '../data/kramaData'
 import { playTick } from '../lib/sound'
@@ -148,6 +148,7 @@ export function HeroNotchFrame({
   const [tilingPreset, setTilingPreset] = useState<TilingPresetId>('focus2')
 
   // Live Interactive Face Scan simulator state
+  const reduceMotion = useReducedMotion()
   const [faceUnlocked, setFaceUnlocked] = useState(false)
   const [faceScanning, setFaceScanning] = useState(false)
 
@@ -178,7 +179,7 @@ export function HeroNotchFrame({
       playTick(soundEnabled, 'confirm')
       setFaceScanning(false)
       setFaceUnlocked(true)
-    }, 950)
+    }, 1650)
   }
 
   return (
@@ -342,7 +343,7 @@ export function HeroNotchFrame({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.98 }}
                   transition={{ duration: 0.22, ease: EASE_SETTLE }}
-                  className="w-full max-w-[660px] rounded-[22px] border border-white/14 bg-[#111113]/95 p-3 text-left shadow-2xl shadow-black/80 backdrop-blur-xl sm:p-3.5"
+                  className="w-full max-w-[532px] rounded-[22px] border border-white/14 bg-[#111113]/95 p-3 text-left shadow-2xl shadow-black/80 backdrop-blur-xl sm:p-3.5"
                 >
                   {/* Compact Header */}
                   <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
@@ -418,10 +419,10 @@ export function HeroNotchFrame({
                             {[
                               { label: 'Dark Mode', on: ccDark, toggle: () => setCcDark((v) => !v), Icon: Moon },
                               { label: 'Wi-Fi', on: ccWifi, toggle: () => setCcWifi((v) => !v), Icon: Wifi },
-                              { label: 'Keep Awake', on: ccAwake, toggle: () => setCcAwake((v) => !v), Icon: Coffee },
+                              { label: 'Awake', on: ccAwake, toggle: () => setCcAwake((v) => !v), Icon: Coffee },
                               { label: 'Quiet', on: quiet, toggle: () => setQuiet((v) => !v), Icon: BellOff },
-                              { label: 'Mirror', on: ccMirror, toggle: () => setCcMirror((v) => !v), Icon: Camera },
-                              { label: 'Focus', on: ccFocus, toggle: () => setCcFocus((v) => !v), Icon: Moon },
+                              ...(ccMore ? [{ label: 'Mirror', on: ccMirror, toggle: () => setCcMirror((v) => !v), Icon: Camera },
+                              { label: 'Focus', on: ccFocus, toggle: () => setCcFocus((v) => !v), Icon: Moon }] : []),
                             ].map((tile) => (
                               <button
                                 key={tile.label}
@@ -1004,38 +1005,29 @@ export function HeroNotchFrame({
                 >
                   {/* Dynamic Island Face Scan Capsule */}
                   <div className="flex items-center gap-3 rounded-[26px] border border-white/16 bg-black px-5 py-3 shadow-2xl">
-                    <motion.div
-                      animate={faceScanning ? { rotate: 360 } : { rotate: 0 }}
-                      transition={
-                        faceScanning
-                          ? { duration: 1.1, repeat: Number.POSITIVE_INFINITY, ease: 'linear' }
-                          : { duration: 0.2 }
-                      }
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border-2 ${
-                        faceUnlocked
-                          ? 'border-emerald-400 bg-emerald-400/15 text-emerald-400'
-                          : faceScanning
-                            ? 'border-white/70 border-t-transparent text-white'
-                            : 'border-white/20 bg-white/5 text-white/85'
-                      }`}
-                    >
+                    <svg aria-hidden="true" viewBox="0 0 32 32" className="size-9 shrink-0" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path stroke={faceUnlocked ? '#64ce81' : '#86c9ef'} d="M3 10V7Q3 3 7 3H10 M22 3H25Q29 3 29 7V10 M29 22V25Q29 29 25 29H22 M10 29H7Q3 29 3 25V22" />
                       {faceUnlocked ? (
-                        <Check className="h-5 w-5" />
+                        <motion.path d="m9 16 5 5 9-10" stroke="#64ce81" strokeWidth="2.5"
+                          initial={{ pathLength: reduceMotion ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38 }} />
                       ) : (
-                        <ScanFace className="h-5 w-5" />
+                        <path stroke="#eee" d="M10.5 11.5V14 M21.5 11.5V14 M16.5 12V17Q16.5 18.5 14.5 18.5 M11 21Q16 26 21 21" />
                       )}
-                    </motion.div>
+                      {faceScanning && <motion.path d="M5 5H27" stroke="#86c9ef" opacity="0.7"
+                        initial={{ y: reduceMotion ? 11 : 0 }} animate={{ y: reduceMotion ? 11 : [0, 22, 0] }}
+                        transition={{ duration: 1.65, repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut' }} />}
+                    </svg>
                     <div className="text-left">
                       <div className="text-xs font-semibold text-white">
                         {faceUnlocked
-                          ? 'Face Verified · 98% Match'
+                          ? 'Face verified'
                           : faceScanning
                             ? 'Scanning Face (1/3)…'
                             : 'MacBook Privacy Shield Active'}
                       </div>
                       <div className="font-mono text-[10px] text-zinc-400">
                         {faceUnlocked
-                          ? 'Unlocked via on-device Apple Vision'
+                          ? 'Privacy Shield unlocked · Demo'
                           : 'Press ⌃⌥L · Touch ID & Password fallback'}
                       </div>
                     </div>
