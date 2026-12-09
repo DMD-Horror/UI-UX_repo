@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.4',
+  version: '1.6.5',
   releaseDate: '2026-12-09',
   dmgSize: '5.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -301,9 +301,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.4',
+    version: '1.6.5',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Compact Dynamic Island Notifications & Inbox — Slimmed drop-in notification banners from 396–456 pt down to a sleek 332 pt capsule (28 × 28 icon, 11.5 pt headline, 2-line 10 pt body, 16–18 pt buttons & OTP/link pills, 1.5 pt countdown bar) and compacted Inbox app cards & hover rows.',
+      'Real macOS Notification Center Sync — Removed the 24-hour cutoff in NotificationWatcher so all active real alerts in usernoted load into Inbox, fixed macOS 26/27 thre thread-ID and bundle-name resolution, tracked lastRecID in WAL polling, added automatic Inbox tab sync + manual Sync (↻), and kept Settings Preview from polluting Inbox.',
+      'Zero-Truncation Control Center Polish — Fixed clipped and wrapped labels across More Controls (Mic, Capture | Record | AirDrop | Screen, single-line Scan File & Audit capsules, Bluetooth inline spacing), Battery (Settings), Shelf (4 readable Quick Launch tiles, File Shelf, Docs scope), and narrow-column Privacy Lock.',
+    ],
+  },
+  {
+    version: '1.6.4',
+    date: '2026-12-09',
+    tag: 'Compact Pro',
     highlights: [
       'Compact Pro Control Center (548 × 296 pt) — Cut the default Dynamic Island Control Center footprint by ~50% (down from 720 × 450 pt) with sharper 22 pt corners, updated Mini / Compact / Balanced / Wide presets in Settings ▸ General, and automatic migration for existing default display profiles.',
       'Zero-Void Symmetrical Two-Column Layout — Balanced the left column (Quick Controls + Battery) and right column (Display & Keyboard, Speakers / Now Playing, inline Timer strip, and Calendar) so both columns align cleanly with no empty bottom gap.',

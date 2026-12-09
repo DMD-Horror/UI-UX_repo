@@ -227,7 +227,8 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Compact Pro Control Center (548 × 296 pt)`,
+      `${release.tag} · Sleek 332 pt Real Notifications & Compact Pro UI`,
+      'Compact Pro Control Center (548 × 296 pt) · Zero-Truncation Polish',
       'Deep Hidden Files & Patched-App Scanner · Very High Security Guard',
       'Instant ⌃⌥L Lock · Symmetrical Monochrome Control Center',
       'Drag Any Window to Dynamic Island · Smart Tiling',
