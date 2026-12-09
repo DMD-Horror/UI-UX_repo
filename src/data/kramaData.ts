@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.10',
-  releaseDate: '2026-12-09',
+  version: '1.6.11',
+  releaseDate: '2026-12-10',
   dmgSize: '5.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -317,9 +317,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.11',
+    date: '2026-12-10',
+    tag: 'Latest',
+    highlights: [
+      'Refined Battery Status — Live battery alerts now use an animated gauge with clear Charging, Hold, Full, Low Power and On Battery states.',
+      'Cleaner Live Activities — Battery alerts stay compact and readable, including on external or notchless displays.',
+      'Refined Face Scan — The viewfinder uses a smoother scan band and more detailed, stable face detection artwork.',
+      'More Accurate Controls — Stale battery charge flags no longer override a disconnected Mac, and low-power details stay consistent.',
+    ],
+  },
+  {
     version: '1.6.10',
     date: '2026-12-09',
-    tag: 'Latest',
+    tag: 'Calendar & Weather',
     highlights: [
       'Compact Controls — The expanded island opens at 532 points wide. Four primary toggles stay visible, with Mirror and Focus under More Controls.',
       'Calendar and Quick Notes — Browse a week or month alongside your macOS Calendar agenda. Create local notes and preview Markdown inside the island.',
