@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.3',
+  version: '1.6.4',
   releaseDate: '2026-12-09',
   dmgSize: '5.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -301,9 +301,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.3',
+    version: '1.6.4',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Compact Pro Control Center (548 × 296 pt) — Cut the default Dynamic Island Control Center footprint by ~50% (down from 720 × 450 pt) with sharper 22 pt corners, updated Mini / Compact / Balanced / Wide presets in Settings ▸ General, and automatic migration for existing default display profiles.',
+      'Zero-Void Symmetrical Two-Column Layout — Balanced the left column (Quick Controls + Battery) and right column (Display & Keyboard, Speakers / Now Playing, inline Timer strip, and Calendar) so both columns align cleanly with no empty bottom gap.',
+      'Sharper Apple-Native Typography & Single-Line Tiles — Slimmed Quick Control tiles to sleek 30 pt single-line monochrome pills (removing repetitive On/Off subtitles while keeping active Focus/Muted details), tightened the header (13 pt tabular clock, 19 pt segmented tabs, 22 pt circular icons), and refined sliders, Calendar badges, and Media artwork.',
+    ],
+  },
+  {
+    version: '1.6.3',
+    date: '2026-12-09',
+    tag: 'Hidden Scan',
     highlights: [
       'Deep Hidden Files & chflags UF_HIDDEN Scanner — Added a dedicated one-click Hidden Files Scan (in Settings ▸ Security, Menu Bar ▸ Security Guard, ⌥ Space Launcher, and automatically inside Deep Mac Checks) that sweeps hidden dotfiles, macOS UF_HIDDEN stealth executables, /Users/Shared, /tmp, ~/Library/Caches, ~/Library/Scripts, and hidden setuid-root binaries with zero TCC popups.',
       'Cracked, Self-Signed & Dylib-Injected App Detector — Audits /Applications and ~/Applications to catch re-signed apps with no Apple Developer Team ID, tampered signatures, invisible UF_HIDDEN non-Apple apps, injected crack/patch libraries (such as CoreInject.dylib), and app-patcher leftovers (CorePatch).',
