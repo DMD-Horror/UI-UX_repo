@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.6',
+  version: '1.6.10',
   releaseDate: '2026-12-09',
-  dmgSize: '5.1 MB',
+  dmgSize: '5.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -51,7 +51,7 @@ export const MARQUEE_ROW_TWO = [
 ] as const
 
 export interface ShowcaseState {
-  id: 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
+  id: 'controls' | 'calendar' | 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
   label: string
   badge: string
   image: string
@@ -63,9 +63,25 @@ export interface ShowcaseState {
 
 export const SHOWCASE_STATES: ShowcaseState[] = [
   {
+    id: 'controls',
+    label: 'Controls',
+    badge: 'macOS · 532 pt',
+    image: '/assets/controls-1.6.10.png',
+    headline: 'Four everyday controls under the notch',
+    caption: 'Toggle Dark Mode, Wi-Fi, Awake or Quiet. Expand More Controls for Mirror and Focus, or open the battery row to see its health.',
+  },
+  {
+    id: 'calendar',
+    label: 'Calendar',
+    badge: 'macOS · Sample agenda',
+    image: '/assets/calendar-1.6.10.png',
+    headline: 'Your week and agenda at a glance',
+    caption: 'Choose a day to read its events or switch to the full month. Events come from macOS Calendar with your permission.',
+  },
+  {
     id: 'shade',
-    label: 'Control Center',
-    badge: 'Live Interactive · Click Notch · ⌘1–⌘3',
+    label: 'Try controls',
+    badge: 'Interactive demo',
     image: '/assets/shade.png',
     headline: 'Monochrome Horizontal Control Center, Shelf & Inbox',
     caption:
@@ -301,9 +317,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.6',
+    version: '1.6.10',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Compact Controls — The expanded island opens at 532 points wide. Four primary toggles stay visible, with Mirror and Focus under More Controls.',
+      'Calendar and Quick Notes — Browse a week or month alongside your macOS Calendar agenda. Create local notes and preview Markdown inside the island.',
+      'Face Scan — A single viewfinder sweeps during scanning and draws a checkmark after verification. Reduce Motion shows a still icon for each state.',
+      'Local weather — Expand Widgets to see weather for your location after granting permission.',
+    ],
+  },
+  {
+    version: '1.6.6',
+    date: '2026-12-09',
+    tag: 'Notifications',
     highlights: [
       'Persistent Notification Clear & Dismiss — Saved dismissed notification IDs and a Clear timestamp cutoff in UserDefaults so cleared alerts stay permanently gone across both Refresh and app restarts while keeping macOS usernoted strictly read-only.',
       'Smart Refresh (New Alerts Only) — Updated the Inbox Refresh (↻) button to check macOS Notification Center strictly for newly arrived alerts instead of restoring previously cleared notifications.',

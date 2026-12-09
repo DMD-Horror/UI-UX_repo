@@ -101,7 +101,7 @@ const FEATURE_CELLS = [
     tint: 'text-[#1447e6] dark:text-[#90c5ff]',
     badge: 'v1.6',
     title: 'Monochrome horizontal Control Center',
-    desc: 'Apple Native dark glass horizontal workspace with Controls, Shelf & Inbox tabs (⌘1–⌘3), shared Quick Controls, expandable More Controls, and a clean monochrome Hover Island.',
+    desc: 'A 532-point workspace for Controls, Calendar, Shelf, Notes and Inbox. Expand the battery row or More Controls when you need details.',
   },
   {
     icon: Grid2X2,
@@ -220,20 +220,16 @@ function LandingContent() {
   const [darkMode, setDarkMode] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('shade')
+  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('controls')
   const [selectedCodeTab, setSelectedCodeTab] = useState<CodeTabId>('dmg')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [headerScrolled, setHeaderScrolled] = useState(false)
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Persistent Real Notifications & Compact Pro UI`,
-      'Compact Pro Control Center (548 × 296 pt) · Zero-Truncation Polish',
-      'Deep Hidden Files & Patched-App Scanner · Very High Security Guard',
-      'Instant ⌃⌥L Lock · Symmetrical Monochrome Control Center',
-      'Drag Any Window to Dynamic Island · Smart Tiling',
-      '18 Native macOS Controls · Brightness, BT, Audio & VPN',
-      'Pure Swift · 100% on-device · MIT',
+      `${release.tag} · Compact Controls for macOS`,
+      'Your calendar and quick notes under the notch',
+      'Face Scan with an animated viewfinder',
     ],
     [release.tag],
   )
