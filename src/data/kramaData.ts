@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.5',
+  version: '1.6.6',
   releaseDate: '2026-12-09',
   dmgSize: '5.1 MB',
   minMacOs: 'macOS 13.0+',
@@ -301,9 +301,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.5',
+    version: '1.6.6',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'Persistent Notification Clear & Dismiss — Saved dismissed notification IDs and a Clear timestamp cutoff in UserDefaults so cleared alerts stay permanently gone across both Refresh and app restarts while keeping macOS usernoted strictly read-only.',
+      'Smart Refresh (New Alerts Only) — Updated the Inbox Refresh (↻) button to check macOS Notification Center strictly for newly arrived alerts instead of restoring previously cleared notifications.',
+      'Clean 7-Day Real History Window — Scoped usernoted history sync to the past 7 days so recent real macOS notifications load accurately while months-old uncollected macOS ghost rows stay hidden.',
+    ],
+  },
+  {
+    version: '1.6.5',
+    date: '2026-12-09',
+    tag: 'Compact Alerts',
     highlights: [
       'Compact Dynamic Island Notifications & Inbox — Slimmed drop-in notification banners from 396–456 pt down to a sleek 332 pt capsule (28 × 28 icon, 11.5 pt headline, 2-line 10 pt body, 16–18 pt buttons & OTP/link pills, 1.5 pt countdown bar) and compacted Inbox app cards & hover rows.',
       'Real macOS Notification Center Sync — Removed the 24-hour cutoff in NotificationWatcher so all active real alerts in usernoted load into Inbox, fixed macOS 26/27 thre thread-ID and bundle-name resolution, tracked lastRecID in WAL polling, added automatic Inbox tab sync + manual Sync (↻), and kept Settings Preview from polluting Inbox.',
