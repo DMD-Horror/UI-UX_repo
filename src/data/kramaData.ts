@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.1',
+  version: '1.6.2',
   releaseDate: '2026-12-09',
-  dmgSize: '4.7 MB',
+  dmgSize: '5.1 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -225,6 +225,9 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── FaceScanEngine.swift       # On-device Vision biometrics, Keychain, Liveness & Touch ID
 │   ├── FaceScanView.swift         # 120 Hz 60-tick Biometric Dial & Privacy Shield overlay
 │   ├── FaceScanSettingsView.swift # MacBook Security Control Center & Audit Log in Settings
+│   ├── SecurityShieldEngine.swift # Very High Security Guard: malware, BTM, CDP 9222 & RAT defense
+│   ├── SecurityShieldView.swift   # Dynamic Island threat alerts with Stop Process & Move to Trash
+│   ├── SecuritySettingsView.swift # Security Level selector, drag-to-scan & 10-point Mac posture
 │   ├── HelloGreetingView.swift    # 120 Hz Canvas cursive "hello" calligraphy & shimmer
 │   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
 │   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
@@ -298,9 +301,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.1',
+    version: '1.6.2',
     date: '2026-12-09',
     tag: 'Latest',
+    highlights: [
+      'On-Device Very High Security Guard — Added selectable Standard, High, and Very High protection levels with live Dynamic Island alerts, drag-to-notch Scan File, one-click Stop Process & Move to Trash, and an interactive Settings ▸ Security dashboard (100% local, zero cloud uploads).',
+      'Real-Time Malware, Infostealer & Fake Apple App Hunter — Event-driven kernel watchers on ~/Downloads, ~/Library/Caches, and LaunchAgents/LaunchDaemons catch fake Apple system apps (such as unsigned Finder.app in Caches), stealth background apps, Unicode RLO / double-extension spoofing, tampered signatures, Mach-O infostealer strings, and hidden BTM login items (sfltool dumpbtm).',
+      'Intrusion, Session-Hijack & 10-Point Mac Posture Audit — Detects active SSH/VNC/ARD sessions, remote-control/RAT software (AnyDesk, TeamViewer, RustDesk, etc.), open browser remote-debugging ports (:9222 cookie-theft risk), setuid-root privilege escalation in user-writable folders, SMB guest sharing, shell/crontab injections, active proxies, and optional camera & microphone activation alerts.',
+    ],
+  },
+  {
+    version: '1.6.1',
+    date: '2026-12-09',
+    tag: '⌃⌥L Lock',
     highlights: [
       'Instant ⌃⌥L Lock with Dynamic Island (Privacy Shield) — Added a dedicated global ⌃⌥L hotkey (via CGEventTap + fallback monitors) to lock all displays immediately with KramaIsland’s full-screen Privacy Shield and live Dynamic Island Face Scan (plus Touch ID & MacBook password fallback), bypassing Apple’s isolated native Lock Screen.',
       'One-Click Lock Everywhere — Promoted Lock with Dynamic Island (⌃⌥L) to the top of the Control Center Power menu (always visible), updated the Menu Bar shortcut, added it to the ⌥ Space Command Launcher, and documented ⌃⌥L inside Settings ▸ Face Scan.',

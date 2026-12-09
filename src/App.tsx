@@ -227,11 +227,11 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Monochrome Horizontal Control Center`,
+      `${release.tag} · On-Device Very High Security Guard`,
+      'Malware, Fake Apple App, Cookie-Port & Intrusion Defense',
+      'Instant ⌃⌥L Lock · Monochrome Horizontal Control Center',
       'Drag Any Window to Dynamic Island · Smart Tiling',
       '18 Native macOS Controls · Brightness, BT, Audio & VPN',
-      'Instant Sleep & Lid Face Scan · Password Gate',
-      'Studio Mouse Sounds · 8 smooth profiles',
       'Pure Swift · 100% on-device · MIT',
     ],
     [release.tag],
