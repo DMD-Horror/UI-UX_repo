@@ -68,7 +68,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     badge: 'Christmas theme preview',
     image: '/assets/night-snow-controls.png',
     headline: 'Snow caught in the light',
-    caption: 'White flakes drift across a black island. Santa and his sleigh pass beside the camera while the controls stay in the foreground.',
+    caption: 'White flakes drift across a black island. Santa’s red sleigh catches a glint of gold as it passes beside the camera.',
   },
   {
     id: 'controls',
