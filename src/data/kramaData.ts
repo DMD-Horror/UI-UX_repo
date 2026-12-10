@@ -51,7 +51,7 @@ export const MARQUEE_ROW_TWO = [
 ] as const
 
 export interface ShowcaseState {
-  id: 'controls' | 'calendar' | 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
+  id: 'night-snow' | 'controls' | 'calendar' | 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
   label: string
   badge: string
   image: string
@@ -62,6 +62,14 @@ export interface ShowcaseState {
 }
 
 export const SHOWCASE_STATES: ShowcaseState[] = [
+  {
+    id: 'night-snow',
+    label: 'Night snow',
+    badge: 'Christmas theme preview',
+    image: '/assets/night-snow-controls.png',
+    headline: 'Snow caught in the light',
+    caption: 'White flakes drift across a black island. Santa’s red sleigh catches a glint of gold as it passes beside the camera.',
+  },
   {
     id: 'controls',
     label: 'Controls',
