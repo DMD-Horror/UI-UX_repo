@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.11',
+  version: '1.6.12',
   releaseDate: '2026-12-10',
-  dmgSize: '5.6 MB',
+  dmgSize: '5.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -317,9 +317,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.11',
+    version: '1.6.12',
     date: '2026-12-10',
     tag: 'Latest',
+    highlights: [
+      'Christmas Theme — Enable a snowy evergreen island with gold trim, snowfall, holiday letterpress details and a warm seasonal accent.',
+      'Flying Santa Sleigh — A custom animated Santa and reindeer scene travels beside the notch on supported expanded island surfaces.',
+      'Seasonal Controls — The Christmas theme is configurable from Appearance & Feel and respects Reduce Motion preferences.',
+      'Architecture Guide — The in-repo architecture documentation maps package targets, runtime flow and feature source ownership.',
+    ],
+  },
+  {
+    version: '1.6.11',
+    date: '2026-12-10',
+    tag: 'Battery & Face Scan',
     highlights: [
       'Refined Battery Status — Live battery alerts now use an animated gauge with clear Charging, Hold, Full, Low Power and On Battery states.',
       'Cleaner Live Activities — Battery alerts stay compact and readable, including on external or notchless displays.',

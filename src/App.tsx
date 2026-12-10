@@ -227,9 +227,9 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Compact Controls for macOS`,
-      'Your calendar and quick notes under the notch',
-      'Face Scan with an animated viewfinder',
+      `${release.tag} · Christmas Theme for macOS`,
+      'Snowfall and Santa beside the notch',
+      'Reduce Motion stays clear and accessible',
     ],
     [release.tag],
   )
