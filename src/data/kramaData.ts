@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.12',
+  version: '1.6.20',
   releaseDate: '2026-12-10',
-  dmgSize: '5.7 MB',
+  dmgSize: '5.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -325,9 +325,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.12',
+    version: '1.6.20',
     date: '2026-12-10',
     tag: 'Latest',
+    highlights: [
+      'Moonlit Snowfall — White flakes drift across the dark island for a quiet night-snow look.',
+      'Colorful Santa Sleigh — Santa’s red sleigh, reindeer and warm gold details retain their color against the monochrome snow.',
+      'Seasonal Palette — The holiday artwork balances a moonlit black island with bright snow and vivid sleigh details.',
+      'Updated Showcase — Preview the refined Christmas island in the landing-page gallery.',
+    ],
+  },
+  {
+    version: '1.6.12',
+    date: '2026-12-10',
+    tag: 'Christmas Theme',
     highlights: [
       'Christmas Theme — Enable a snowy evergreen island with gold trim, snowfall, holiday letterpress details and a warm seasonal accent.',
       'Flying Santa Sleigh — A custom animated Santa and reindeer scene travels beside the notch on supported expanded island surfaces.',
