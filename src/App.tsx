@@ -220,7 +220,7 @@ function LandingContent() {
   const [darkMode, setDarkMode] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('controls')
+  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('night-snow')
   const [selectedCodeTab, setSelectedCodeTab] = useState<CodeTabId>('dmg')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [headerScrolled, setHeaderScrolled] = useState(false)
@@ -228,7 +228,7 @@ function LandingContent() {
   const heroTaglines = useMemo(
     () => [
       `${release.tag} · Christmas Theme for macOS`,
-      'Snowfall and Santa beside the notch',
+      'White snow in the night light',
       'Reduce Motion stays clear and accessible',
     ],
     [release.tag],
