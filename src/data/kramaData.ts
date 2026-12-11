@@ -123,7 +123,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     image: '/assets/compact.png',
     headline: 'On-Device Face Scan Security & Privacy Shield Lock',
     caption:
-      'Keychain-encrypted 360° Apple Vision biometrics with MacBook password gate, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
+      'Reliable Keychain-backed 360° Apple Vision biometrics with MacBook password gate, isolated profile storage tests, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
     shortcut: '⌃⌥L',
     interactive: true,
   },
@@ -333,6 +333,7 @@ export const CHANGELOG_ENTRIES: {
       'Colorful Santa Sleigh — Santa’s red sleigh, reindeer and warm gold details retain their color against the monochrome snow.',
       'Seasonal Palette — The holiday artwork balances a moonlit black island with bright snow and vivid sleigh details.',
       'Updated Showcase — Preview the refined Christmas island in the landing-page gallery.',
+      'Face Scan Keychain Hardening — Enrollment now requires successful macOS Keychain persistence, stale profiles cannot unlock devices without enrollment, and isolated lifecycle tests cover save, replace, delete and denied-access behavior.',
     ],
   },
   {
