@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.20',
-  releaseDate: '2026-12-10',
+  version: '1.6.21',
+  releaseDate: '2026-12-11',
   dmgSize: '5.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -325,15 +325,14 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.20',
-    date: '2026-12-10',
+    version: '1.6.21',
+    date: '2026-12-11',
     tag: 'Latest',
     highlights: [
-      'Moonlit Snowfall — White flakes drift across the dark island for a quiet night-snow look.',
-      'Colorful Santa Sleigh — Santa’s red sleigh, reindeer and warm gold details retain their color against the monochrome snow.',
-      'Seasonal Palette — The holiday artwork balances a moonlit black island with bright snow and vivid sleigh details.',
-      'Updated Showcase — Preview the refined Christmas island in the landing-page gallery.',
-      'Face Scan Keychain Hardening — Enrollment now requires successful macOS Keychain persistence, stale profiles cannot unlock devices without enrollment, and isolated lifecycle tests cover save, replace, delete and denied-access behavior.',
+      'Keychain-Backed Enrollment — Face Scan now requires a successful macOS Keychain write before enrollment completes.',
+      'Verified Unlocks Only — Live face detection cannot unlock a device when no owner profile is enrolled.',
+      'Safer Profile Reset — Stale enrollment and scan work is canceled during reset, with explicit legacy-profile cleanup.',
+      'Isolated Keychain Coverage — Save, replace, delete, concurrent insert and denied-access behavior are covered by focused tests.',
     ],
   },
   {
