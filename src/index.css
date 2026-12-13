@@ -20,8 +20,6 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif-accent: "Instrument Serif", Georgia, serif;
-  --font-hand: "Caveat", cursive;
-  --font-pixel: "Pixelify Sans", "Geist Mono", ui-monospace, monospace;
   --ease-settle: cubic-bezier(0.23, 1, 0.32, 1);
   --expo-out: linear(
     0 0%,
@@ -94,6 +92,13 @@
   kbd {
     font-family: var(--font-mono);
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
 }
 
 /* Keep all custom component classes inside @layer components so Tailwind v4 utility classes
@@ -107,11 +112,7 @@
     font-family: var(--font-serif-accent);
   }
 
-  .font-hand {
-    font-family: var(--font-hand);
-  }
-
-  /* Signature khqrpay.dev outer 12px dot-matrix canvas */
+  /* Signature architectural outer 12px dot-matrix canvas */
   .sheet-dots {
     background-color: var(--paper);
   }
@@ -375,17 +376,6 @@
       black 90%,
       transparent 100%
     );
-  }
-
-  /* Footer pixel typography system */
-  .footer-type {
-    font-family: var(--font-pixel);
-    letter-spacing: 0.02em;
-  }
-
-  .footer-type code,
-  .footer-type .font-mono {
-    font-family: var(--font-pixel);
   }
 }
 

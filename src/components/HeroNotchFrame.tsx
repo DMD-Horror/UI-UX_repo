@@ -151,6 +151,8 @@ export function HeroNotchFrame({
   const reduceMotion = useReducedMotion()
   const [faceUnlocked, setFaceUnlocked] = useState(false)
   const [faceScanning, setFaceScanning] = useState(false)
+  const [faceGestureRequired, setFaceGestureRequired] = useState(false)
+  const [faceStage, setFaceStage] = useState<'idle' | 'gesture' | 'comparing' | 'verified'>('idle')
 
   // Cursor-tracked subtle monochrome specular glow across the dark macOS stage
   const mx = useMotionValue(450)
@@ -175,11 +177,24 @@ export function HeroNotchFrame({
     playTick(soundEnabled, 'soft')
     setFaceUnlocked(false)
     setFaceScanning(true)
-    window.setTimeout(() => {
-      playTick(soundEnabled, 'confirm')
-      setFaceScanning(false)
-      setFaceUnlocked(true)
-    }, 1650)
+    if (faceGestureRequired) {
+      setFaceStage('gesture')
+      window.setTimeout(() => setFaceStage('comparing'), 900)
+      window.setTimeout(() => {
+        playTick(soundEnabled, 'confirm')
+        setFaceScanning(false)
+        setFaceUnlocked(true)
+        setFaceStage('verified')
+      }, 1900)
+    } else {
+      setFaceStage('comparing')
+      window.setTimeout(() => {
+        playTick(soundEnabled, 'confirm')
+        setFaceScanning(false)
+        setFaceUnlocked(true)
+        setFaceStage('verified')
+      }, 1450)
+    }
   }
 
   return (
@@ -230,10 +245,10 @@ export function HeroNotchFrame({
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={quiet ? 'quiet' : active.id}
-                initial={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: 4, filter: 'blur(2px)' }}
-                transition={{ duration: 0.18, ease: EASE_SETTLE }}
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.16, ease: EASE_SETTLE }}
                 className="whitespace-nowrap"
               >
                 {quiet ? 'Quiet · 1h' : active.label}
@@ -244,7 +259,7 @@ export function HeroNotchFrame({
 
           <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-zinc-400 tabular-nums sm:gap-2.5">
             <span>{effectiveVolume}%</span>
-            <span className="hidden sm:inline">Wed 2:08 AM</span>
+            <span className="hidden sm:inline">Sun 2:08 PM</span>
           </div>
         </div>
 
@@ -349,9 +364,9 @@ export function HeroNotchFrame({
                   <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-mono text-sm font-semibold tracking-tight text-white tabular-nums">
-                        2:08 AM
+                        2:08 PM
                       </span>
-                      <span className="text-[10.5px] text-zinc-400">Wed, 9 Dec</span>
+                      <span className="text-[10.5px] text-zinc-400">Sun, 13 Dec</span>
                     </div>
 
                     <div className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.05] p-0.5">
@@ -386,6 +401,7 @@ export function HeroNotchFrame({
                       <button
                         type="button"
                         onClick={() => onSelectState('launcher')}
+                        aria-label="Open Search launcher preview"
                         title="Search (⌥ Space)"
                         className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:bg-white/16 hover:text-white"
                       >
@@ -394,12 +410,16 @@ export function HeroNotchFrame({
                       <button
                         type="button"
                         onClick={() => onSelectState('facescan')}
+                        aria-label="Open Privacy Shield preview"
                         title="Lock with Dynamic Island (⌃⌥L)"
                         className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:bg-white/16 hover:text-white"
                       >
                         <Power className="h-3 w-3" />
                       </button>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-6 w-6 items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300"
+                      >
                         <Settings className="h-3 w-3" />
                       </span>
                     </div>
@@ -526,7 +546,7 @@ export function HeroNotchFrame({
                                 <span>↓ 4.2 MB/s · ↑ 640 KB/s</span>
                                 <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] text-emerald-400">
                                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                                  VPN On
+                                  Shield Max
                                 </span>
                               </div>
                             </div>
@@ -689,7 +709,7 @@ export function HeroNotchFrame({
                             <Folder className="h-2.5 w-2.5" /> Quick Files · Recent
                           </div>
                           <div className="space-y-1 text-[10.5px]">
-                            {['KramaIsland-v1.6.0.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
+                            {['KramaIsland-v1.6.22.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
                               (file) => (
                                 <div
                                   key={file}
@@ -708,8 +728,8 @@ export function HeroNotchFrame({
                           <div className="mb-1.5 text-[9px] font-semibold tracking-wider text-zinc-400 uppercase">
                             Quick Launch
                           </div>
-                          <div className="grid grid-cols-5 gap-1 text-center text-[9px] text-zinc-300">
-                            {['Safari', 'Xcode', 'Terminal', 'Notes', 'Finder'].map((app) => (
+                          <div className="grid grid-cols-4 gap-1 text-center text-[9px] text-zinc-300">
+                            {['Safari', 'Xcode', 'Terminal', 'Notes'].map((app) => (
                               <div
                                 key={app}
                                 className="rounded-lg border border-white/8 bg-white/[0.04] py-2"
@@ -775,7 +795,7 @@ export function HeroNotchFrame({
                           <span className="font-mono text-[9.5px] text-zinc-500">4m ago</span>
                         </div>
                         <p className="mt-1 text-[10.5px] text-zinc-400">
-                          Release v1.6.0 published — signed DMG ready for automatic in-app update.
+                          Release v1.6.22 published — signed DMG ready for automatic in-app update.
                         </p>
                       </div>
                     </div>
@@ -913,9 +933,9 @@ export function HeroNotchFrame({
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <div className="font-mono text-base font-semibold tracking-tight text-white tabular-nums">
-                        2:08 AM
+                        2:08 PM
                       </div>
-                      <div className="text-[10.5px] text-zinc-400">Wed, 9 Dec</div>
+                      <div className="text-[10.5px] text-zinc-400">Sun, 13 Dec</div>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span className="inline-flex h-6 items-center gap-1 rounded-full border border-white/10 bg-white/10 px-2 font-mono text-[10px] font-semibold text-white">
@@ -925,6 +945,7 @@ export function HeroNotchFrame({
                       <button
                         type="button"
                         onClick={() => onSelectState('launcher')}
+                        aria-label="Open Launcher preview"
                         className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:text-white"
                       >
                         <Search className="h-3 w-3" />
@@ -935,6 +956,7 @@ export function HeroNotchFrame({
                           setCcTab('inbox')
                           onSelectState('shade')
                         }}
+                        aria-label="Open Inbox preview"
                         className="relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:text-white"
                       >
                         <Bell className="h-3 w-3" />
@@ -948,6 +970,7 @@ export function HeroNotchFrame({
                           setCcTab('controls')
                           onSelectState('shade')
                         }}
+                        aria-label="Open Control Center preview"
                         className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:text-white"
                       >
                         <SlidersHorizontal className="h-3 w-3" />
@@ -1021,24 +1044,28 @@ export function HeroNotchFrame({
                       <div className="text-xs font-semibold text-white">
                         {faceUnlocked
                           ? 'Face verified'
-                          : faceScanning
-                            ? 'Scanning Face (1/3)…'
-                            : 'MacBook Privacy Shield Active'}
+                          : faceStage === 'gesture'
+                            ? 'Open your mouth'
+                            : faceScanning
+                              ? 'Comparing profile…'
+                              : 'MacBook Privacy Shield Active'}
                       </div>
                       <div className="font-mono text-[10px] text-zinc-400">
                         {faceUnlocked
-                          ? 'Privacy Shield unlocked · Demo'
-                          : 'Press ⌃⌥L · Touch ID & Password fallback'}
+                          ? 'Scoped access granted · Keychain profile'
+                          : faceStage === 'gesture'
+                            ? 'Optional movement liveness check'
+                            : '⌃⌥L · Touch ID & Mac password fallback'}
                       </div>
                     </div>
                   </div>
 
                   {/* Frosted Lock Shield Card */}
                   <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur-md">
-                    <div className="font-mono text-2xl font-semibold tracking-tight text-white">
+                    <div className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums">
                       2:08
                     </div>
-                    <div className="mt-0.5 text-xs text-zinc-400">Wednesday, December 9</div>
+                    <div className="mt-0.5 text-xs text-zinc-400">Sunday, December 13</div>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                       <button
                         type="button"
@@ -1046,25 +1073,38 @@ export function HeroNotchFrame({
                         className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-xs font-semibold text-zinc-950 transition hover:bg-white"
                       >
                         <ScanFace className="h-3.5 w-3.5" />
-                        {faceScanning ? 'Verifying…' : faceUnlocked ? 'Scan Again' : 'Test Face Scan'}
+                        {faceScanning ? 'Verifying…' : faceUnlocked ? 'Scan Again' : 'Scan Face'}
                       </button>
-                      <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 font-mono text-[11px] text-zinc-300">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playTick(soundEnabled, 'soft')
+                          setFaceGestureRequired((v) => !v)
+                          setFaceUnlocked(false)
+                          setFaceStage('idle')
+                        }}
+                        className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 font-mono text-[11px] transition ${
+                          faceGestureRequired
+                            ? 'border-white/35 bg-white/15 text-white'
+                            : 'border-white/12 bg-white/[0.06] text-zinc-300 hover:border-white/25'
+                        }`}
+                      >
                         <Lock className="h-3 w-3" />
-                        ⌃⌥L Privacy Shield
-                      </span>
+                        Gesture: {faceGestureRequired ? 'On' : 'Off'}
+                      </button>
                     </div>
                   </div>
                 </motion.div>
               )}
 
-              {/* 5–7. REAL SCREENSHOT STATES (LAUNCHER, NOTIFICATIONS, LIVE ACTIVITY) */}
+              {/* 5–7. REAL SCREENSHOT STATES (CALENDAR, LAUNCHER, NOTIFICATIONS) */}
               {!active.interactive && (
                 <motion.div
                   key={active.id}
-                  initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -8, scale: 0.97, filter: 'blur(3px)' }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.65 }}
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: EASE_SETTLE }}
                   className="mt-4 max-w-full overflow-hidden rounded-2xl border border-white/12 bg-black shadow-2xl shadow-black/75"
                 >
                   <img

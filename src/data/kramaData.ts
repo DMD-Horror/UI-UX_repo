@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.21',
-  releaseDate: '2026-12-11',
-  dmgSize: '5.6 MB',
+  version: '1.6.22',
+  releaseDate: '2026-12-13',
+  dmgSize: '5.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -51,7 +51,7 @@ export const MARQUEE_ROW_TWO = [
 ] as const
 
 export interface ShowcaseState {
-  id: 'night-snow' | 'controls' | 'calendar' | 'shade' | 'tiling' | 'hover' | 'facescan' | 'launcher' | 'banner' | 'activity'
+  id: 'shade' | 'tiling' | 'facescan' | 'calendar' | 'hover' | 'launcher' | 'banner'
   label: string
   badge: string
   image: string
@@ -63,43 +63,19 @@ export interface ShowcaseState {
 
 export const SHOWCASE_STATES: ShowcaseState[] = [
   {
-    id: 'night-snow',
-    label: 'Night snow',
-    badge: 'Christmas theme preview',
-    image: '/assets/night-snow-controls.png',
-    headline: 'Snow caught in the light',
-    caption: 'White flakes drift across a black island. Santa’s red sleigh catches a glint of gold as it passes beside the camera.',
-  },
-  {
-    id: 'controls',
-    label: 'Controls',
-    badge: 'macOS · 532 pt',
-    image: '/assets/controls-1.6.10.png',
-    headline: 'Four everyday controls under the notch',
-    caption: 'Toggle Dark Mode, Wi-Fi, Awake or Quiet. Expand More Controls for Mirror and Focus, or open the battery row to see its health.',
-  },
-  {
-    id: 'calendar',
-    label: 'Calendar',
-    badge: 'macOS · Sample agenda',
-    image: '/assets/calendar-1.6.10.png',
-    headline: 'Your week and agenda at a glance',
-    caption: 'Choose a day to read its events or switch to the full month. Events come from macOS Calendar with your permission.',
-  },
-  {
     id: 'shade',
-    label: 'Try controls',
-    badge: 'Interactive demo',
-    image: '/assets/shade.png',
+    label: 'Control Center',
+    badge: 'Interactive Demo · Click Notch · ⌘1–⌘3',
+    image: '/assets/controls-1.6.10.png',
     headline: 'Monochrome Horizontal Control Center, Shelf & Inbox',
     caption:
-      'Apple Native monochrome dark glass with Controls, Shelf, and Inbox tabs, Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health, Power menu, Quick Files & Clipboard.',
+      'Apple Native dark glass with Controls, Shelf, and Inbox tabs, Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health, Security Shield, Quick Files & Clipboard.',
     interactive: true,
   },
   {
     id: 'tiling',
     label: 'Smart Tiling',
-    badge: 'Live Interactive · Drag Window to Notch',
+    badge: 'Interactive Demo · Drag Window to Notch',
     image: '/assets/shade.png',
     headline: 'Drag Any App Window onto the Dynamic Island to Tile',
     caption:
@@ -107,53 +83,53 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
     interactive: true,
   },
   {
-    id: 'hover',
-    label: 'Hover Island',
-    badge: 'Live Interactive · 120 fps Dark Glass',
-    image: '/assets/hover.png',
-    headline: 'Clean Monochrome Hover Surface & Instant Audio Mute',
+    id: 'facescan',
+    label: 'Face Scan',
+    badge: 'Interactive Demo · ⌃⌥L Privacy Shield',
+    image: '/assets/compact.png',
+    headline: 'Guided On-Device Face Scan & Scoped Privacy Shield',
     caption:
-      'Compact frosted dark glass hover readout with time, date, battery, Search, Inbox, Control Center, and one-click speaker mute — or drag any file near the notch to reveal AirDrop | File Shelf.',
+      'Continuous 8-sample guided setup with Keychain-backed Apple Vision feature prints, optional mouth-movement liveness check, surface-scoped Shade & Shield access, and Touch ID / Mac password fallback.',
+    shortcut: '⌃⌥L',
     interactive: true,
   },
   {
-    id: 'facescan',
-    label: 'Face Scan',
-    badge: 'Live Interactive · ⌃⌥L Privacy Shield',
-    image: '/assets/compact.png',
-    headline: 'On-Device Face Scan Security & Privacy Shield Lock',
+    id: 'calendar',
+    label: 'Calendar',
+    badge: 'macOS Native · EventKit Agenda',
+    image: '/assets/calendar-1.6.10.png',
+    headline: 'Week, Month & Daily Agenda Right Under the Notch',
     caption:
-      'Reliable Keychain-backed 360° Apple Vision biometrics with MacBook password gate, isolated profile storage tests, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
-    shortcut: '⌃⌥L',
+      'Browse your schedule by day or switch to the full month alongside one-click Zoom, Google Meet, and Teams Join buttons — plus local Markdown Quick Notes (⌃⌥N) and local weather.',
+  },
+  {
+    id: 'hover',
+    label: 'Hover Island',
+    badge: 'Interactive Demo · 120 fps Dark Glass',
+    image: '/assets/hover.png',
+    headline: 'Clean Monochrome Hover Surface & Instant Audio Mute',
+    caption:
+      'Compact frosted dark glass hover readout with time, date, battery, Search, Inbox, Control Center, and one-click speaker mute — or drag any file near the notch to reveal AirDrop | File Shelf | Scan File.',
     interactive: true,
   },
   {
     id: 'launcher',
     label: 'Launcher',
-    badge: '⌥ Space',
+    badge: '⌥ Space · Command Bar',
     image: '/assets/launcher.png',
-    headline: 'Raycast-Style Command Bar',
+    headline: 'Raycast-Style Command Bar Inside the Notch',
     caption:
-      'Fuzzy app search ranked by frequency, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), clipboard lookup, Privacy Shield lock, and quick system actions.',
+      'Fuzzy app search ranked by frequency, Spotlight files, safe calculator, unit conversions (5 km to mi, 100 f in c), clipboard lookup, Security Guard scans, and instant system actions.',
     shortcut: '⌥ Space',
   },
   {
     id: 'banner',
     label: 'Notifications',
-    badge: 'Banner Takeover',
+    badge: '332 pt Capsule · Banner Takeover',
     image: '/assets/banner.png',
-    headline: 'Universal Notification Mirroring & 2FA Copy',
+    headline: 'Compact Real Notifications, Persistent Clear & 2FA Copy',
     caption:
-      'Dual-engine capture mirrors alerts from all apps and browsers, auto-dismisses macOS’s original top-right banners, detects 2FA/OTP codes for one-click copy, and groups bursts.',
-  },
-  {
-    id: 'activity',
-    label: 'Live Activity',
-    badge: 'Updates · AirPods · Power',
-    image: '/assets/activity.png',
-    headline: 'Update Alerts, AirPods Battery, Charger & Downloads HUD',
-    caption:
-      'Drops interactive Update Available alerts with 1-click install, AirPods L/R/Case battery, charger chimes, ~/Downloads progress rings, AirDrop status, and Shortcuts JSON activities.',
+      'Dual-engine Notification Center sync auto-dismisses macOS’s original top-right banners, detects 2FA/OTP codes for one-click copy, persists cleared alerts cleanly, and extracts meeting Join links.',
   },
 ]
 
@@ -246,6 +222,10 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── SmartWindowTilingEngine.swift # Window drag detection, multi-display frames & sessions
 │   ├── SmartWindowTilingView.swift   # Monochrome 7-layout drag picker & multi-window slots
 │   ├── SystemControlCenter.swift  # Native Brightness, Keyboard Light, Bluetooth, Net/VPN, Files
+│   ├── FaceCapturePolicy.swift    # Guided 8-sample setup & paired frame matching policy
+│   ├── FaceGestureChallenge.swift # Optional pixel-normalized mouth movement liveness check
+│   ├── FacePrivacyAccess.swift    # Surface-scoped Shade/Shield & single-use Settings auth
+│   ├── FaceProfileKeychain.swift  # Isolated Keychain CRUD & legacy profile migration
 │   ├── FaceScanEngine.swift       # On-device Vision biometrics, Keychain, Liveness & Touch ID
 │   ├── FaceScanView.swift         # 120 Hz 60-tick Biometric Dial & Privacy Shield overlay
 │   ├── FaceScanSettingsView.swift # MacBook Security Control Center & Audit Log in Settings
@@ -303,8 +283,8 @@ export const PERMISSIONS_MATRIX: {
   },
   {
     name: 'Camera',
-    requiredFor: 'On-device Face Scan Security, Away Auto-Lock, and Camera Mirror check before calls',
-    privacyNote: '100% on-device Apple Vision — Keychain feature prints only, zero photos ever saved',
+    requiredFor: 'Face Scan, Privacy Shield return checks, Away Auto-Lock, and Camera Mirror',
+    privacyNote: '100% on-device Apple Vision — Keychain feature prints only; zero camera photos or video saved',
   },
   {
     name: 'Bluetooth',
@@ -325,9 +305,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.22',
+    date: '2026-12-13',
+    tag: 'Latest',
+    highlights: [
+      'Guided Face Scan Setup — Replaced free-form enrollment with a continuous 8-sample guided sequence (look ahead, turn slightly to either side, look back) pairing geometry and Vision feature prints from the same frame, verified by macOS before starting and before saving to Keychain.',
+      'Optional Mouth Gesture Liveness — Added an opt-in Require a mouth gesture movement check during scans (pixel-normalized lip openness across continuous frames) while keeping Touch ID and your Mac password as alternatives.',
+      'Surface-Scoped Privacy Access — Scoped camera and macOS approvals strictly to the requesting Privacy Shield or Control Center Shade visit, ending Shade access on close and blocking stale callbacks from affecting newer lock or Settings requests.',
+      'Expanded Security Test Suite — Added dedicated unit tests for FaceCapturePolicy, FaceGestureChallenge, FacePrivacyAccess, FaceSettingsAuthorization, and FaceProfileArchive (30 passing tests).',
+    ],
+  },
+  {
     version: '1.6.21',
     date: '2026-12-11',
-    tag: 'Latest',
+    tag: 'Keychain',
     highlights: [
       'Keychain-Backed Enrollment — Face Scan now requires a successful macOS Keychain write before enrollment completes.',
       'Verified Unlocks Only — Live face detection cannot unlock a device when no owner profile is enrolled.',
