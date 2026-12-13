@@ -29,19 +29,17 @@ interface RevealProps {
   y?: number
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 20 }: RevealProps) {
+export function Reveal({ children, className = '', delay = 0, y = 14 }: RevealProps) {
   const reduced = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y, scale: 0.988, filter: 'blur(4px)' }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        type: 'spring',
-        stiffness: 240,
-        damping: 26,
-        mass: 0.72,
+        duration: 0.34,
+        ease: EASE_SETTLE,
         delay,
       }}
     >
@@ -54,24 +52,20 @@ const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.068,
-      delayChildren: 0.04,
+      staggerChildren: 0.045,
+      delayChildren: 0.02,
     },
   },
 }
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18, scale: 0.985, filter: 'blur(3px)' },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    filter: 'blur(0px)',
     transition: {
-      type: 'spring',
-      stiffness: 250,
-      damping: 26,
-      mass: 0.7,
+      duration: 0.3,
+      ease: EASE_SETTLE,
     },
   },
 }
