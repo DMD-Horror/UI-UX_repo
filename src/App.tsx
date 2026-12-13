@@ -1,8 +1,8 @@
 import {
   ArrowRight,
   Bell,
+  Calendar,
   Check,
-  ClipboardCheck,
   Code2,
   Copy,
   Cpu,
@@ -10,7 +10,6 @@ import {
   ExternalLink,
   Grid2X2,
   HardDrive,
-  Layers,
   Lock,
   Menu,
   Monitor,
@@ -18,6 +17,7 @@ import {
   Radio,
   RefreshCw,
   ScanFace,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -29,14 +29,10 @@ import {
 } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AsciiOcean } from './components/AsciiOcean'
 import { HeroNotchFrame } from './components/HeroNotchFrame'
-import { AnimatedWordmark } from './components/motion/AnimatedWordmark'
 import {
-  AnimatedCurvedArrow,
   AnimatedFaqItem,
   AnimatedVolumeIcon,
-  CursorTiltIcon,
   DarkSideIcon,
   IconSwap,
   MotionProvider,
@@ -45,7 +41,6 @@ import {
   RevealItem,
   ScrollProgressBar,
   ScrollToTop,
-  ShimmeringText,
   TextSwap,
 } from './components/motion/MotionPrimitives'
 import { SpotlightCell } from './components/motion/SpotlightCell'
@@ -59,6 +54,7 @@ import {
   LINKS,
   MARQUEE_ROW_ONE,
   MARQUEE_ROW_TWO,
+  PERMISSIONS_MATRIX,
   SHOWCASE_STATES,
   buildCodeTabs,
   type CodeTabId,
@@ -98,79 +94,80 @@ function InlineCodeText({ text }: { text: string }) {
 const FEATURE_CELLS = [
   {
     icon: SlidersHorizontal,
-    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
-    badge: 'v1.6',
-    title: 'Monochrome horizontal Control Center',
-    desc: 'A 532-point workspace for Controls, Calendar, Shelf, Notes and Inbox. Expand the battery row or More Controls when you need details.',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    badge: '⌘1–⌘3',
+    title: 'Compact Pro Control Center',
+    desc: 'Monochrome frosted dark-glass workspace organized into Controls, Shelf, and Inbox tabs with single-line 30 pt toggles, expandable More Controls, and a clean Hover Island.',
   },
   {
     icon: Grid2X2,
-    tint: 'text-[#b75000] dark:text-[#ffd236]',
-    badge: 'v1.6',
-    title: 'Dynamic Island Smart Window Tiling',
-    desc: 'Drag any window onto the notch to pick from 7 layouts (Fill, Left/Right, Center, 3 Columns, 2×2 Grid, Focus + 2) with multi-window slot sessions, Auto-Fill preview, Esc restore & Undo.',
-  },
-  {
-    icon: Sun,
-    tint: 'text-[#007492] dark:text-[#53eafd]',
-    badge: 'v1.6',
-    title: '18 native macOS controls & tools',
-    desc: 'Real DisplayServices brightness, Apple Silicon keyboard backlight, IOBluetooth devices, CoreAudio Output/Input & Mic Mute, Battery Health, Power menu, Network/VPN, Quick Files & Launch.',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    badge: '7 layouts',
+    title: 'Dynamic Island Smart Tiling',
+    desc: 'Drag any window onto the notch to snap into 7 layouts (Fill, Halves, Center, 3 Columns, 2×2 Grid, Focus + 2) with multi-window slot sessions, live previews, Esc cancel, and Undo.',
   },
   {
     icon: ScanFace,
     tint: 'text-[#008138] dark:text-[#05df72]',
     badge: '⌃⌥L',
-    title: 'Face Scan & Privacy Shield lock',
-    desc: 'On-device 360° Apple Vision biometrics encrypted in Keychain, MacBook password gate, sleep/lid-open Privacy Shield handoff, Touch ID fallback, and instant ⌃⌥L Lock with Dynamic Island.',
+    title: 'Guided Face Scan & Privacy Shield',
+    desc: 'Continuous 8-sample guided enrollment in macOS Keychain, optional mouth-movement liveness check, surface-scoped Shade & Shield access, and Touch ID / Mac password fallback.',
   },
   {
-    icon: Radio,
-    tint: 'text-[#007492] dark:text-[#53eafd]',
-    title: 'Zero-lag AirDrop & File Shelf',
-    desc: 'Drag any file, folder, or web image near the notch to reveal dual AirDrop | File Shelf zones with pre-warmed native sharing and instant O(1) drag-out.',
+    icon: ShieldAlert,
+    tint: 'text-[#008138] dark:text-[#05df72]',
+    badge: 'On-Device',
+    title: 'Security Guard & Hidden-File Audit',
+    desc: 'Real-time ~/Downloads and ~/Library/Caches watchers, UF_HIDDEN & patched-app scanner, BTM/LaunchAgent persistence checks, browser :9222 cookie-theft guard, and 10-point Mac posture.',
   },
   {
-    icon: Volume2,
-    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
-    title: 'Native CoreAudio Volume & devices',
-    desc: 'Intercepts hardware volume and mute keys via CGEventTap, replaces macOS’s default HUD, switches Output/Input devices, and toggles hardware Microphone Mute.',
-  },
-  {
-    icon: Monitor,
-    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
-    title: 'Multi-display & full-screen auto-hide',
-    desc: 'Runs across MacBook built-in notch + external monitors with per-display sizing, stacked-display seam support, and automatic per-screen hiding during full-screen videos.',
-  },
-  {
-    icon: Music,
-    tint: 'text-[#7008e7] dark:text-[#c4b4ff]',
-    title: 'Universal Now Playing',
-    desc: 'Bundled MediaRemoteAdapter dylib for macOS 15.4+ plus direct controls for Apple Music, Spotify, VLC, TV, Podcasts, IINA, Safari, and Chromium browser tabs.',
+    icon: Sun,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: '18 Native macOS Controls',
+    desc: 'Real DisplayServices brightness, Apple Silicon keyboard backlight, IOBluetooth devices, CoreAudio Output/Input & Mic Mute, Battery Health, Power menu, Network speed & VPN.',
   },
   {
     icon: Bell,
-    tint: 'text-[#c20039] dark:text-[#ffa2ae]',
-    title: 'Banner takeover & 2FA copy',
-    desc: 'Dual-engine Notification Center capture auto-dismisses macOS’s top-right banners, detects 2FA/OTP codes for one-click copy, and extracts meeting Join links.',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Compact Notifications & 2FA Copy',
+    desc: 'Sleek 332 pt drop-in banners with native banner takeover, persistent Clear & smart Refresh against read-only usernoted history, one-click 2FA/OTP copy, and meeting Join links.',
   },
   {
-    icon: ClipboardCheck,
-    tint: 'text-[#008138] dark:text-[#05df72]',
-    title: 'Boot-session clipboard & launcher',
-    desc: 'Raycast-style ⌥ Space launcher with fuzzy search, Spotlight files, calculator, and unit converter — plus clipboard history that wipes automatically on shutdown.',
+    icon: Radio,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Zero-Lag AirDrop & File Shelf',
+    desc: 'Drag any file, folder, or web image near the notch to reveal AirDrop, File Shelf, and Scan File zones with pre-warmed native NSSharingService and instant drag-out.',
   },
   {
-    icon: Layers,
-    tint: 'text-[#7008e7] dark:text-[#c4b4ff]',
-    title: 'Studio Mouse Sounds & cursive "hello"',
-    desc: '48 kHz polyphonic left/right click acoustic studio (8 smooth profiles, 0% idle CPU) plus a synchronized 120 Hz Apple-style cursive "hello" startup greeting.',
+    icon: Volume2,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Native CoreAudio Volume HUD',
+    desc: 'Intercepts hardware volume and mute keys via CGEventTap, replaces macOS’s default overlay, supports ⌥⇧ 1/64 fine steps, switches audio devices, and toggles hardware Mic Mute.',
+  },
+  {
+    icon: Calendar,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    badge: '⌃⌥N',
+    title: 'Calendar, Quick Notes & Weather',
+    desc: 'Browse your macOS Calendar week and month agenda with one-click meeting Join, jot local Markdown Quick Notes inside the island, and check permission-gated local forecasts.',
+  },
+  {
+    icon: Music,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Universal Now Playing',
+    desc: 'Bundled MediaRemoteAdapter dylib for macOS 15.4+ plus direct controls for Apple Music, Spotify, VLC, Apple TV, Podcasts, IINA, Safari, and Chromium browser tabs.',
+  },
+  {
+    icon: Monitor,
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Multi-Display & Full-Screen Auto-Hide',
+    desc: 'Runs across your built-in MacBook notch and external monitors with per-display sizing, stacked-display seam support, and automatic per-screen hiding during full-screen videos.',
   },
   {
     icon: RefreshCw,
     tint: 'text-[#008138] dark:text-[#05df72]',
-    title: 'Automatic signed in-place updates',
-    desc: 'Zero-quota ETag checks pop an interactive Dynamic Island HUD, native Update Alert window, and Menu Bar badge — verifying the signature and preserving macOS permissions.',
+    title: 'Signed Auto-Updates & Studio Audio',
+    desc: 'Zero-quota GitHub Releases ETag checks verify the signing certificate before swapping in place (preserving TCC grants), alongside 48 kHz Mouse Sound Studio and ⌥ Space Launcher.',
   },
 ]
 
@@ -179,38 +176,45 @@ const PRIVACY_CELLS = [
     icon: Lock,
     tint: 'text-[#008138] dark:text-[#05df72]',
     title: '100% on-device processing',
-    desc: 'No user accounts, no cloud backend, no analytics, and zero telemetry. Every notification, clipboard entry, and audio meter stays strictly on your Mac.',
+    desc: 'No user accounts, no cloud backend, no analytics, and zero telemetry. Every notification, clipboard entry, biometric print, and audio meter stays strictly on your Mac.',
   },
   {
     icon: WifiOff,
-    tint: 'text-[#1447e6] dark:text-[#90c5ff]',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
     title: 'Strict Offline Mode',
     desc: 'The only optional network call is a lightweight ETag check against GitHub Releases. Flip Strict Offline Mode in Settings to cut off network access completely.',
   },
   {
     icon: HardDrive,
-    tint: 'text-[#b75000] dark:text-[#ffd236]',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
     title: 'Auto-wiping boot clipboard',
-    desc: 'Skips concealed password-manager items, persists across app restarts only within the active kern.boottime, and clears automatically on shutdown.',
+    desc: 'Skips concealed password-manager items, persists across app restarts only within the active kern.boottime, and clears automatically on macOS shutdown.',
   },
   {
     icon: ShieldCheck,
-    tint: 'text-[#007492] dark:text-[#53eafd]',
-    title: 'Read-only notification watch',
-    desc: 'Full Disk Access reads macOS’s usernoted SQLite/WAL strictly read-only. Calendar, Camera Mirror, and Bluetooth are only requested when enabled.',
+    tint: 'text-[#008138] dark:text-[#05df72]',
+    title: 'Keychain-backed & read-only',
+    desc: 'Face Scan stores Vision prints in macOS Keychain with zero saved photos, and Notification Center reads usernoted SQLite/WAL strictly read-only.',
   },
   {
     icon: Sparkles,
-    tint: 'text-[#7008e7] dark:text-[#c4b4ff]',
-    title: 'Signature-verified updater',
-    desc: 'In-app updates verify the downloaded bundle matches your running certificate before swapping in place, keeping every macOS TCC grant intact.',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
+    title: 'Signature-verified updates',
+    desc: 'In-app updates verify the downloaded bundle matches your running certificate before swapping in place, keeping every macOS TCC permission intact.',
   },
   {
     icon: Cpu,
-    tint: 'text-[#c20039] dark:text-[#ffa2ae]',
+    tint: 'text-[#006ee8] dark:text-[#90c5ff]',
     title: '~0.8% idle CPU · zero dependencies',
-    desc: 'Pure Swift, SwiftUI, AppKit, and CoreAudio with off-main-thread watchers, zero pasteboard IPC on mouse moves, and zero third-party packages.',
+    desc: 'Pure Swift, SwiftUI, AppKit, and CoreAudio with off-main-thread watchers, zero pasteboard IPC on mouse moves, and zero third-party Swift packages.',
   },
+]
+
+const ENGINEERING_METRICS = [
+  { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
+  { value: '0', label: 'Dependencies', detail: 'Pure Swift, AppKit & CoreAudio' },
+  { value: '30 / 30', label: 'Automated tests', detail: 'Keychain, Face Scan & modules' },
+  { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
 const SHORTCUTS_JSON = `echo '{"title":"Build Complete","subtitle":"main · 12s","symbol":"hammer.fill","progress":1,"seconds":5}' > ~/Library/Application\\ Support/KramaIsland/activity.json`
@@ -220,16 +224,17 @@ function LandingContent() {
   const [darkMode, setDarkMode] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('night-snow')
+  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('shade')
   const [selectedCodeTab, setSelectedCodeTab] = useState<CodeTabId>('dmg')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [headerScrolled, setHeaderScrolled] = useState(false)
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Christmas Theme for macOS`,
-      'White snow in the night light',
-      'Reduce Motion stays clear and accessible',
+      `${release.tag} · Guided Face Scan, Privacy Shield & Compact Control Center`,
+      'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
+      'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
+      'On-Device Security Guard · Real Notifications · Signed Auto-Updates',
     ],
     [release.tag],
   )
@@ -252,9 +257,6 @@ function LandingContent() {
     root.classList.toggle('dark', darkMode)
   }, [darkMode])
 
-  /**
-   * chanhdai.com circular-blur View Transition theme switch
-   */
   const toggleTheme = useCallback(
     (e?: React.MouseEvent<HTMLElement>) => {
       playTick(soundEnabled, 'metal')
@@ -285,7 +287,6 @@ function LandingContent() {
     [soundEnabled],
   )
 
-  // chanhdai.com global `D` hotkey for instant Light / Dark switching
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return
@@ -328,41 +329,38 @@ function LandingContent() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)]">
-      {/* STICKY HEADER with chanhdai.com ScrollProgressBar + Scroll-aware shadow */}
+    <div className="flex min-h-dvh flex-col bg-[var(--paper)] text-[var(--ink)]">
+      {/* STICKY NAVIGATION HEADER */}
       <header
-        className={`sticky top-0 z-50 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--paper)_86%,transparent)] px-0 backdrop-blur-md transition-shadow duration-200 sm:px-2 ${
-          headerScrolled ? 'shadow-[0_1px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]' : ''
+        className={`sticky top-0 z-50 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--paper)_88%,transparent)] px-0 backdrop-blur-md transition-shadow duration-200 sm:px-2 ${
+          headerScrolled
+            ? 'shadow-[0_1px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]'
+            : ''
         }`}
       >
         <div className="mx-auto flex h-[56px] max-w-[1024px] items-center justify-between gap-2 px-3 sm:px-4">
-          {/* Brand Wordmark */}
           <a
             href="#"
             onClick={() => playTick(soundEnabled)}
             className="mr-auto flex items-center gap-2 text-sm tracking-tight"
           >
-            <motion.img
-              whileHover={{ rotate: -6, scale: 1.08 }}
-              transition={SPRING_SNAPPY}
+            <img
               src="/assets/icon.png"
               alt="KramaIsland icon"
-              className="h-5 w-5 rounded-[5px] ring-1 ring-black/10 dark:ring-white/15"
+              className="size-5 rounded-[5px] ring-1 ring-black/10 dark:ring-white/15"
             />
-            <span className="font-bold text-[#006ee8]">
-              Krama<span className="font-mono font-medium text-[var(--ink)]">[Island]</span>
-            </span>
-            <span className="hidden rounded-full border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--muted)] sm:inline">
+            <span className="font-semibold text-[var(--ink)]">KramaIsland</span>
+            <span className="hidden rounded-full border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--muted)] tabular-nums sm:inline">
               {release.tag}
             </span>
           </a>
 
-          {/* Nav Links */}
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {[
-              { href: '#how-it-works', label: 'How it works' },
+              { href: '#how-it-works', label: 'Overview' },
               { href: '#features', label: 'Features' },
               { href: '#release-notes', label: "What's new" },
+              { href: '#privacy', label: 'Security' },
               { href: '#install', label: 'Install' },
               { href: '#questions', label: 'FAQ' },
             ].map((link) => (
@@ -383,20 +381,19 @@ function LandingContent() {
               target="_blank"
               rel="noreferrer"
               aria-label="KramaIsland GitHub repository"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--muted)] transition hover:bg-[var(--fill)] hover:text-[var(--ink)]"
+              className="inline-flex size-8 items-center justify-center rounded-md text-[var(--muted)] transition hover:bg-[var(--fill)] hover:text-[var(--ink)]"
             >
-              <GitHubIcon className="h-4 w-4" />
+              <GitHubIcon className="size-4" />
             </a>
 
-            {/* chanhdai.com DarkSideIcon Theme Toggle + [D] shortcut hint */}
             <button
               type="button"
               onClick={(e) => toggleTheme(e)}
               aria-label="Toggle light and dark mode (press D)"
               title="Toggle theme (D)"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--muted)] transition hover:bg-[var(--fill)] hover:text-[var(--ink)]"
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-[var(--muted)] transition hover:bg-[var(--fill)] hover:text-[var(--ink)]"
             >
-              <DarkSideIcon className="h-3.5 w-3.5" />
+              <DarkSideIcon className="size-3.5" />
             </button>
 
             <a
@@ -410,32 +407,32 @@ function LandingContent() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Open menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--muted)] hover:bg-[var(--fill)] md:hidden"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-[var(--muted)] hover:bg-[var(--fill)] md:hidden"
             >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
           </div>
         </div>
 
-        {/* Spring Scroll Progress Hairline */}
         <ScrollProgressBar />
 
-        {/* Animated Mobile Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: EASE_SETTLE }}
+              transition={{ duration: 0.2, ease: EASE_SETTLE }}
               className="mx-auto max-w-[1024px] overflow-hidden border-t border-[var(--rule)] bg-[var(--paper)] px-4 md:hidden"
             >
               <div className="flex flex-col gap-1 py-3">
                 {[
-                  { href: '#how-it-works', label: 'How it works' },
+                  { href: '#how-it-works', label: 'Overview' },
                   { href: '#features', label: 'Features' },
                   { href: '#release-notes', label: "What's new" },
+                  { href: '#privacy', label: 'Security & Privacy' },
                   { href: '#install', label: 'Install' },
                   { href: '#questions', label: 'FAQ' },
                 ].map((link) => (
@@ -450,7 +447,7 @@ function LandingContent() {
                 ))}
                 <a href={release.dmgUrl} className="krama-btn-primary mt-2 w-full">
                   Download KramaIsland {release.tag}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="size-4" />
                 </a>
               </div>
             </motion.div>
@@ -458,35 +455,34 @@ function LandingContent() {
         </AnimatePresence>
       </header>
 
-      {/* MAIN DOT-MATRIX CANVAS WITH CENTERED 1024px ARCHITECTURAL SHEET */}
+      {/* MAIN ARCHITECTURAL SHEET */}
       <main className="sheet-dots flex w-full flex-1 flex-col overflow-x-clip px-0 sm:px-2">
         <div className="sheet-frame relative">
-          {/* ================= 1. HERO SECTION (Choreographed Entrance Flow) ================= */}
+          {/* ================= 1. HERO SECTION ================= */}
           <section className="relative">
-            <div className="px-4 pt-9 pb-6 text-center sm:pt-15">
-              {/* chanhdai.com TextSwap live rotating capability pill */}
-              <motion.div
+            <div className="px-4 pt-10 pb-6 text-center sm:pt-16">
+              <motion.a
+                href="#release-notes"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.36, ease: EASE_SETTLE }}
-                className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1"
+                transition={{ duration: 0.3, ease: EASE_SETTLE }}
+                className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 transition hover:border-[var(--edge)]"
               >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#006ee8]" />
+                <span className="size-1.5 shrink-0 rounded-full bg-[var(--brand-blue)]" />
                 <TextSwap
                   items={heroTaglines}
-                  intervalSec={3.4}
+                  intervalSec={3.8}
                   className="font-mono text-[11px] font-medium text-[var(--ink-soft)] sm:text-xs"
                 />
-              </motion.div>
+              </motion.a>
 
               <motion.h1
-                initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.48, delay: 0.06, ease: EASE_SETTLE }}
-                className="mx-auto max-w-[38rem] text-[1.85rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-[var(--ink)] sm:text-[2.6rem]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: 0.05, ease: EASE_SETTLE }}
+                className="mx-auto max-w-[40rem] text-[2rem] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-[var(--ink)] sm:text-[2.85rem]"
               >
-                Turn your notch into a
-                <br />
+                Turn your MacBook notch into a{' '}
                 <em className="font-serif-accent text-[1.12em] font-normal italic">
                   Dynamic Island
                 </em>{' '}
@@ -494,23 +490,23 @@ function LandingContent() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.14, ease: EASE_SETTLE }}
-                className="mx-auto mt-4 max-w-[36rem] text-sm leading-[22px] text-[var(--muted)] sm:text-[15px]"
+                transition={{ duration: 0.36, delay: 0.1, ease: EASE_SETTLE }}
+                className="mx-auto mt-4 max-w-[38rem] text-sm leading-[22px] text-pretty text-[var(--muted)] sm:text-[15.5px] sm:leading-[24px]"
               >
-                Monochrome horizontal Control Center, drag-to-notch Smart Window Tiling, 18 native
-                macOS controls, on-device Face Scan &amp; Privacy Shield (<code>⌃⌥L</code>), zero-lag
-                AirDrop &amp; automatic updates — pure Swift, 100% on-device.
+                A native Swift workspace for Apple Silicon: monochrome horizontal Control Center,
+                Smart Window Tiling, guided Face Scan &amp; Privacy Shield (<code>⌃⌥L</code>),
+                on-device Security Guard, zero-lag AirDrop, and real macOS notifications.
               </motion.p>
             </div>
 
-            {/* Centered Dual Tactile Buttons */}
+            {/* Dual Tactile CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.44, delay: 0.2, ease: EASE_SETTLE }}
-              className="rule-b flex flex-col items-stretch justify-center gap-2.5 px-4 pb-8 sm:flex-row sm:flex-wrap sm:items-center sm:pb-11"
+              transition={{ duration: 0.36, delay: 0.15, ease: EASE_SETTLE }}
+              className="rule-b flex flex-col items-stretch justify-center gap-2.5 px-4 pb-8 sm:flex-row sm:flex-wrap sm:items-center sm:pb-10"
             >
               <a
                 href={release.dmgUrl}
@@ -519,10 +515,10 @@ function LandingContent() {
               >
                 <span className="sm:hidden">Download for Mac</span>
                 <span className="hidden sm:inline">Download KramaIsland.dmg</span>
-                <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                <span className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-normal tabular-nums">
                   {release.tag} · {release.dmgSizeLabel}
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
               </a>
 
               <button
@@ -532,9 +528,9 @@ function LandingContent() {
               >
                 <IconSwap activeKey={copiedId === 'hero-install' ? 'copied' : 'idle'}>
                   {copiedId === 'hero-install' ? (
-                    <Check className="h-3.5 w-3.5 text-[var(--success)]" />
+                    <Check className="size-3.5 text-[var(--success)]" />
                   ) : (
-                    <Terminal className="h-3.5 w-3.5 text-[var(--muted)]" />
+                    <Terminal className="size-3.5 text-[var(--muted)]" />
                   )}
                 </IconSwap>
                 <span>
@@ -542,201 +538,166 @@ function LandingContent() {
                 </span>
                 {copiedId !== 'hero-install' && (
                   <span className="ml-1 inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[var(--muted)]">
-                    <span className="rounded bg-[var(--fill)] px-1 py-0.5">{release.tag}</span>
+                    <span className="rounded bg-[var(--fill)] px-1 py-0.5">macOS 13+</span>
                     <span className="rounded bg-[var(--fill)] px-1 py-0.5">MIT</span>
                   </span>
                 )}
               </button>
             </motion.div>
 
-            {/* Hero Framed Product Showcase + Right Gutter Caveat Note */}
+            {/* Interactive Product Showcase Stage */}
             <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.56, delay: 0.26, ease: EASE_SETTLE }}
-              className="relative px-3 pt-6 pb-6 sm:px-10 sm:pt-10"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: 0.2, ease: EASE_SETTLE }}
+              className="relative px-3 pt-6 pb-7 sm:px-8 sm:pt-8 sm:pb-9"
             >
               <HeroNotchFrame
                 soundEnabled={soundEnabled}
                 activeStateId={heroStateId}
                 onSelectState={setHeroStateId}
               />
-
-              {/* Signature Handwritten Gutter Annotation */}
-              <motion.div
-                aria-hidden="true"
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.45, ease: EASE_SETTLE }}
-                className="pointer-events-none absolute top-28 -right-44 hidden w-40 select-none xl:block"
-              >
-                <p className="font-hand text-[19px] leading-snug text-[var(--muted)]">
-                  every state, the moment you hover
-                </p>
-                <AnimatedCurvedArrow delay={0.5} />
-              </motion.div>
             </motion.div>
           </section>
 
-          <div className="hatch-band" />
-
-          {/* ================= 2. SUMMARY INTRO + 2-ROW MARQUEE ================= */}
-          <section className="rule-b py-12 sm:py-14">
-            <Reveal>
-              <p className="mx-auto max-w-xl px-5 text-center text-[15px] leading-relaxed text-[var(--ink-soft)]">
-                KramaIsland is a native Dynamic Island for macOS built from scratch in Swift,
-                SwiftUI, AppKit, and CoreAudio — invisible while idle, instant at 120 fps, with zero
-                external dependencies and zero background telemetry.
-              </p>
-
-              <h2 className="mt-10 text-center text-sm font-medium text-[var(--muted)]">
-                <ShimmeringText text="Works across every macOS app & stream" duration={2.4} />
-              </h2>
-            </Reveal>
-
-            {/* 2-Row Monochrome Infinite Marquee */}
-            <div className="marquee-mask mt-6 space-y-3 overflow-hidden py-1">
-              <div className="animate-marquee-left flex w-max items-center gap-3">
-                {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((name, idx) => (
-                  <span
-                    key={`r1-${name}-${idx}`}
-                    className="inline-flex h-9 items-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3.5 text-xs font-medium tracking-tight text-[var(--muted)] transition hover:border-[var(--edge)] hover:text-[var(--ink)]"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-
-              <div className="animate-marquee-right flex w-max items-center gap-3">
-                {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((name, idx) => (
-                  <span
-                    key={`r2-${name}-${idx}`}
-                    className="inline-flex h-9 items-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3.5 text-xs font-medium tracking-tight text-[var(--muted)] transition hover:border-[var(--edge)] hover:text-[var(--ink)]"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ================= 3. FINE PRINT IN NUMBERS + 3D TILT EQUATION + ASCII OCEAN ================= */}
-          <section className="pt-12 pb-2">
-            <Reveal>
-              <h2 className="text-center text-sm font-medium text-[var(--muted)]">
-                The fine print, in numbers
-              </h2>
-            </Reveal>
-
-            {/* Dotted-Leader Ledger with Staggered Reveal */}
-            <RevealGroup className="mt-6 space-y-3 px-4 text-xs sm:px-10 sm:text-sm">
-              {[
-                {
-                  label: 'Frame rate on ProMotion displays (click-through NSPanel)',
-                  value: '120 fps',
-                },
-                { label: 'Third-party dependencies, accounts, or telemetry', value: '0' },
-                { label: 'Open-source license, auditable on GitHub', value: 'MIT' },
-              ].map((row) => (
-                <RevealItem key={row.label} className="flex items-baseline gap-1">
-                  <span className="min-w-0 text-[var(--ink-soft)]">{row.label}</span>
-                  <span className="dotted-leader" />
-                  <span className="shrink-0 font-mono font-medium whitespace-nowrap tabular-nums text-[var(--ink)]">
-                    {row.value}
-                  </span>
+          {/* ================= 2. ENGINEERING METRICS + ECOSYSTEM MARQUEE ================= */}
+          <section className="rule-t">
+            <RevealGroup className="rule-b grid grid-cols-2 lg:grid-cols-4">
+              {ENGINEERING_METRICS.map((metric, idx) => (
+                <RevealItem
+                  key={metric.label}
+                  className={`p-5 sm:p-6 ${
+                    idx % 2 === 0 ? 'border-r border-[var(--rule)]' : ''
+                  } ${idx < 2 ? 'border-b border-[var(--rule)] lg:border-b-0' : ''} ${
+                    idx < 3 ? 'lg:border-r lg:border-[var(--rule)]' : ''
+                  }`}
+                >
+                  <div className="font-mono text-xl font-semibold tracking-tight text-[var(--ink)] tabular-nums sm:text-2xl">
+                    {metric.value}
+                  </div>
+                  <div className="mt-1 text-sm font-medium text-[var(--ink)]">{metric.label}</div>
+                  <div className="mt-0.5 text-xs text-[var(--muted)]">{metric.detail}</div>
                 </RevealItem>
               ))}
             </RevealGroup>
 
-            {/* Centerpiece Equation with chanhdai-inspired 3D Cursor-Following Icon */}
-            <Reveal delay={0.08} className="mt-14 px-4 text-center">
-              <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-                <span className="text-xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-2xl">
-                  One Notch
-                </span>
-                <CursorTiltIcon
-                  src="/assets/icon.png"
-                  alt="KramaIsland interactive 3D icon"
-                  onClick={() => playTick(soundEnabled, 'metal')}
-                />
-                <span className="text-xl font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-2xl">
-                  Every Mac workflow
-                </span>
-              </div>
-              <p className="mt-2 font-hand text-[15px] text-[var(--muted)]">
-                icon follows your cursor · click for a sound
-              </p>
-            </Reveal>
+            <div className="rule-b py-10 sm:py-12">
+              <Reveal>
+                <p className="mx-auto max-w-2xl px-5 text-center text-[15px] leading-relaxed text-pretty text-[var(--ink-soft)]">
+                  Built from scratch in Swift, SwiftUI, AppKit, and CoreAudio — invisible while
+                  idle, instant at 120 fps across every connected display, with zero external
+                  dependencies and zero background telemetry.
+                </p>
 
-            {/* Signature Animated ASCII Character Ocean */}
-            <div className="mt-3">
-              <AsciiOcean darkMode={darkMode} />
+                <h2 className="mt-7 text-center font-mono text-xs font-medium tracking-wider text-[var(--muted)] uppercase">
+                  Works seamlessly across your macOS apps &amp; hardware
+                </h2>
+              </Reveal>
+
+              <div className="marquee-mask mt-5 space-y-2.5 overflow-hidden py-1">
+                <div className="animate-marquee-left flex w-max items-center gap-2.5">
+                  {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((name, idx) => (
+                    <span
+                      key={`r1-${name}-${idx}`}
+                      className="inline-flex h-8 items-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--muted)] transition hover:border-[var(--edge)] hover:text-[var(--ink)]"
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="animate-marquee-right flex w-max items-center gap-2.5">
+                  {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((name, idx) => (
+                    <span
+                      key={`r2-${name}-${idx}`}
+                      className="inline-flex h-8 items-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--muted)] transition hover:border-[var(--edge)] hover:text-[var(--ink)]"
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
 
           <div className="hatch-band" />
 
-          {/* ================= 4. HOW IT WORKS (#1 #2 #3 STACKED BANDS) ================= */}
+          {/* ================= 3. HOW IT WORKS ================= */}
           <section id="how-it-works" className="scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
-              <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+              <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
                 How it works
               </h2>
+              <p className="mt-1.5 text-sm text-pretty text-[var(--muted)]">
+                Native installation with transparent on-demand macOS permissions and zero cloud
+                setup.
+              </p>
             </Reveal>
 
-            <RevealGroup>
+            <RevealGroup className="rule-b grid grid-cols-1 md:grid-cols-3">
               {[
                 {
-                  num: '#1',
-                  title: 'Download KramaIsland.dmg',
-                  spec: `KramaIsland.dmg  ·  ${release.tag}  ·  ${release.dmgSizeLabel}`,
-                  body: 'Drag KramaIsland into Applications and confirm Gatekeeper once in System Settings ▸ Privacy & Security, or clear quarantine with one xattr command. Future updates alert and install in place.',
-                  meta: `${release.tag}  ·  macOS 13+ Apple Silicon  ·  Auto-Updates via GitHub Releases`,
+                  num: '01',
+                  title: 'Install KramaIsland.dmg',
+                  spec: `${release.tag} · ${release.dmgSizeLabel} · Apple Silicon`,
+                  body: 'Drag KramaIsland into Applications and approve once in System Settings ▸ Privacy & Security (or clear quarantine with one xattr command). Future releases update in place.',
+                  meta: 'Stable local certificate preserves TCC grants',
                 },
                 {
-                  num: '#2',
-                  title: 'Enable only the permissions you want',
-                  spec: 'Settings ▸ Privacy  ·  on-demand',
-                  body: 'Grant Accessibility for CoreAudio Volume HUD, native notification banner takeover, and window tiling, or Full Disk Access for read-only Notification Center mirroring. Everything stays local.',
-                  meta: 'Accessibility  ·  Full Disk Access  ·  Calendar  ·  Camera  ·  Bluetooth',
+                  num: '02',
+                  title: 'Grant only what you use',
+                  spec: 'Settings ▸ Privacy · On-demand',
+                  body: 'Enable Accessibility for CoreAudio Volume HUD, native banner takeover, and window tiling, or Full Disk Access for read-only Notification Center sync. Every module is optional.',
+                  meta: 'Accessibility · Full Disk · Calendar · Camera',
                 },
                 {
-                  num: '#3',
-                  title: 'Hover, open Control Center, drag windows to tile, or lock with ⌃⌥L',
-                  spec: 'Multi-display 120 fps NSPanel  ·  Monochrome Dark Glass  ·  0% idle network CPU',
-                  body: 'Click the notch for the horizontal Control Center (⌘1–⌘3), drag any window onto the Dynamic Island to tile across 7 layouts and multi-window sessions, drag files to AirDrop, or press ⌃⌥L for Privacy Shield + Face Scan.',
-                  meta: 'Horizontal Control Center  ·  Smart Window Tiling  ·  18 Native Controls  ·  ⌃⌥L Privacy Shield',
+                  num: '03',
+                  title: 'Work directly from the notch',
+                  spec: 'Multi-display 120 fps NSPanel',
+                  body: 'Click the notch for Control Center (⌘1–⌘3), drag any window to tile across 7 layouts, drop files to AirDrop or scan for threats, or press ⌃⌥L for Privacy Shield + Face Scan.',
+                  meta: 'Controls · Tiling · Security Guard · Notes',
                 },
-              ].map((step) => (
+              ].map((step, idx) => (
                 <RevealItem
                   key={step.num}
-                  className="rule-b px-5 py-6 transition-colors hover:bg-[var(--surface)]/60 sm:px-8"
+                  className={`flex flex-col justify-between p-6 transition-colors hover:bg-[var(--surface)]/60 sm:p-7 ${
+                    idx < 2 ? 'border-b border-[var(--rule)] md:border-r md:border-b-0' : ''
+                  }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--muted)]">
-                      {step.num}
-                    </span>
-                    <h3 className="text-base font-medium text-[var(--ink)]">{step.title}</h3>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--muted)] tabular-nums">
+                        {step.num}
+                      </span>
+                      <span className="font-mono text-[11px] text-[var(--muted)]">{step.spec}</span>
+                    </div>
+                    <h3 className="mt-3 text-base font-medium text-balance text-[var(--ink)]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-[21px] text-pretty text-[var(--muted)]">
+                      {step.body}
+                    </p>
                   </div>
-                  <div className="mt-1 font-mono text-xs text-[var(--muted)]">{step.spec}</div>
-                  <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[var(--ink-soft)]">
-                    {step.body}
-                  </p>
-                  <div className="mt-3 font-mono text-[11px] text-[var(--muted)]">{step.meta}</div>
+                  <div className="mt-4 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--muted)]">
+                    {step.meta}
+                  </div>
                 </RevealItem>
               ))}
             </RevealGroup>
           </section>
 
-          {/* ================= 5. FEATURES (3×3 SWISS HAIRLINE GRID) ================= */}
+          {/* ================= 4. FEATURES (3×4 SWISS HAIRLINE GRID) ================= */}
           <section id="features" className="scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
-              <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+              <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
                 Everything your notch needs{' '}
-                <sup className="font-mono text-xs font-normal text-[var(--muted)]">
+                <sup className="font-mono text-xs font-normal text-[var(--muted)] tabular-nums">
                   ({FEATURE_CELLS.length})
                 </sup>
               </h2>
+              <p className="mt-1.5 text-sm text-pretty text-[var(--muted)]">
+                Twelve native macOS modules engineered into one cohesive obsidian surface.
+              </p>
             </Reveal>
 
             <RevealGroup className="rule-b grid grid-cols-1 md:grid-cols-3">
@@ -745,21 +706,27 @@ function LandingContent() {
                   key={item.title}
                   className={`${
                     idx % 3 !== 2 ? 'md:border-r md:border-[var(--rule)]' : ''
-                  } ${idx < FEATURE_CELLS.length - 3 ? 'border-b border-[var(--rule)]' : idx < FEATURE_CELLS.length - 1 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
+                  } ${
+                    idx < FEATURE_CELLS.length - 3
+                      ? 'border-b border-[var(--rule)]'
+                      : idx < FEATURE_CELLS.length - 1
+                        ? 'border-b border-[var(--rule)] md:border-b-0'
+                        : ''
+                  }`}
                 >
                   <SpotlightCell className="h-full p-6 sm:p-7">
                     <div className="flex items-center gap-2">
                       <item.icon
-                        className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-115 ${item.tint}`}
+                        className={`size-4 shrink-0 transition-transform duration-150 group-hover:scale-110 ${item.tint}`}
                       />
                       <h3 className="text-[15px] font-medium text-[var(--ink)]">{item.title}</h3>
                       {'badge' in item && item.badge && (
-                        <span className="ml-auto rounded-full bg-[#006ee8]/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#006ee8] dark:bg-[#90c5ff]/15 dark:text-[#90c5ff]">
+                        <span className="ml-auto shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--muted)]">
                           {item.badge}
                         </span>
                       )}
                     </div>
-                    <p className="mt-2.5 text-[13.5px] leading-[21px] text-[var(--muted)]">
+                    <p className="mt-2.5 text-[13.5px] leading-[21px] text-pretty text-[var(--muted)]">
                       {item.desc}
                     </p>
                   </SpotlightCell>
@@ -768,22 +735,22 @@ function LandingContent() {
             </RevealGroup>
           </section>
 
-          {/* ================= 5B. LIVE GITHUB RELEASE HIGHLIGHTS ================= */}
+          {/* ================= 5. LIVE GITHUB RELEASE HIGHLIGHTS ================= */}
           <section id="release-notes" className="scroll-mt-[60px]">
             <Reveal className="rule-b flex flex-col gap-3 px-4 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-8">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[22px] leading-[28px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[26px] sm:leading-[30px]">
+                  <h2 className="text-[22px] leading-[28px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[26px] sm:leading-[30px]">
                     What’s new in {release.tag}
                   </h2>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#006ee8] dark:text-[#90c5ff]">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#05df72]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[var(--ink-soft)]">
+                    <span className="size-1.5 shrink-0 rounded-full bg-[var(--success)]" />
                     {release.isLive ? 'Live from GitHub Releases' : 'Latest Release'}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-[11.5px] leading-relaxed text-[var(--muted)] sm:text-xs">
-                  Released {release.publishedDate} · {release.dmgSizeLabel} signed DMG · existing
-                  users receive an automatic in-app update alert
+                <p className="mt-1 font-mono text-[11.5px] leading-relaxed text-[var(--muted)] tabular-nums sm:text-xs">
+                  Released {release.publishedDate} · {release.dmgSizeLabel} signed DMG · automatic
+                  in-app update alerts for existing users
                 </p>
               </div>
               <a
@@ -794,7 +761,7 @@ function LandingContent() {
                 className="krama-btn-secondary h-9 w-full text-xs sm:w-auto"
               >
                 Release {release.tag} on GitHub
-                <ExternalLink className="h-3.5 w-3.5 text-[var(--muted)]" />
+                <ExternalLink className="size-3.5 text-[var(--muted)]" />
               </a>
             </Reveal>
 
@@ -802,10 +769,10 @@ function LandingContent() {
               {release.highlights.map((item, idx) => (
                 <RevealItem
                   key={`${release.tag}-${idx}`}
-                  className="flex min-w-0 items-start gap-2.5 px-4 py-3.5 text-[13.5px] leading-relaxed text-[var(--ink-soft)] sm:gap-3 sm:px-8 sm:text-sm"
+                  className="flex min-w-0 items-start gap-2.5 px-4 py-3.5 text-[13.5px] leading-relaxed text-pretty text-[var(--ink-soft)] sm:gap-3 sm:px-8 sm:text-sm"
                 >
                   <span className="mt-0.5 shrink-0 rounded bg-[var(--fill)] px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--muted)] tabular-nums">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span className="min-w-0 break-words">
                     <InlineCodeText text={item} />
@@ -815,13 +782,21 @@ function LandingContent() {
             </RevealGroup>
           </section>
 
-          {/* ================= 6. PRIVACY & ENGINEERING (3×2 HAIRLINE GRID) ================= */}
+          <div className="hatch-band" />
+
+          {/* ================= 6. PRIVACY, SECURITY & PERMISSIONS ================= */}
           <section id="privacy" className="scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
-              <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
-                What keeps your Mac private and fast{' '}
-                <sup className="font-mono text-xs font-normal text-[var(--muted)]">(6)</sup>
+              <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+                Private by architecture{' '}
+                <sup className="font-mono text-xs font-normal text-[var(--muted)] tabular-nums">
+                  ({PRIVACY_CELLS.length})
+                </sup>
               </h2>
+              <p className="mt-1.5 text-sm text-pretty text-[var(--muted)]">
+                Auditable open-source Swift with Keychain-backed storage, on-demand permissions, and
+                zero background data collection.
+              </p>
             </Reveal>
 
             <RevealGroup className="rule-b grid grid-cols-1 md:grid-cols-3">
@@ -830,22 +805,58 @@ function LandingContent() {
                   key={item.title}
                   className={`${
                     idx % 3 !== 2 ? 'md:border-r md:border-[var(--rule)]' : ''
-                  } ${idx < 3 ? 'border-b border-[var(--rule)]' : idx < 5 ? 'border-b border-[var(--rule)] md:border-b-0' : ''}`}
+                  } ${
+                    idx < 3
+                      ? 'border-b border-[var(--rule)]'
+                      : idx < 5
+                        ? 'border-b border-[var(--rule)] md:border-b-0'
+                        : ''
+                  }`}
                 >
                   <SpotlightCell className="h-full p-6 sm:p-7">
                     <div className="flex items-center gap-2">
                       <item.icon
-                        className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-115 ${item.tint}`}
+                        className={`size-4 shrink-0 transition-transform duration-150 group-hover:scale-110 ${item.tint}`}
                       />
                       <h3 className="text-[15px] font-medium text-[var(--ink)]">{item.title}</h3>
                     </div>
-                    <p className="mt-2.5 text-[13.5px] leading-[21px] text-[var(--muted)]">
+                    <p className="mt-2.5 text-[13.5px] leading-[21px] text-pretty text-[var(--muted)]">
                       {item.desc}
                     </p>
                   </SpotlightCell>
                 </RevealItem>
               ))}
             </RevealGroup>
+
+            {/* Transparent On-Demand macOS Permissions Matrix */}
+            <Reveal className="rule-b">
+              <div className="rule-b flex flex-wrap items-baseline justify-between gap-2 bg-[var(--surface)]/55 px-5 py-4 sm:px-8">
+                <h3 className="text-sm font-medium text-[var(--ink)]">
+                  macOS Permissions Transparency
+                </h3>
+                <span className="font-mono text-[11px] text-[var(--muted)]">
+                  Requested strictly on demand · zero cloud uploads
+                </span>
+              </div>
+              <div className="divide-y divide-[var(--rule)]">
+                {PERMISSIONS_MATRIX.map((perm) => (
+                  <div
+                    key={perm.name}
+                    className="grid grid-cols-1 gap-1.5 px-5 py-3.5 text-xs sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:px-8"
+                  >
+                    <div className="font-mono font-medium text-[var(--ink)] sm:col-span-3">
+                      {perm.name}
+                    </div>
+                    <div className="text-pretty text-[var(--ink-soft)] sm:col-span-5">
+                      {perm.requiredFor}
+                    </div>
+                    <div className="text-pretty text-[var(--muted)] sm:col-span-4">
+                      {perm.privacyNote}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
 
             {/* Interactive Snap Grid + Keyboard Shortcuts Split Band */}
             <Reveal className="rule-b grid grid-cols-1 lg:grid-cols-2">
@@ -854,13 +865,11 @@ function LandingContent() {
               </div>
 
               <div className="min-w-0 p-4 sm:p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-medium text-[var(--ink)]">Keyboard shortcuts</h3>
-                    <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">
-                      Global hotkeys · configurable in Settings
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="text-base font-medium text-[var(--ink)]">Keyboard shortcuts</h3>
+                  <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">
+                    Global hotkeys · configurable in Settings
+                  </p>
                 </div>
 
                 <div className="mt-4 divide-y divide-[var(--rule)] text-xs">
@@ -889,29 +898,20 @@ function LandingContent() {
 
           <div className="hatch-band" />
 
-          {/* ================= 7. WAYS TO RUN / EDITIONS (EXACT 3-COL PRICING UI) ================= */}
+          {/* ================= 7. GET KRAMAISLAND (SYMMETRICAL 3-COL) ================= */}
           <section id="install" className="relative scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
-              <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+              <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
                 Get KramaIsland{' '}
-                <sup className="font-mono text-xs font-normal text-[var(--muted)]">(3)</sup>
+                <sup className="font-mono text-xs font-normal text-[var(--muted)] tabular-nums">
+                  (3)
+                </sup>
               </h2>
-              <p className="mt-1.5 text-sm text-[var(--muted)]">
-                Open source under the MIT License. Pick the prebuilt DMG, compile with SwiftPM, or
-                script Live Activities.
+              <p className="mt-1.5 text-sm text-pretty text-[var(--muted)]">
+                Free and open source under the MIT License. Download the signed DMG, compile from
+                source with SwiftPM, or script Live Activities.
               </p>
             </Reveal>
-
-            {/* Right Gutter Handwritten Margin Note */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-44 -right-44 hidden w-40 select-none xl:block"
-            >
-              <p className="font-hand text-[19px] leading-snug text-[var(--muted)]">
-                open source · no license keys
-              </p>
-              <AnimatedCurvedArrow delay={0.35} />
-            </div>
 
             <RevealGroup className="rule-b grid grid-cols-1 md:grid-cols-3">
               {/* Column 1: Build from Source */}
@@ -924,21 +924,22 @@ function LandingContent() {
                     </span>
                     <span className="font-mono text-xs text-[var(--muted)]">Swift 5.9+</span>
                   </div>
-                  <p className="mt-1.5 text-xs text-[var(--muted)]">
-                    Clone the repository and run natively with Xcode 15+ / Swift 5.9+.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
+                    Clone the repository and compile natively with Xcode 15+ and Swift 5.9+.
                   </p>
 
                   <div className="mt-6 space-y-2.5 text-xs">
                     {[
                       { k: 'Requirement', v: 'macOS 13+' },
                       { k: 'Dependencies', v: '0' },
+                      { k: 'Unit tests', v: 'swift test (30)' },
                       { k: 'Command', v: 'swift run' },
                       { k: 'License', v: 'MIT' },
                     ].map((row) => (
                       <div key={row.k} className="flex items-baseline">
                         <span className="text-[var(--muted)]">{row.k}</span>
                         <span className="dotted-leader" />
-                        <span className="font-mono text-[var(--ink)]">{row.v}</span>
+                        <span className="font-mono text-[var(--ink)] tabular-nums">{row.v}</span>
                       </div>
                     ))}
                   </div>
@@ -949,14 +950,14 @@ function LandingContent() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => playTick(soundEnabled)}
-                  className="krama-btn-secondary mt-8 min-h-[44px] w-full"
+                  className="krama-btn-secondary mt-8 min-h-[42px] w-full"
                 >
                   View source on GitHub
                 </a>
               </RevealItem>
 
               {/* Column 2 (Recommended): Prebuilt DMG */}
-              <RevealItem className="flex flex-col justify-between border-b border-[var(--rule)] p-6 sm:p-7 md:border-r md:border-b-0">
+              <RevealItem className="flex flex-col justify-between border-b border-[var(--rule)] bg-[var(--surface)]/45 p-6 sm:p-7 md:border-r md:border-b-0">
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-medium text-[var(--muted)]">Prebuilt DMG</h3>
@@ -965,23 +966,23 @@ function LandingContent() {
                     </span>
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-2xl font-medium tracking-tight text-[var(--ink)]">
+                    <span className="text-2xl font-medium tracking-tight text-[var(--ink)] tabular-nums">
                       {release.tag}
                     </span>
-                    <span className="font-mono text-xs text-[var(--muted)]">
-                      {release.dmgSizeLabel} · Apple Silicon · MIT
+                    <span className="font-mono text-xs text-[var(--muted)] tabular-nums">
+                      {release.dmgSizeLabel} · Apple Silicon
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs text-[var(--muted)]">
-                    Ready-to-run signed app bundle with automatic ETag update alerts &amp; 1-click
-                    in-place updates.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
+                    Ready-to-run signed app bundle with automatic update alerts and 1-click in-place
+                    upgrades.
                   </p>
 
                   <div className="mt-6 space-y-2.5 text-xs">
                     {[
                       { k: 'Architecture', v: 'Apple Silicon' },
-                      { k: 'Auto-updates', v: 'Alert HUD + 1-click' },
-                      { k: 'AirDrop & Displays', v: 'Included' },
+                      { k: 'Auto-updates', v: 'HUD + 1-click' },
+                      { k: 'Signing', v: 'Stable cert' },
                       { k: 'Telemetry', v: 'None' },
                     ].map((row) => (
                       <div key={row.k} className="flex items-baseline">
@@ -992,10 +993,12 @@ function LandingContent() {
                     ))}
                   </div>
 
-                  <div className="mt-4 space-y-1 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--muted)]">
-                    {CHANGELOG_ENTRIES.map((c, idx) => (
+                  <div className="mt-4 space-y-1.5 border-t border-[var(--rule)] pt-3 font-mono text-[11px] text-[var(--muted)] tabular-nums">
+                    {CHANGELOG_ENTRIES.slice(0, 4).map((c, idx) => (
                       <div key={c.version} className="flex justify-between">
-                        <span>{idx === 0 ? release.tag : `v${c.version}`}</span>
+                        <span className={idx === 0 ? 'font-medium text-[var(--ink)]' : ''}>
+                          {idx === 0 ? release.tag : `v${c.version}`}
+                        </span>
                         <span>{c.tag}</span>
                       </div>
                     ))}
@@ -1005,13 +1008,13 @@ function LandingContent() {
                 <a
                   href={release.dmgUrl}
                   onClick={() => playTick(soundEnabled, 'confirm')}
-                  className="krama-btn-primary mt-8 min-h-[44px] w-full"
+                  className="krama-btn-primary mt-8 min-h-[42px] w-full"
                 >
                   Download KramaIsland {release.tag}
                 </a>
               </RevealItem>
 
-              {/* Column 3: Shortcuts & Dev Flags */}
+              {/* Column 3: Shortcuts & CLI */}
               <RevealItem className="flex flex-col justify-between p-6 sm:p-7">
                 <div>
                   <h3 className="text-sm font-medium text-[var(--muted)]">Shortcuts &amp; CLI</h3>
@@ -1021,16 +1024,18 @@ function LandingContent() {
                     </span>
                     <span className="font-mono text-xs text-[var(--muted)]">JSON &amp; flags</span>
                   </div>
-                  <p className="mt-1.5 text-xs text-[var(--muted)]">
-                    Push live build rings via JSON or boot straight into any preview state.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
+                    Push live build rings via JSON or boot straight into any Dynamic Island preview
+                    state.
                   </p>
 
                   <div className="mt-6 space-y-2.5 text-xs">
                     {[
                       { k: 'Custom activities', v: 'activity.json' },
-                      { k: 'Preview states', v: '7 env flags' },
-                      { k: 'Demo data', v: 'KRAMAISLAND_DEMO=1' },
+                      { k: 'Preview states', v: '9 env flags' },
+                      { k: 'Demo mode', v: 'KRAMAISLAND_DEMO=1' },
                       { k: 'DMG builder', v: 'make-dmg.sh' },
+                      { k: 'Signed tags', v: 'sign-release-tag.sh' },
                     ].map((row) => (
                       <div key={row.k} className="flex items-baseline">
                         <span className="text-[var(--muted)]">{row.k}</span>
@@ -1044,13 +1049,13 @@ function LandingContent() {
                 <button
                   type="button"
                   onClick={() => void copyWithFeedback('shortcuts-cta', SHORTCUTS_JSON)}
-                  className="krama-btn-secondary mt-8 min-h-[44px] w-full"
+                  className="krama-btn-secondary mt-8 min-h-[42px] w-full"
                 >
                   <IconSwap activeKey={copiedId === 'shortcuts-cta' ? 'ok' : 'idle'}>
                     {copiedId === 'shortcuts-cta' ? (
-                      <Check className="h-4 w-4 text-[var(--success)]" />
+                      <Check className="size-4 text-[var(--success)]" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-[var(--muted)]" />
+                      <Copy className="size-3.5 text-[var(--muted)]" />
                     )}
                   </IconSwap>
                   <span>
@@ -1062,7 +1067,7 @@ function LandingContent() {
               </RevealItem>
             </RevealGroup>
 
-            {/* Compact Tabbed CLI & Architecture Strip with layoutId Spring Indicator */}
+            {/* Tabbed CLI & Architecture Strip */}
             <Reveal className="rule-b min-w-0 bg-[var(--surface)] px-4 py-5 sm:px-8">
               <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div className="no-scrollbar flex flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
@@ -1076,7 +1081,7 @@ function LandingContent() {
                           playTick(soundEnabled)
                           setSelectedCodeTab(tab.id)
                         }}
-                        className={`relative shrink-0 rounded-md px-2.5 py-1.5 font-mono text-xs whitespace-nowrap transition-colors sm:py-1 ${
+                        className={`relative shrink-0 cursor-pointer rounded-md px-2.5 py-1.5 font-mono text-xs whitespace-nowrap transition-colors sm:py-1 ${
                           selected
                             ? 'font-medium text-[var(--ink)]'
                             : 'text-[var(--muted)] hover:text-[var(--ink)]'
@@ -1098,13 +1103,13 @@ function LandingContent() {
                 <button
                   type="button"
                   onClick={() => void copyWithFeedback(`tab-${activeCode.id}`, activeCode.code)}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] hover:bg-[var(--fill)] sm:self-auto"
+                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-md border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] hover:bg-[var(--fill)] sm:self-auto"
                 >
                   <IconSwap activeKey={copiedId === `tab-${activeCode.id}` ? 'ok' : 'copy'}>
                     {copiedId === `tab-${activeCode.id}` ? (
-                      <Check className="h-3.5 w-3.5 text-[var(--success)]" />
+                      <Check className="size-3.5 text-[var(--success)]" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-[var(--muted)]" />
+                      <Copy className="size-3.5 text-[var(--muted)]" />
                     )}
                   </IconSwap>
                   {copiedId === `tab-${activeCode.id}` ? 'Copied' : 'Copy'}
@@ -1114,7 +1119,7 @@ function LandingContent() {
               <div className="mt-3 min-w-0 max-w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
                 <div className="flex items-center justify-between gap-2 border-b border-[var(--rule)] px-3 py-2 font-mono text-[11px] text-[var(--muted)] sm:px-3.5">
                   <span className="min-w-0 truncate">{activeCode.commandHint}</span>
-                  <Code2 className="h-3.5 w-3.5 shrink-0" />
+                  <Code2 className="size-3.5 shrink-0" />
                 </div>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.pre
@@ -1131,7 +1136,6 @@ function LandingContent() {
               </div>
             </Reveal>
 
-            {/* Bottom-right Releases link bar */}
             <div className="rule-b flex justify-end px-5 py-3 sm:px-8">
               <a
                 href={LINKS.changelog}
@@ -1140,19 +1144,19 @@ function LandingContent() {
                 className="editorial-link inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
               >
                 See full changelog &amp; GitHub releases
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="size-3.5" />
               </a>
             </div>
           </section>
 
           <div className="hatch-band" />
 
-          {/* ================= 8. ANIMATED SPRING FAQ ACCORDION ("Questions (7)") ================= */}
+          {/* ================= 8. FAQ ACCORDION ================= */}
           <section id="questions" className="scroll-mt-[60px]">
             <Reveal className="rule-b px-5 py-7 sm:px-8">
-              <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+              <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
                 Questions{' '}
-                <sup className="font-mono text-xs font-normal text-[var(--muted)]">
+                <sup className="font-mono text-xs font-normal text-[var(--muted)] tabular-nums">
                   ({FAQS.length})
                 </sup>
               </h2>
@@ -1181,7 +1185,7 @@ function LandingContent() {
               >
                 issue on GitHub
               </a>{' '}
-              or check{' '}
+              or review{' '}
               <a
                 href={LINKS.releases}
                 target="_blank"
@@ -1196,14 +1200,14 @@ function LandingContent() {
 
           <div className="hatch-band" />
 
-          {/* ================= 9. BOTTOM CTA BAND ("Ready for a better notch?") ================= */}
+          {/* ================= 9. BOTTOM CTA BAND ================= */}
           <Reveal className="rule-b px-5 py-14 text-center sm:px-8">
-            <h2 className="text-[28px] leading-[34px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
+            <h2 className="text-[26px] leading-[32px] font-medium tracking-[-0.025em] text-balance text-[var(--ink)] sm:text-[30px] sm:leading-[36px]">
               Ready for a better notch?
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
-              Free, open source, pure Swift at 120 fps. Drop KramaIsland in Applications and keep
-              everything on-device.
+            <p className="mx-auto mt-2 max-w-md text-sm text-pretty text-[var(--muted)]">
+              Free, MIT open source, pure Swift at 120 fps. Drop KramaIsland into Applications and
+              keep every byte on your Mac.
             </p>
             <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <a
@@ -1212,7 +1216,7 @@ function LandingContent() {
                 className="krama-btn-primary group w-full sm:w-auto"
               >
                 Download KramaIsland {release.tag}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
               </a>
               <a
                 href={LINKS.repo}
@@ -1221,39 +1225,43 @@ function LandingContent() {
                 onClick={() => playTick(soundEnabled)}
                 className="krama-btn-secondary w-full sm:w-auto"
               >
-                Read the README
-                <ExternalLink className="h-3.5 w-3.5 text-[var(--muted)]" />
+                Inspect source on GitHub
+                <ExternalLink className="size-3.5 text-[var(--muted)]" />
               </a>
             </div>
           </Reveal>
-
-          <div className="hatch-band" />
         </div>
       </main>
 
-      {/* ================= 10. PIXEL-FONT ARCHITECTURAL FOOTER ================= */}
-      <footer className="footer-type sheet-dots overflow-x-clip px-0 sm:px-2">
+      {/* ================= 10. ARCHITECTURAL FOOTER ================= */}
+      <footer className="sheet-dots overflow-x-clip px-0 sm:px-2">
         <div className="sheet-frame">
           {/* Brand Header Bar */}
           <div className="rule-b flex flex-wrap items-center justify-between gap-2 px-5 py-5 text-sm sm:px-8">
-            <span className="font-semibold text-[var(--ink)]">kramaisland</span>
-            <ShimmeringText
-              text="Native 120 fps Dynamic Island for macOS."
-              duration={2.6}
-              className="text-sm"
-            />
+            <div className="flex items-center gap-2">
+              <img
+                src="/assets/icon.png"
+                alt=""
+                aria-hidden="true"
+                className="size-4 rounded-[4px] ring-1 ring-black/10 dark:ring-white/15"
+              />
+              <span className="font-semibold text-[var(--ink)]">KramaIsland</span>
+            </div>
+            <span className="font-mono text-xs text-[var(--muted)]">
+              Native 120 fps Dynamic Island for macOS
+            </span>
           </div>
 
-          {/* Row 1: 4-Column Hairline Grid */}
+          {/* 4-Column Hairline Grid */}
           <div className="rule-b grid grid-cols-2 md:grid-cols-4">
             <div className="border-r border-b border-[var(--rule)] p-5 sm:p-6 md:border-b-0">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                PRODUCT
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Product
               </div>
               <ul className="mt-3 space-y-2 text-sm text-[var(--ink-soft)]">
                 <li>
                   <a href="#how-it-works" className="editorial-link hover:text-[var(--ink)]">
-                    How it works
+                    Overview
                   </a>
                 </li>
                 <li>
@@ -1263,7 +1271,7 @@ function LandingContent() {
                 </li>
                 <li>
                   <a href="#privacy" className="editorial-link hover:text-[var(--ink)]">
-                    Privacy &amp; Grid
+                    Security &amp; Privacy
                   </a>
                 </li>
                 <li>
@@ -1275,8 +1283,8 @@ function LandingContent() {
             </div>
 
             <div className="border-b border-[var(--rule)] p-5 sm:p-6 md:border-r md:border-b-0">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                PROJECT
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Project
               </div>
               <ul className="mt-3 space-y-2 text-sm text-[var(--ink-soft)]">
                 <li>
@@ -1286,7 +1294,7 @@ function LandingContent() {
                     rel="noreferrer"
                     className="editorial-link hover:text-[var(--ink)]"
                   >
-                    GitHub Repo
+                    GitHub Repository
                   </a>
                 </li>
                 <li>
@@ -1301,12 +1309,12 @@ function LandingContent() {
                 </li>
                 <li>
                   <a
-                    href={LINKS.changelog}
+                    href={LINKS.issues}
                     target="_blank"
                     rel="noreferrer"
                     className="editorial-link hover:text-[var(--ink)]"
                   >
-                    Changelog
+                    Issue Tracker
                   </a>
                 </li>
                 <li>
@@ -1323,158 +1331,116 @@ function LandingContent() {
             </div>
 
             <div className="border-r border-[var(--rule)] p-5 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">STACK</div>
-              <div className="mt-3 space-y-1.5 text-sm text-[var(--ink-soft)]">
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Stack
+              </div>
+              <div className="mt-3 space-y-1.5 font-mono text-xs text-[var(--ink-soft)]">
                 <div>Swift 5.9+ · SwiftUI</div>
                 <div>AppKit · CoreAudio</div>
+                <div>Apple Vision · Keychain</div>
                 <div>MediaRemoteAdapter</div>
               </div>
             </div>
 
             <div className="p-5 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                PLATFORM
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Platform
               </div>
-              <div className="mt-3 space-y-1.5 text-sm text-[var(--ink-soft)]">
+              <div className="mt-3 space-y-1.5 font-mono text-xs text-[var(--ink-soft)]">
                 <div>macOS 13.0+</div>
                 <div>Apple Silicon</div>
+                <div className="tabular-nums">
+                  {release.tag} · {release.publishedDate}
+                </div>
+                <div>100% On-device</div>
               </div>
             </div>
           </div>
 
-          {/* Row 2: 3-Column Hairline Grid */}
+          {/* Interactive Controls + Repository Verification Bar */}
           <div className="rule-b grid grid-cols-1 sm:grid-cols-3">
             <div className="border-b border-[var(--rule)] p-5 sm:border-r sm:border-b-0 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                DATA STORAGE
-              </div>
-              <div className="mt-2.5 text-sm text-[var(--ink-soft)]">
-                100% On-device · Zero cloud
-              </div>
-            </div>
-            <div className="border-b border-[var(--rule)] p-5 sm:border-r sm:border-b-0 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                VERSION
-              </div>
-              <div className="mt-2.5 text-sm text-[var(--ink-soft)]">
-                {release.tag} · {release.publishedDate}
-              </div>
-            </div>
-            <div className="p-5 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">AUTHOR</div>
-              <div className="mt-2.5 text-sm text-[var(--ink-soft)]">
-                <a
-                  href={LINKS.author}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="editorial-link hover:text-[var(--ink)]"
-                >
-                  {APP_META.authorName} ({APP_META.authorHandle})
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Official Repository Notice Bar */}
-          <div className="rule-b px-5 py-5 sm:px-8">
-            <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-              OFFICIAL REPOSITORY
-            </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-[var(--ink-soft)]">
-              <a
-                href={LINKS.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="editorial-link break-all hover:text-[var(--ink)]"
-              >
-                github.com/Seavik2142/KramaIsland
-              </a>
-              <a href={release.dmgUrl} className="editorial-link hover:text-[var(--ink)]">
-                KramaIsland.dmg ({release.tag})
-              </a>
-              <a
-                href={LINKS.issues}
-                target="_blank"
-                rel="noreferrer"
-                className="editorial-link hover:text-[var(--ink)]"
-              >
-                Issues
-              </a>
-            </div>
-            <p className="mt-2 text-xs text-[var(--muted)]">
-              Signed with KramaIsland’s local certificate. Always verify releases from
-              Seavik2142/KramaIsland.
-            </p>
-          </div>
-
-          {/* Interactive Controls Row (THEME [D] / SOUND / NOTCH STATE) */}
-          <div className="rule-b grid grid-cols-1 sm:grid-cols-3">
-            <div className="border-b border-[var(--rule)] p-5 sm:border-r sm:border-b-0 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                THEME (PRESS D)
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Theme (Press D)
               </div>
               <button
                 type="button"
                 onClick={(e) => toggleTheme(e)}
-                className="mt-2.5 inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
+                className="mt-2.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 font-mono text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
               >
-                <DarkSideIcon className="h-3.5 w-3.5" />
+                <DarkSideIcon className="size-3.5" />
                 {darkMode ? 'Dark' : 'Light'}
               </button>
             </div>
 
             <div className="border-b border-[var(--rule)] p-5 sm:border-r sm:border-b-0 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">SOUND</div>
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Interface Audio
+              </div>
               <button
                 type="button"
                 onClick={toggleSound}
-                className="mt-2.5 inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
+                className="mt-2.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 font-mono text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
               >
-                <AnimatedVolumeIcon muted={!soundEnabled} className="h-3.5 w-3.5" />
+                <AnimatedVolumeIcon muted={!soundEnabled} className="size-3.5" />
                 {soundEnabled ? 'On' : 'Off'}
               </button>
             </div>
 
             <div className="p-5 sm:p-6">
-              <div className="text-[11px] tracking-wider text-[var(--muted)] uppercase">
-                NOTCH PREVIEW
+              <div className="font-mono text-[11px] font-medium tracking-wider text-[var(--muted)] uppercase">
+                Interactive Preview
               </div>
               <button
                 type="button"
                 onClick={cycleHeroState}
-                className="mt-2.5 inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
+                className="mt-2.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 font-mono text-xs text-[var(--ink)] transition hover:bg-[var(--fill)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#006ee8]" />
+                <span className="size-1.5 rounded-full bg-[var(--brand-blue)]" />
                 {SHOWCASE_STATES.find((s) => s.id === heroStateId)?.label} (next)
               </button>
             </div>
           </div>
 
-          {/* Legal Bar */}
-          <div className="rule-b flex items-center justify-between px-5 py-4 text-xs text-[var(--muted)] sm:px-8">
-            <span>© 2026 KramaIsland · MIT License</span>
+          {/* Legal & Author Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-[var(--muted)] sm:px-8">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>© 2026 KramaIsland · MIT License</span>
+              <span>·</span>
+              <span>
+                Built by{' '}
+                <a
+                  href={LINKS.author}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="editorial-link text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                >
+                  {APP_META.authorName} ({APP_META.authorHandle})
+                </a>
+              </span>
+            </div>
             <div className="flex items-center gap-3">
               <a
                 href={LINKS.repo}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub"
-                className="hover:text-[var(--ink)]"
+                aria-label="KramaIsland on GitHub"
+                className="transition hover:text-[var(--ink)]"
               >
-                <GitHubIcon className="h-4 w-4" />
+                <GitHubIcon className="size-4" />
               </a>
-              <a href={release.dmgUrl} aria-label="Download DMG" className="hover:text-[var(--ink)]">
-                <Download className="h-4 w-4" />
+              <a
+                href={release.dmgUrl}
+                aria-label={`Download KramaIsland ${release.tag} DMG`}
+                className="transition hover:text-[var(--ink)]"
+              >
+                <Download className="size-4" />
               </a>
             </div>
           </div>
-
-          {/* Interactive Cursor-Spotlight + Hatch-Reveal Giant Pixel Wordmark */}
-          <AnimatedWordmark soundEnabled={soundEnabled} />
         </div>
       </footer>
 
-      {/* chanhdai.com Scroll-Direction Aware Floating Scroll-to-Top Button */}
       <ScrollToTop onTrigger={() => playTick(soundEnabled)} />
     </div>
   )
