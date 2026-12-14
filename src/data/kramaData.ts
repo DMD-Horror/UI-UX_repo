@@ -9,8 +9,8 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.22',
-  releaseDate: '2026-12-13',
+  version: '1.6.23',
+  releaseDate: '2026-12-14',
   dmgSize: '5.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
@@ -305,9 +305,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.23',
+    date: '2026-12-14',
+    tag: 'Latest',
+    highlights: [
+      'Refined Sleep & Lid-Close Privacy Shield — Redesigned the full-screen Privacy Shield with native .fullScreenUI frosted obsidian depth, a live top status pill, crisp 84 pt lock-screen clock typography, and a unified 344 pt frosted verification card with tactile hover/press controls.',
+      'Zero-Flicker Wake Reuse & Return Key Support — Reuses existing shield windows across sleep and lid-open wake events without flashing, prioritizes the built-in MacBook display for controls, supports pressing Return directly on the borderless shield, and shows a calm minimal emblem on secondary monitors.',
+      'Sharper Dynamic Island Face Scan Capsule — Refined the notch Face Scan capsule to 22 pt corners and 268 pt width with a framed 28 × 28 glyph badge, semantic phase tinting, full-width 2 pt scanning progress hairline, and a circular lock badge.',
+    ],
+  },
+  {
     version: '1.6.22',
     date: '2026-12-13',
-    tag: 'Latest',
+    tag: 'Guided Setup',
     highlights: [
       'Guided Face Scan Setup — Replaced free-form enrollment with a continuous 8-sample guided sequence (look ahead, turn slightly to either side, look back) pairing geometry and Vision feature prints from the same frame, verified by macOS before starting and before saving to Keychain.',
       'Optional Mouth Gesture Liveness — Added an opt-in Require a mouth gesture movement check during scans (pixel-normalized lip openness across continuous frames) while keeping Touch ID and your Mac password as alternatives.',
