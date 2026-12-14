@@ -231,7 +231,7 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Guided Face Scan, Privacy Shield & Compact Control Center`,
+      `${release.tag} · Refined Sleep & Lid-Close Privacy Shield + Face Scan UI`,
       'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
       'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
       'On-Device Security Guard · Real Notifications · Signed Auto-Updates',
