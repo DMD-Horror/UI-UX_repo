@@ -147,9 +147,9 @@ const FEATURE_CELLS = [
   {
     icon: Calendar,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
-    badge: '⌃⌥N',
-    title: 'Calendar, Quick Notes & Weather',
-    desc: 'Browse your macOS Calendar week and month agenda with one-click meeting Join, jot local Markdown Quick Notes inside the island, and check permission-gated local forecasts.',
+    badge: 'Live Activity',
+    title: 'Timer Live Activity, Calendar & Notes',
+    desc: 'Start timers mirrored into the macOS 27.3+ system Dynamic Island or menu bar via WidgetKit, browse your Calendar agenda with one-click Join, jot Markdown Quick Notes (⌃⌥N), and view local weather.',
   },
   {
     icon: Music,
@@ -160,8 +160,8 @@ const FEATURE_CELLS = [
   {
     icon: Monitor,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
-    title: 'Multi-Display & Full-Screen Auto-Hide',
-    desc: 'Runs across your built-in MacBook notch and external monitors with per-display sizing, stacked-display seam support, and automatic per-screen hiding during full-screen videos.',
+    title: 'Multi-Display & Adaptive Placement',
+    desc: 'Runs across built-in and external displays with Automatic below-menu-bar placement for multi-touch screens, Top edge overrides, per-display sizing, and automatic full-screen video hiding.',
   },
   {
     icon: RefreshCw,
@@ -213,7 +213,7 @@ const PRIVACY_CELLS = [
 const ENGINEERING_METRICS = [
   { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
   { value: '0', label: 'Dependencies', detail: 'Pure Swift, AppKit & CoreAudio' },
-  { value: '30 / 30', label: 'Automated tests', detail: 'Keychain, Face Scan & modules' },
+  { value: '41 / 41', label: 'Automated tests', detail: 'Keychain, Live Activity & compat' },
   { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
@@ -231,7 +231,7 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Refined Sleep & Lid-Close Privacy Shield + Face Scan UI`,
+      `${release.tag} · Native Timer Live Activity, Adaptive Placement & macOS 27.3 Support`,
       'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
       'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
       'On-Device Security Guard · Real Notifications · Signed Auto-Updates',
