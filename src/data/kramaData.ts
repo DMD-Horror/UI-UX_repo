@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.23',
-  releaseDate: '2026-12-14',
-  dmgSize: '5.7 MB',
+  version: '1.6.24',
+  releaseDate: '2026-12-16',
+  dmgSize: '5.8 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -172,7 +172,7 @@ swift run`,
       code: `# One-time setup: creates stable "KramaIsland Developer" local cert
 scripts/signing-identity.sh
 
-# Build dist/KramaIsland.app and dist/KramaIsland.dmg
+# Build dist/KramaIsland.app and dist/KramaIsland.dmg (or pass --app-only for a local bundle)
 scripts/make-dmg.sh ${version}
 
 # Publish a new GitHub Release (alerts all existing users automatically)
@@ -216,7 +216,9 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 ├── KramaIsland/
 │   ├── AppDelegate.swift          # App lifecycle, diffed settings sync, AirDrop warmup
 │   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
-│   ├── NotchGeometry.swift        # Physical notch & multi-display screen geometry
+│   ├── NotchGeometry.swift        # Physical notch, multi-touch below-bar & display metrics
+│   ├── TimerActivityAttributes.swift # Shared WidgetKit Timer Live Activity state model
+│   ├── TimerLiveActivity.swift    # ActivityKit lifecycle sync for macOS 27.3+ timers
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
 │   ├── IslandLayout.swift         # Layout state machine (11 island states incl. Smart Tiling)
 │   ├── SmartWindowTilingEngine.swift # Window drag detection, multi-display frames & sessions
@@ -244,6 +246,7 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── NotificationWatcher.swift  # On-device WAL + Live AX banner takeover
 │   ├── Updater.swift              # ETag GitHub Releases checker & signature-verified swap
 │   └── UpdatesSettings.swift      # Native floating Update Alert window & live progress
+├── KramaTimerWidget/              # Sandboxed WidgetKit Live Activity extension (macOS 27.3+)
 └── MediaRemoteAdapter/            # Lightweight Objective-C dylib`,
     },
   ]
@@ -267,14 +270,14 @@ export const PERMISSIONS_MATRIX: {
   privacyNote: string
 }[] = [
   {
-    name: 'Accessibility',
-    requiredFor: 'Global ⌥ Space hotkey, native Volume & Notification takeover, window snapping & tiling',
-    privacyNote: 'Prompted cleanly via Settings ▸ Privacy only when enabled',
+    name: 'System & App Protection Override',
+    requiredFor: 'Window tiling, live notification banners, global shortcuts, volume & browser media keys (Accessibility on earlier macOS)',
+    privacyNote: 'On macOS 27.3, per-app selection enables targeted tiling; macOS volume OSD stays available if key capture is off',
   },
   {
     name: 'Full Disk Access',
-    requiredFor: 'Mirroring macOS Notification Center alerts & OTP detection',
-    privacyNote: 'Reads usernoted SQLite/WAL strictly read-only on device',
+    requiredFor: 'Optional Notification Center history & OTP detection',
+    privacyNote: 'Reads usernoted strictly read-only (choose folder via Settings ▸ Privacy ▸ Folder on 27.3); live banners work independently',
   },
   {
     name: 'Calendar',
@@ -305,9 +308,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.24',
+    date: '2026-12-16',
+    tag: 'Latest',
+    highlights: [
+      'Native Timer Live Activity (macOS 27.3+) — Start a timer from the Shade or Command Launcher to mirror the live countdown in the system Dynamic Island on supported Macs or the menu bar via the bundled KramaTimerWidget.appex extension, with pause/resume/stop sync, Quiet Mode auto-hide, and an opt-out toggle in Settings ▸ Modules ▸ Shade Widgets.',
+      'Adaptive Island Positioning — Snapshots display metrics reliably across wake and Space transitions; under Settings ▸ Visibility, Automatic places the island below the menu bar on built-in multi-touch displays and at the top edge elsewhere, with manual Below menu bar and Top edge overrides that keep the menu bar clickable during drags.',
+      'macOS 27.3 Scoped & Per-App Permissions — Supports targeted per-app window tiling via System & App Protection Override, independent live banner and Notification Center folder checks (Settings ▸ Privacy ▸ Folder), and graceful fallback to the standard macOS volume popup when global key interception is not granted.',
+      'Packaging & Compatibility Coverage — Added --app-only local signed bundle builds and conditional KramaTimerWidget.appex compilation/signing in scripts/make-dmg.sh, plus MacCompatibilityTests and TimerActivityTests (41 / 41 automated tests passing).',
+    ],
+  },
+  {
     version: '1.6.23',
     date: '2026-12-14',
-    tag: 'Latest',
+    tag: 'Privacy Shield',
     highlights: [
       'Refined Sleep & Lid-Close Privacy Shield — Redesigned the full-screen Privacy Shield with native .fullScreenUI frosted obsidian depth, a live top status pill, crisp 84 pt lock-screen clock typography, and a unified 344 pt frosted verification card with tactile hover/press controls.',
       'Zero-Flicker Wake Reuse & Return Key Support — Reuses existing shield windows across sleep and lid-open wake events without flashing, prioritizes the built-in MacBook display for controls, supports pressing Return directly on the borderless shield, and shows a calm minimal emblem on secondary monitors.',
