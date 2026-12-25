@@ -709,7 +709,7 @@ export function HeroNotchFrame({
                             <Folder className="h-2.5 w-2.5" /> Quick Files · Recent
                           </div>
                           <div className="space-y-1 text-[10.5px]">
-                            {['KramaIsland-v1.6.25.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
+                            {['KramaIsland-v1.6.26.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
                               (file) => (
                                 <div
                                   key={file}
@@ -795,7 +795,7 @@ export function HeroNotchFrame({
                           <span className="font-mono text-[9.5px] text-zinc-500">4m ago</span>
                         </div>
                         <p className="mt-1 text-[10.5px] text-zinc-400">
-                          Release v1.6.25 published — signed DMG ready for automatic in-app update.
+                          Release v1.6.26 published — signed DMG ready for automatic in-app update.
                         </p>
                       </div>
                     </div>
@@ -1097,7 +1097,7 @@ export function HeroNotchFrame({
                 </motion.div>
               )}
 
-              {/* 5–7. REAL SCREENSHOT STATES (CALENDAR, LAUNCHER, NOTIFICATIONS) */}
+              {/* REAL SCREENSHOT STATES (HOME STRIP, WIDGET EDITOR, CALENDAR, LAUNCHER, NOTIFICATIONS) */}
               {!active.interactive && (
                 <motion.div
                   key={active.id}
@@ -1105,15 +1105,21 @@ export function HeroNotchFrame({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.98 }}
                   transition={{ duration: 0.22, ease: EASE_SETTLE }}
-                  className="mt-4 max-w-full overflow-hidden rounded-2xl border border-white/12 bg-black shadow-2xl shadow-black/75"
+                  className={
+                    active.id === 'home' || active.id === 'widgets'
+                      ? 'mt-3 max-w-full overflow-hidden rounded-2xl'
+                      : 'mt-4 max-w-full overflow-hidden rounded-2xl border border-white/12 bg-black shadow-2xl shadow-black/75'
+                  }
                 >
                   <img
                     src={active.image}
                     alt={`KramaIsland ${active.label} macOS preview`}
                     className={`block h-auto w-auto max-w-full object-contain ${
-                      active.id === 'launcher'
-                        ? 'max-h-[220px] sm:max-h-[260px]'
-                        : 'max-h-[180px] sm:max-h-[220px]'
+                      active.id === 'home' || active.id === 'widgets'
+                        ? 'max-h-[250px] sm:max-h-[300px]'
+                        : active.id === 'launcher'
+                          ? 'max-h-[220px] sm:max-h-[260px]'
+                          : 'max-h-[180px] sm:max-h-[220px]'
                     }`}
                   />
                 </motion.div>

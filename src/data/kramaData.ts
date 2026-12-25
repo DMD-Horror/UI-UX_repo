@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.25',
+  version: '1.6.26',
   releaseDate: '2026-12-26',
-  dmgSize: '7.0 MB',
+  dmgSize: '7.4 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -51,7 +51,7 @@ export const MARQUEE_ROW_TWO = [
 ] as const
 
 export interface ShowcaseState {
-  id: 'shade' | 'tiling' | 'facescan' | 'calendar' | 'hover' | 'launcher' | 'banner'
+  id: 'home' | 'widgets' | 'shade' | 'tiling' | 'facescan' | 'calendar' | 'hover' | 'launcher' | 'banner'
   label: string
   badge: string
   image: string
@@ -62,6 +62,24 @@ export interface ShowcaseState {
 }
 
 export const SHOWCASE_STATES: ShowcaseState[] = [
+  {
+    id: 'home',
+    label: 'Home Strip',
+    badge: 'New in v1.6.26 · 920 pt Strip & 532 pt Compact',
+    image: '/assets/home-strip.png',
+    headline: 'Customizable Home Strip with Floating Dock & Live Widgets',
+    caption:
+      'Hover to preview or click to edit inline — Now Playing, 1–60 min Focus/Break ruler timer, live Mach CPU & memory sparklines, Markdown Quick Notes with Teleprompter, Tasks, Calendar, Weather & Shelf.',
+  },
+  {
+    id: 'widgets',
+    label: 'Widget Editor',
+    badge: '… ▸ Edit Widgets · Drag to Reorder',
+    image: '/assets/widget-editor.png',
+    headline: 'Drag-and-Drop Home Widget Editor',
+    caption:
+      'Add, remove, or reorder up to 9 native widgets — Now Playing, Focus Timer, System Monitor, Quick Notes, Calendar, Tasks, Weather, File Shelf, and Sound — synced across all displays.',
+  },
   {
     id: 'shade',
     label: 'Control Center',
@@ -240,7 +258,14 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── MouseSoundController.swift # 48 kHz polyphonic studio left/right click DSP engine
 │   ├── MouseSoundSettingsView.swift # Interactive Mouse Sound Studio & mixer in Settings
 │   ├── BatteryAlertSound.swift    # 48 kHz harmonic chimes for Full, Low & Charger alerts
-│   ├── NotchView.swift            # Concave liquid glass surface, refined hover & ears
+│   ├── NotchView.swift            # Concave liquid glass surface, detached dock & ears
+│   ├── HomeLayout.swift           # Adaptive Strip (920 pt) & Compact (532 pt) Home canvas
+│   ├── HomeWidgets.swift          # Modular Now Playing, Focus Ruler Timer & Home cards
+│   ├── WidgetEditor.swift         # Drag-and-drop & arrow Home widget arrangement editor
+│   ├── SystemWidget.swift         # Live in-memory Mach CPU & memory sparkline monitor
+│   ├── HomeNotes.swift            # Inline Markdown Quick Notes editor & formatting toolbar
+│   ├── NotePrompter.swift         # Camera-line Teleprompter (0.5×–2× scroll, zero mic/cam)
+│   ├── IslandTasks.swift          # Atomic tasks.json checklist widget & full Tasks tab
 │   ├── ShadeView.swift            # Horizontal monochrome Control Center, Shelf & Inbox
 │   ├── VolumeController.swift     # CoreAudio Output/Input switcher, Mic Mute & HUD
 │   ├── WindowManager.swift        # Accessibility snap & R×C project grid tiling
@@ -311,9 +336,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.25',
+    version: '1.6.26',
     date: '2026-12-26',
     tag: 'Latest',
+    highlights: [
+      'Customizable Home Strip & Widget Editor — Hover to preview Home or click to keep it open with a detached floating dock (Home · Controls · Calendar · Shelf · Notes · Tasks · Inbox · …). Open … ▸ Edit Widgets (or right-click) to drag-reorder, add, or remove widgets across 9 native modules in 920 pt Strip or 532 pt Compact layouts.',
+      'Focus & Break Ruler Timer + Live System Monitor — Upgraded Focus Timer remembers separate Focus and Break durations (1–60 min) with a draggable tick ruler, stopwatch menu, and chime toggle, paired with a live in-memory Mach CPU & memory sparkline System Monitor.',
+      'Inline Quick Notes, Tasks & Camera-Line Teleprompter — Type Markdown notes directly on Home with 3-note switching and formatting buttons, manage persistent atomic tasks.json checklists, or tap Prompt on any Quick Note to scroll a script right beneath your MacBook camera at 0.5×–2× speed with zero mic or camera access.',
+      'Layout Polish & 62 Automated Tests — Hardened detached-dock click-through geometry, pre-render Home hover sizing, Face Scan private-note lock routing, midnight hourly weather indexing, and opening-view preferences (Home, Controls, or Calendar), backed by HomeTests and RenderReviewTests (62 automated tests).',
+    ],
+  },
+  {
+    version: '1.6.25',
+    date: '2026-12-26',
+    tag: 'macOS 27.3+',
     highlights: [
       'Interactive Timer & Downloads Live Activities (macOS 27.3+ / 27.3.1) — Upgraded the WidgetKit extension into KramaLiveActivitiesBundle with interactive Pause/Resume and Stop controls (LiveActivityIntent) right inside the system Dynamic Island and menu bar, plus a native ~/Downloads progress Live Activity with its own Settings toggle.',
       'Native App Intents & Siri AI App Skills (Skills.skillsc) — Added 9 @AppIntent(.tool) actions and KramaShortcutsProvider paired with 3 compiled Siri AI SKILL.md workflows (focus-session, privacy-and-security, workspace-control) built via Xcode 27.3’s appintentsmetadataprocessor and appintentsskillsprocessor.',
