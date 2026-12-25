@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.26',
+  version: '1.6.27',
   releaseDate: '2026-12-26',
-  dmgSize: '7.4 MB',
+  dmgSize: '7.5 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -65,9 +65,9 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.26 · 920 pt Strip & 532 pt Compact',
+    badge: 'Liquid Glass in v1.6.27 · 920 pt Strip & 532 pt Compact',
     image: '/assets/home-strip.png',
-    headline: 'Customizable Home Strip with Floating Dock & Live Widgets',
+    headline: 'Smoked Liquid Glass Home Strip with Floating Dock & Live Widgets',
     caption:
       'Hover to preview or click to edit inline — Now Playing, 1–60 min Focus/Break ruler timer, live Mach CPU & memory sparklines, Markdown Quick Notes with Teleprompter, Tasks, Calendar, Weather & Shelf.',
   },
@@ -83,11 +83,11 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'shade',
     label: 'Control Center',
-    badge: 'Interactive Demo · Click Notch · ⌘1–⌘3',
+    badge: 'Interactive Demo · Liquid Glass · ⌘1–⌘3',
     image: '/assets/controls-1.6.10.png',
-    headline: 'Monochrome Horizontal Control Center, Shelf & Inbox',
+    headline: 'Smoked Liquid Glass Control Center, Shelf & Inbox',
     caption:
-      'Apple Native dark glass with Controls, Shelf, and Inbox tabs, Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health, Security Shield, Quick Files & Clipboard.',
+      'Apple-native smoked obsidian glass with specular rims across Controls, Shelf, and Inbox tabs, Display & Keyboard brightness, CoreAudio device switcher & mic mute, Bluetooth devices, Battery Health, Security Shield, Quick Files & Clipboard.',
     interactive: true,
   },
   {
@@ -336,9 +336,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.26',
+    version: '1.6.27',
     date: '2026-12-26',
     tag: 'Latest',
+    highlights: [
+      'Smoked Obsidian Liquid Glass UI — Upgraded every Dynamic Island surface — Home strip, Control Center, detached floating navigation dock, Calendar, Notes, Tasks, Shelf, Launcher, Smart Tiling, Notification banners, Volume HUD, and Privacy Shield — with unified behind-window frosted obsidian glass, recessed dark input wells, and top-lit specular hairline rims that respect Reduce Transparency.',
+      'Redesigned Security Guard & Face Scan Presentation — Rebuilt the Dynamic Island Security Alert card with a frosted semantic icon well, clean status pills, indicator chips, and unified specular glass actions, alongside a clearer guided Face Scan setup flow and Privacy Shield card.',
+      'Configurable Face Scan Privacy Re-lock — Fixed repeated Face Scan prompts on every Shade open with a configurable Settings ▸ Face Scan ▸ Re-lock private items timeout (15 min default, 5 min, Every close, or Until Mac locks), plus seamless direct Touch ID / Mac password return to open Shade tabs.',
+      'Verified Visual & Automated Test Suite — Expanded offscreen rendering checks and unit coverage to 69 automated tests (FaceScanPresentationTests, FacePrivacyAccessTests, and RenderReviewTests including Security Alert snapshots).',
+    ],
+  },
+  {
+    version: '1.6.26',
+    date: '2026-12-26',
+    tag: 'Home Strip',
     highlights: [
       'Customizable Home Strip & Widget Editor — Hover to preview Home or click to keep it open with a detached floating dock (Home · Controls · Calendar · Shelf · Notes · Tasks · Inbox · …). Open … ▸ Edit Widgets (or right-click) to drag-reorder, add, or remove widgets across 9 native modules in 920 pt Strip or 532 pt Compact layouts.',
       'Focus & Break Ruler Timer + Live System Monitor — Upgraded Focus Timer remembers separate Focus and Break durations (1–60 min) with a draggable tick ruler, stopwatch menu, and chime toggle, paired with a live in-memory Mach CPU & memory sparkline System Monitor.',
