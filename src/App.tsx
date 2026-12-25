@@ -129,8 +129,8 @@ const FEATURE_CELLS = [
   {
     icon: Bell,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
-    title: 'Compact Notifications & 2FA Copy',
-    desc: 'Sleek 332 pt drop-in banners with native banner takeover, persistent Clear & smart Refresh against read-only usernoted history, one-click 2FA/OTP copy, and meeting Join links.',
+    title: 'Compact & iPhone Mirroring Alerts',
+    desc: 'Sleek 332 pt drop-in banners with native takeover, iPhone Mirroring Continuity badges & one-click launch, persistent Clear, smart Refresh, one-click 2FA/OTP copy, and meeting Join links.',
   },
   {
     icon: Radio,
@@ -148,8 +148,8 @@ const FEATURE_CELLS = [
     icon: Calendar,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
     badge: 'Live Activity',
-    title: 'Timer Live Activity, Calendar & Notes',
-    desc: 'Start timers mirrored into the macOS 27.3+ system Dynamic Island or menu bar via WidgetKit, browse your Calendar agenda with one-click Join, jot Markdown Quick Notes (⌃⌥N), and view local weather.',
+    title: 'Interactive Live Activities & Siri Skills',
+    desc: 'Pause/Stop timers and track ~/Downloads right inside the macOS 27.3+ Dynamic Island or menu bar, run 9 @AppIntent(.tool) Siri AI Skills, plus Calendar Join, Markdown Notes (⌃⌥N) & weather.',
   },
   {
     icon: Music,
@@ -213,7 +213,7 @@ const PRIVACY_CELLS = [
 const ENGINEERING_METRICS = [
   { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
   { value: '0', label: 'Dependencies', detail: 'Pure Swift, AppKit & CoreAudio' },
-  { value: '41 / 41', label: 'Automated tests', detail: 'Keychain, Live Activity & compat' },
+  { value: '48 / 48', label: 'Automated tests', detail: 'Live Activities, Intents & compat' },
   { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
@@ -231,7 +231,7 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Native Timer Live Activity, Adaptive Placement & macOS 27.3 Support`,
+      `${release.tag} · Siri AI App Skills, Interactive Live Activities & iPhone Mirroring`,
       'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
       'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
       'On-Device Security Guard · Real Notifications · Signed Auto-Updates',

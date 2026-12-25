@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.24',
-  releaseDate: '2026-12-16',
-  dmgSize: '5.8 MB',
+  version: '1.6.25',
+  releaseDate: '2026-12-26',
+  dmgSize: '7.0 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -217,8 +217,10 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── AppDelegate.swift          # App lifecycle, diffed settings sync, AirDrop warmup
 │   ├── NotchPanel.swift           # Multi-display click-through NSPanel manager (120 fps)
 │   ├── NotchGeometry.swift        # Physical notch, multi-touch below-bar & display metrics
-│   ├── TimerActivityAttributes.swift # Shared WidgetKit Timer Live Activity state model
+│   ├── TimerActivityAttributes.swift # Shared Timer/Download Live Activity & LiveActivityIntent bus
 │   ├── TimerLiveActivity.swift    # ActivityKit lifecycle sync for macOS 27.3+ timers
+│   ├── DownloadLiveActivity.swift # ActivityKit lifecycle sync for ~/Downloads progress
+│   ├── KramaAppIntents.swift      # 9 @AppIntent(.tool) actions & AppShortcutsProvider (27.3+)
 │   ├── Shelf.swift                # Zero-lag AirDropManager, dual drop zones & File Shelf
 │   ├── IslandLayout.swift         # Layout state machine (11 island states incl. Smart Tiling)
 │   ├── SmartWindowTilingEngine.swift # Window drag detection, multi-display frames & sessions
@@ -246,8 +248,9 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── NotificationWatcher.swift  # On-device WAL + Live AX banner takeover
 │   ├── Updater.swift              # ETag GitHub Releases checker & signature-verified swap
 │   └── UpdatesSettings.swift      # Native floating Update Alert window & live progress
-├── KramaTimerWidget/              # Sandboxed WidgetKit Live Activity extension (macOS 27.3+)
-└── MediaRemoteAdapter/            # Lightweight Objective-C dylib`,
+├── KramaTimerWidget/              # Sandboxed WidgetKit bundle: interactive Timer & Downloads (27.3+)
+├── MediaRemoteAdapter/            # Lightweight Objective-C dylib
+└── ../Resources/KramaIsland.skillsbundle/ # Compiled Siri AI App Skills (Skills.skillsc)`,
     },
   ]
 }
@@ -308,9 +311,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.25',
+    date: '2026-12-26',
+    tag: 'Latest',
+    highlights: [
+      'Interactive Timer & Downloads Live Activities (macOS 27.3+ / 27.3.1) — Upgraded the WidgetKit extension into KramaLiveActivitiesBundle with interactive Pause/Resume and Stop controls (LiveActivityIntent) right inside the system Dynamic Island and menu bar, plus a native ~/Downloads progress Live Activity with its own Settings toggle.',
+      'Native App Intents & Siri AI App Skills (Skills.skillsc) — Added 9 @AppIntent(.tool) actions and KramaShortcutsProvider paired with 3 compiled Siri AI SKILL.md workflows (focus-session, privacy-and-security, workspace-control) built via Xcode 27.3’s appintentsmetadataprocessor and appintentsskillsprocessor.',
+      'iPhone Mirroring & iOS 27.3+ Continuity Alerts — Detects mirrored iPhone notifications across usernoted and Live AX capture, adds an iPhone source tag and corner badge in Dynamic Island banners and Inbox rows, and launches iPhone Mirroring in one click.',
+      'Verified on macOS 27.3.1 & Expanded Tests — Validated end-to-end on macOS 27.3.1 (Build 26C91) with 7 new unit tests across DownloadActivityTests, ContinuityNotificationTests, and KramaIntentsAndSkillsTests (48 / 48 automated tests passing).',
+    ],
+  },
+  {
     version: '1.6.24',
     date: '2026-12-16',
-    tag: 'Latest',
+    tag: 'macOS 27.3',
     highlights: [
       'Native Timer Live Activity (macOS 27.3+) — Start a timer from the Shade or Command Launcher to mirror the live countdown in the system Dynamic Island on supported Macs or the menu bar via the bundled KramaTimerWidget.appex extension, with pause/resume/stop sync, Quiet Mode auto-hide, and an opt-out toggle in Settings ▸ Modules ▸ Shade Widgets.',
       'Adaptive Island Positioning — Snapshots display metrics reliably across wake and Space transitions; under Settings ▸ Visibility, Automatic places the island below the menu bar on built-in multi-touch displays and at the top edge elsewhere, with manual Below menu bar and Top edge overrides that keep the menu bar clickable during drags.',

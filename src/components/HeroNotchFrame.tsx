@@ -709,7 +709,7 @@ export function HeroNotchFrame({
                             <Folder className="h-2.5 w-2.5" /> Quick Files · Recent
                           </div>
                           <div className="space-y-1 text-[10.5px]">
-                            {['KramaIsland-v1.6.24.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
+                            {['KramaIsland-v1.6.25.dmg', 'Design-Spec.pdf', 'Demo-Capture.png'].map(
                               (file) => (
                                 <div
                                   key={file}
@@ -795,7 +795,7 @@ export function HeroNotchFrame({
                           <span className="font-mono text-[9.5px] text-zinc-500">4m ago</span>
                         </div>
                         <p className="mt-1 text-[10.5px] text-zinc-400">
-                          Release v1.6.24 published — signed DMG ready for automatic in-app update.
+                          Release v1.6.25 published — signed DMG ready for automatic in-app update.
                         </p>
                       </div>
                     </div>
