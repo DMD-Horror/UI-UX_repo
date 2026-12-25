@@ -95,9 +95,9 @@ const FEATURE_CELLS = [
   {
     icon: SlidersHorizontal,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
-    badge: '⌘1–⌘3',
-    title: 'Compact Pro Control Center',
-    desc: 'Monochrome frosted dark-glass workspace organized into Controls, Shelf, and Inbox tabs with single-line 30 pt toggles, expandable More Controls, and a clean Hover Island.',
+    badge: 'Home · Dock',
+    title: 'Customizable Home Strip & Widget Editor',
+    desc: 'Adaptive 920 pt Strip and 532 pt Compact Home canvas with a detached floating dock and drag-to-reorder editor across Now Playing, Focus Timer, System Monitor, Quick Notes, Tasks, Calendar, Weather, Shelf & Sound.',
   },
   {
     icon: Grid2X2,
@@ -148,8 +148,8 @@ const FEATURE_CELLS = [
     icon: Calendar,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
     badge: 'Live Activity',
-    title: 'Interactive Live Activities & Siri Skills',
-    desc: 'Pause/Stop timers and track ~/Downloads right inside the macOS 27.3+ Dynamic Island or menu bar, run 9 @AppIntent(.tool) Siri AI Skills, plus Calendar Join, Markdown Notes (⌃⌥N) & weather.',
+    title: 'Focus Ruler, Teleprompter, Tasks & Siri Skills',
+    desc: '1–60 min Focus/Break ruler timer with interactive Live Activities, camera-line Quick Note Teleprompter (0.5×–2×), persistent Tasks, live CPU/Memory sparklines, 9 Siri AI App Skills & Calendar Join.',
   },
   {
     icon: Music,
@@ -213,7 +213,7 @@ const PRIVACY_CELLS = [
 const ENGINEERING_METRICS = [
   { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
   { value: '0', label: 'Dependencies', detail: 'Pure Swift, AppKit & CoreAudio' },
-  { value: '48 / 48', label: 'Automated tests', detail: 'Live Activities, Intents & compat' },
+  { value: '62 / 62', label: 'Automated tests', detail: 'Home, Live Activities & compat' },
   { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
@@ -224,17 +224,17 @@ function LandingContent() {
   const [darkMode, setDarkMode] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('shade')
+  const [heroStateId, setHeroStateId] = useState<ShowcaseState['id']>('home')
   const [selectedCodeTab, setSelectedCodeTab] = useState<CodeTabId>('dmg')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [headerScrolled, setHeaderScrolled] = useState(false)
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Siri AI App Skills, Interactive Live Activities & iPhone Mirroring`,
+      `${release.tag} · Customizable Home Strip, Widget Editor, System Monitor & Teleprompter`,
       'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
       'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
-      'On-Device Security Guard · Real Notifications · Signed Auto-Updates',
+      'Siri AI App Skills · Interactive Live Activities · iPhone Mirroring Alerts',
     ],
     [release.tag],
   )
