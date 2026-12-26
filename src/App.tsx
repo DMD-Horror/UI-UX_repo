@@ -231,7 +231,7 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Smoked Liquid Glass UI, Redesigned Security & Face Scan + Privacy Re-lock`,
+      `${release.tag} · 5-Tab Workspace Dock, Music, Agents, Stopwatch & Trackpad Swipes`,
       'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
       'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
       'Siri AI App Skills · Interactive Live Activities · iPhone Mirroring Alerts',

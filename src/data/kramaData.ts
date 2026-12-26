@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.27',
+  version: '1.6.28',
   releaseDate: '2026-12-26',
-  dmgSize: '7.5 MB',
+  dmgSize: '7.7 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -65,11 +65,11 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'Liquid Glass in v1.6.27 · 920 pt Strip & 532 pt Compact',
+    badge: 'New in v1.6.28 · 1024 pt Strip & 5-Tab Glass Dock',
     image: '/assets/home-strip.png',
-    headline: 'Smoked Liquid Glass Home Strip with Floating Dock & Live Widgets',
+    headline: '5-Tab Liquid Glass Workspace Dock, Music, Stopwatch & Agents',
     caption:
-      'Hover to preview or click to edit inline — Now Playing, 1–60 min Focus/Break ruler timer, live Mach CPU & memory sparklines, Markdown Quick Notes with Teleprompter, Tasks, Calendar, Weather & Shelf.',
+      'Hover to preview or click to open — Home, Music, Calendar, pinned File Shelf, and Codex/Claude Code Agents with two-finger trackpad swipes, 1–60 min Focus Timer + Stopwatch, live CPU/Memory sparklines & Tasks.',
   },
   {
     id: 'widgets',
@@ -336,9 +336,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.27',
+    version: '1.6.28',
     date: '2026-12-26',
     tag: 'Latest',
+    highlights: [
+      '5-Tab Liquid Glass Workspace Dock & Adaptive Panels — Streamlined floating glass dock for Home · Music · Calendar · Shelf · Agents (1024 pt Home strip with per-workspace adaptive widths, 36 pt corners, and WorkspaceReveal transitions), with Controls, Notes, Tasks, Inbox, and Widget Editor under … or right-click, plus full-dock and click-only hover toggles in Settings.',
+      'Dedicated Music Workspace, Closed-Player Hover & Trackpad Swipes — Hover the closed notch artwork to scroll track titles and open Music, hover the level meter for instant Play/Pause, or swipe sideways with two fingers to switch tabs, skip tracks, or dismiss banners.',
+      'Agents Activity Workspace (Codex & Claude Code) — Monitor live local coding-agent turn status and tool counts inside a Face Scan / Touch ID–protected Agents tab using copyable hook JSON (--agent-status over local distributed notifications) with optional turn-finished Live Activity banners.',
+      'Stopwatch, Pinned File Shelf & Side-by-Side Calendar — Added an in-widget Stopwatch with laps, persistent pinned File Shelf references with missing-file relink, a side-by-side month/agenda Calendar view with inline truncated room/location labels, and 75 automated tests (WorkspaceTests + expanded RenderReviewTests).',
+    ],
+  },
+  {
+    version: '1.6.27',
+    date: '2026-12-26',
+    tag: 'Liquid Glass',
     highlights: [
       'Smoked Obsidian Liquid Glass UI — Upgraded every Dynamic Island surface — Home strip, Control Center, detached floating navigation dock, Calendar, Notes, Tasks, Shelf, Launcher, Smart Tiling, Notification banners, Volume HUD, and Privacy Shield — with unified behind-window frosted obsidian glass, recessed dark input wells, and top-lit specular hairline rims that respect Reduce Transparency.',
       'Redesigned Security Guard & Face Scan Presentation — Rebuilt the Dynamic Island Security Alert card with a frosted semantic icon well, clean status pills, indicator chips, and unified specular glass actions, alongside a clearer guided Face Scan setup flow and Privacy Shield card.',
