@@ -10,13 +10,11 @@ import {
   Coffee,
   Folder,
   Keyboard,
-  Lock,
   Mic,
   MicOff,
   Moon,
-  Power,
+  Play,
   Radio,
-  ScanFace,
   Search,
   Settings,
   SlidersHorizontal,
@@ -147,12 +145,7 @@ export function HeroNotchFrame({
   // Live Interactive Smart Tiling simulator state
   const [tilingPreset, setTilingPreset] = useState<TilingPresetId>('focus2')
 
-  // Live Interactive Face Scan simulator state
   const reduceMotion = useReducedMotion()
-  const [faceUnlocked, setFaceUnlocked] = useState(false)
-  const [faceScanning, setFaceScanning] = useState(false)
-  const [faceGestureRequired, setFaceGestureRequired] = useState(false)
-  const [faceStage, setFaceStage] = useState<'idle' | 'gesture' | 'comparing' | 'verified'>('idle')
 
   // Cursor-tracked subtle monochrome specular glow across the dark macOS stage
   const mx = useMotionValue(450)
@@ -172,31 +165,6 @@ export function HeroNotchFrame({
   const effectiveVolume = muted ? 0 : volume
   const activeTiling = TILING_PRESETS.find((p) => p.id === tilingPreset) ?? TILING_PRESETS[0]
 
-  const triggerFaceScanDemo = () => {
-    if (faceScanning) return
-    playTick(soundEnabled, 'soft')
-    setFaceUnlocked(false)
-    setFaceScanning(true)
-    if (faceGestureRequired) {
-      setFaceStage('gesture')
-      window.setTimeout(() => setFaceStage('comparing'), 900)
-      window.setTimeout(() => {
-        playTick(soundEnabled, 'confirm')
-        setFaceScanning(false)
-        setFaceUnlocked(true)
-        setFaceStage('verified')
-      }, 1900)
-    } else {
-      setFaceStage('comparing')
-      window.setTimeout(() => {
-        playTick(soundEnabled, 'confirm')
-        setFaceScanning(false)
-        setFaceUnlocked(true)
-        setFaceStage('verified')
-      }, 1450)
-    }
-  }
-
   return (
     <div
       className="hero-stage relative mx-auto w-full"
@@ -208,13 +176,13 @@ export function HeroNotchFrame({
       {/* Inner macOS Desktop Window Stage */}
       <div className="relative overflow-hidden rounded-[11px] border border-[var(--rule)] bg-[#09090b] text-white">
         {/* Authentic macOS Menu Bar + Live Spring-Morphing Dynamic Island Notch */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#121214] px-2.5 py-2 text-[11px] text-zinc-400 sm:px-4">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-white/10 bg-[#121214] px-2.5 py-2 text-[11px] text-zinc-400 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className="shrink-0 text-xs font-semibold text-white"></span>
             <span className="hidden font-medium text-zinc-200 sm:inline">KramaIsland</span>
             <span className="hidden text-zinc-500 md:inline">Control Center</span>
-            <span className="hidden text-zinc-500 md:inline">Smart Tiling</span>
-            <span className="hidden text-zinc-500 lg:inline">Privacy Shield</span>
+            <span className="hidden text-zinc-500 lg:inline">Smart Tiling</span>
+            <span className="hidden text-zinc-500 lg:inline">File Shelf</span>
           </div>
 
           {/* Center Dynamic Island Notch Pill with Live Audio Equalizer + Spring Layout */}
@@ -227,9 +195,9 @@ export function HeroNotchFrame({
               {EQ_BARS.map((bar, i) => (
                 <motion.span
                   key={i}
-                  animate={quiet || muted ? { height: '28%' } : { height: bar.h }}
+                  animate={reduceMotion || quiet || muted ? { height: '28%' } : { height: bar.h }}
                   transition={
-                    quiet || muted
+                    reduceMotion || quiet || muted
                       ? { duration: 0.2 }
                       : {
                           duration: bar.d,
@@ -257,27 +225,28 @@ export function HeroNotchFrame({
             {quiet && <BellOff className="h-3 w-3 text-amber-400" />}
           </motion.div>
 
-          <div className="flex shrink-0 items-center gap-2 font-mono text-[10px] text-zinc-400 tabular-nums sm:gap-2.5">
+          <div className="flex items-center justify-end gap-2 font-mono text-[10px] text-zinc-400 tabular-nums sm:gap-2.5">
             <span>{effectiveVolume}%</span>
             <span className="hidden sm:inline">Sun 2:08 PM</span>
           </div>
         </div>
 
         {/* Interactive State Selector Strip with layoutId Spring Sliding Pill */}
-        <div className="flex flex-col gap-2 border-b border-white/8 bg-[#0f0f11] px-2.5 py-2 sm:px-3 md:flex-row md:items-center md:justify-between">
-          <div className="no-scrollbar flex flex-nowrap items-center gap-1 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+        <div className="flex flex-col gap-2 border-b border-white/8 bg-[#0f0f11] px-2.5 py-2 sm:px-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
             {SHOWCASE_STATES.map((item) => {
               const selected = item.id === active.id
               return (
                 <motion.button
                   key={item.id}
                   type="button"
+                  aria-pressed={selected}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => {
                     playTick(soundEnabled, 'soft')
                     onSelectState(item.id)
                   }}
-                  className={`relative shrink-0 cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:py-1 ${
+                  className={`relative shrink-0 cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:px-2 sm:py-1 ${
                     selected ? 'text-zinc-950' : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
@@ -288,14 +257,17 @@ export function HeroNotchFrame({
                       className="absolute inset-0 rounded-md bg-white/95"
                     />
                   )}
-                  <span className="relative z-10">{item.label}</span>
+                  <span className="relative z-10 flex items-center gap-1">
+                    {item.id === 'motion' && <Play aria-hidden="true" className="size-3 fill-current" />}
+                    {item.label}
+                  </span>
                 </motion.button>
               )
             })}
           </div>
 
           {/* Mini CoreAudio Volume + Quiet Live Control */}
-          <div className="flex items-center justify-between gap-2 border-t border-white/6 pt-1.5 md:justify-end md:border-t-0 md:pt-0">
+          <div className="flex items-center justify-between gap-2 border-t border-white/6 pt-1.5 lg:justify-end lg:border-t-0 lg:pt-0">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -348,7 +320,11 @@ export function HeroNotchFrame({
           style={{ backgroundImage: stageGlow }}
           className="relative flex flex-col items-center justify-start px-3 pt-4 pb-12 sm:px-5 sm:pt-5 sm:pb-16"
         >
-          <div className="flex min-h-[290px] w-full items-start justify-center sm:min-h-[365px]">
+          <div className={`flex w-full items-start justify-center ${
+            active.id === 'home' || active.id === 'motion' || active.id === 'widgets'
+              ? 'min-h-[90px]'
+              : 'min-h-[290px] sm:min-h-[365px]'
+          }`}>
             <AnimatePresence mode="wait" initial={false}>
               {/* 1. LIVE MONOCHROME HORIZONTAL CONTROL CENTER */}
               {active.id === 'shade' && (
@@ -409,12 +385,12 @@ export function HeroNotchFrame({
                       </button>
                       <button
                         type="button"
-                        onClick={() => onSelectState('facescan')}
-                        aria-label="Open Privacy Shield preview"
-                        title="Lock with Dynamic Island (⌃⌥L)"
+                        onClick={() => onSelectState('motion')}
+                        aria-label="Show the workspace demo"
+                        title="Watch demo"
                         className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/10 text-zinc-300 hover:bg-white/16 hover:text-white"
                       >
-                        <Power className="h-3 w-3" />
+                        <Play className="h-3 w-3" />
                       </button>
                       <span
                         aria-hidden="true"
@@ -790,7 +766,7 @@ export function HeroNotchFrame({
                       <div className="rounded-[13px] border border-white/10 bg-white/[0.045] p-2.5">
                         <div className="flex items-center justify-between">
                           <span className="text-[11px] font-semibold text-white">
-                            GitHub · Seavik2142/KramaIsland
+                            GitHub · Seavik168/KramaIsland
                           </span>
                           <span className="font-mono text-[9.5px] text-zinc-500">4m ago</span>
                         </div>
@@ -1016,85 +992,24 @@ export function HeroNotchFrame({
                 </motion.div>
               )}
 
-              {/* 4. LIVE INTERACTIVE FACE SCAN & PRIVACY SHIELD */}
-              {active.id === 'facescan' && (
-                <motion.div
-                  key="sim-facescan"
-                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
-                  transition={{ duration: 0.22, ease: EASE_SETTLE }}
-                  className="flex w-full max-w-[440px] flex-col items-center gap-4 pt-2"
+              {active.id === 'motion' && (
+                <motion.video
+                  key="workspace-demo"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.15 }}
+                  className="mt-3 aspect-[128/45] w-full max-w-[1024px] rounded-xl bg-black"
+                  src="/assets/island-motion.mp4"
+                  poster={active.image}
+                  aria-label="KramaIsland expanding, switching between Home, Music and Shelf, then showing an alert"
+                  playsInline
+                  muted
+                  controls
+                  autoPlay={!reduceMotion}
                 >
-                  {/* Dynamic Island Face Scan Capsule */}
-                  <div className="flex items-center gap-3 rounded-[26px] border border-white/16 bg-black px-5 py-3 shadow-2xl">
-                    <svg aria-hidden="true" viewBox="0 0 32 32" className="size-9 shrink-0" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path stroke={faceUnlocked ? '#64ce81' : '#86c9ef'} d="M3 10V7Q3 3 7 3H10 M22 3H25Q29 3 29 7V10 M29 22V25Q29 29 25 29H22 M10 29H7Q3 29 3 25V22" />
-                      {faceUnlocked ? (
-                        <motion.path d="m9 16 5 5 9-10" stroke="#64ce81" strokeWidth="2.5"
-                          initial={{ pathLength: reduceMotion ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38 }} />
-                      ) : (
-                        <path stroke="#eee" d="M10.5 11.5V14 M21.5 11.5V14 M16.5 12V17Q16.5 18.5 14.5 18.5 M11 21Q16 26 21 21" />
-                      )}
-                      {faceScanning && <motion.path d="M5 5H27" stroke="#86c9ef" opacity="0.7"
-                        initial={{ y: reduceMotion ? 11 : 0 }} animate={{ y: reduceMotion ? 11 : [0, 22, 0] }}
-                        transition={{ duration: 1.65, repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut' }} />}
-                    </svg>
-                    <div className="text-left">
-                      <div className="text-xs font-semibold text-white">
-                        {faceUnlocked
-                          ? 'Face verified'
-                          : faceStage === 'gesture'
-                            ? 'Open your mouth'
-                            : faceScanning
-                              ? 'Comparing profile…'
-                              : 'MacBook Privacy Shield Active'}
-                      </div>
-                      <div className="font-mono text-[10px] text-zinc-400">
-                        {faceUnlocked
-                          ? 'Scoped access granted · Keychain profile'
-                          : faceStage === 'gesture'
-                            ? 'Optional movement liveness check'
-                            : '⌃⌥L · Touch ID & Mac password fallback'}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Frosted Lock Shield Card */}
-                  <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur-md">
-                    <div className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums">
-                      2:08
-                    </div>
-                    <div className="mt-0.5 text-xs text-zinc-400">Sunday, December 13</div>
-                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                      <button
-                        type="button"
-                        onClick={triggerFaceScanDemo}
-                        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-xs font-semibold text-zinc-950 transition hover:bg-white"
-                      >
-                        <ScanFace className="h-3.5 w-3.5" />
-                        {faceScanning ? 'Verifying…' : faceUnlocked ? 'Scan Again' : 'Scan Face'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          playTick(soundEnabled, 'soft')
-                          setFaceGestureRequired((v) => !v)
-                          setFaceUnlocked(false)
-                          setFaceStage('idle')
-                        }}
-                        className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 font-mono text-[11px] transition ${
-                          faceGestureRequired
-                            ? 'border-white/35 bg-white/15 text-white'
-                            : 'border-white/12 bg-white/[0.06] text-zinc-300 hover:border-white/25'
-                        }`}
-                      >
-                        <Lock className="h-3 w-3" />
-                        Gesture: {faceGestureRequired ? 'On' : 'Off'}
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
+                  <a href="/assets/island-motion.mp4">Download the silent app demo</a>
+                </motion.video>
               )}
 
               {/* REAL SCREENSHOT STATES (HOME STRIP, WIDGET EDITOR, CALENDAR, LAUNCHER, NOTIFICATIONS) */}
