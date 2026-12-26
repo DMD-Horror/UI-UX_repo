@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.28',
+  version: '1.6.29',
   releaseDate: '2026-12-26',
-  dmgSize: '7.7 MB',
+  dmgSize: '10.3 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -65,20 +65,20 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.28 · 1024 pt Strip & 5-Tab Glass Dock',
+    badge: 'New in v1.6.29 · Auto-Connected Agents, Terminal & 5-Tab Glass Dock',
     image: '/assets/home-strip.png',
-    headline: '5-Tab Liquid Glass Workspace Dock, Music, Stopwatch & Agents',
+    headline: '5-Tab Liquid Glass Dock, Auto-Connected Agents, Terminal & Shelf Converter',
     caption:
-      'Hover to preview or click to open — Home, Music, Calendar, pinned File Shelf, and Codex/Claude Code Agents with two-finger trackpad swipes, 1–60 min Focus Timer + Stopwatch, live CPU/Memory sparklines & Tasks.',
+      'Hover to preview or click to open — Home, Music with live Core Audio spectrum, Calendar, Shelf Pocket & Converter, auto-connected Codex / Claude Code / Gemini CLI Agents, and an embedded ⌘9 zsh Terminal.',
   },
   {
     id: 'widgets',
     label: 'Widget Editor',
     badge: '… ▸ Edit Widgets · Drag to Reorder',
     image: '/assets/widget-editor.png',
-    headline: 'Drag-and-Drop Home Widget Editor',
+    headline: 'Drag-and-Drop Home Widget Editor (13 Widgets)',
     caption:
-      'Add, remove, or reorder up to 9 native widgets — Now Playing, Focus Timer, System Monitor, Quick Notes, Calendar, Tasks, Weather, File Shelf, and Sound — synced across all displays.',
+      'Add, remove, or reorder up to 13 native widgets — Now Playing, Focus Timer, System Monitor, Quick Notes, Calendar, Tasks, Weather, File Shelf, Sound, Shortcuts, Clipboard, Messages, and Camera Mirror — synced across all displays.',
   },
   {
     id: 'shade',
@@ -336,9 +336,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.28',
+    version: '1.6.29',
     date: '2026-12-26',
     tag: 'Latest',
+    highlights: [
+      'Automatic Local Agent Discovery & Smoked Liquid Glass Agents Workspace — Automatically discovers and connects installed Codex (~/.codex/hooks.json), Claude Code (~/.claude/settings.json), and Gemini CLI (~/.gemini/settings.json) while preserving all user settings and third-party hooks with one-time .kramaisland.bak backups, path self-healing, live process badges, sanitized tool & project chips, frosted Live · Activity · Connect tabs, 7-day usage charts, and Touch ID–gated permission review.',
+      'Embedded Local Terminal (⌘9) & Expanded 13-Widget Home Strip — Launch a persistent interactive zsh terminal powered by SwiftTerm inside the Dynamic Island, add Shortcuts, Clipboard, Messages, and Camera Mirror widgets, enable global ⌃⌘0–9 workspace shortcuts, and pick Icons, Names, or Hidden dock styles.',
+      'Shelf Pocket, Local File Converter & Pinned Shortcuts — Drop files onto Pocket for safe copies in ~/Downloads/KramaIsland Pocket, convert images (PNG/JPEG/HEIC/PDF), audio (M4A), movies (MP4), ZIPs, and RTF/PDF text locally, or right-click any Shelf item for Quick Look or to run a pinned Shortcut.',
+      'Real-Time Music Spectrum, Audio Mixer, Lyrics & Voice Teleprompter — Added optional macOS 14.2+ Core Audio tap spectrum visualization, audio output & Music/Spotify/VLC mixer, Apple Music Up Next queue, local .lrc timed lyrics with click-to-seek, on-device note dictation, voice-following teleprompter, and 92 / 92 automated tests passing.',
+    ],
+  },
+  {
+    version: '1.6.28',
+    date: '2026-12-26',
+    tag: '5-Tab Dock',
     highlights: [
       '5-Tab Liquid Glass Workspace Dock & Adaptive Panels — Streamlined floating glass dock for Home · Music · Calendar · Shelf · Agents (1024 pt Home strip with per-workspace adaptive widths, 36 pt corners, and WorkspaceReveal transitions), with Controls, Notes, Tasks, Inbox, and Widget Editor under … or right-click, plus full-dock and click-only hover toggles in Settings.',
       'Dedicated Music Workspace, Closed-Player Hover & Trackpad Swipes — Hover the closed notch artwork to scroll track titles and open Music, hover the level meter for instant Play/Pause, or swipe sideways with two fingers to switch tabs, skip tracks, or dismiss banners.',

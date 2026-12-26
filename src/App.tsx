@@ -212,8 +212,8 @@ const PRIVACY_CELLS = [
 
 const ENGINEERING_METRICS = [
   { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
-  { value: '0', label: 'Dependencies', detail: 'Pure Swift, AppKit & CoreAudio' },
-  { value: '62 / 62', label: 'Automated tests', detail: 'Home, Live Activities & compat' },
+  { value: 'Swift', label: 'Native macOS stack', detail: 'SwiftUI, AppKit, CoreAudio & SwiftTerm' },
+  { value: '92 / 92', label: 'Automated tests', detail: 'Agents, Terminal, Home & compat' },
   { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
@@ -231,9 +231,9 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · 5-Tab Workspace Dock, Music, Agents, Stopwatch & Trackpad Swipes`,
-      'Pure Swift at 120 fps · Zero Dependencies · 100% On-Device',
-      'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop',
+      `${release.tag} · Auto-Connected Agents (Codex, Claude Code, Gemini CLI), Terminal & Shelf Tools`,
+      'Native Swift at 120 fps · Smoked Liquid Glass · 100% On-Device',
+      'Smart Window Tiling · 18 Native Controls · Zero-Lag AirDrop & Converter',
       'Siri AI App Skills · Interactive Live Activities · iPhone Mirroring Alerts',
     ],
     [release.tag],
