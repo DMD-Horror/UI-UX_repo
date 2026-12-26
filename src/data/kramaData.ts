@@ -9,7 +9,7 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.31',
+  version: '1.6.32',
   releaseDate: '2026-12-27',
   dmgSize: '10.3 MB',
   minMacOs: 'macOS 13.0+',
@@ -65,11 +65,11 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.31 · Liquid Glass / Normal Theme & Live Lyrics / Video Subtitles (L)',
+    badge: 'New in v1.6.32 · Redesigned Notifications & Inbox · Liquid Glass & Live Subtitles',
     image: '/assets/home-strip.png',
-    headline: 'Refractive Liquid Glass & Normal Themes, Live Lyrics & Video Subtitles (L)',
+    headline: 'Refractive Liquid Glass, Executive Notifications & Live Lyrics / Video Subtitles',
     caption:
-      'Switch live between clear refractive Liquid Glass and matte true-black Normal themes, click L beside any song or video for synced lyrics or on-device live captions, and navigate Home, Music, Calendar, Shelf, Agents, Inbox & ⌘9 Terminal from one dock.',
+      'Redesigned 376 pt drop-down notification banners and a clean single-column Inbox alongside live Liquid Glass / Normal theme switching, one-click L synced lyrics & on-device video subtitles, auto-connected Agents, and ⌘9 Terminal.',
   },
   {
     id: 'widgets',
@@ -341,9 +341,19 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.31',
+    version: '1.6.32',
     date: '2026-12-27',
     tag: 'Latest',
+    highlights: [
+      'Redesigned Drop-Down Notification Banner — Balanced 376 pt width matching your active Liquid Glass or Normal theme seamlessly, featuring a crisp 36×36 pt app icon with contextual micro-badges (iPhone, OTP, Meeting, Lock), refined two-tier typography (13 pt headline, 11.5 pt body, quiet Source · time metadata), high-contrast Copy OTP and Join Meeting pills, hover Mute / Copy / Open / Dismiss controls, and a subtle monochrome countdown hairline.',
+      'Executive Single-Column Inbox Workspace — Removed the redundant double header and always-on message box in favor of one unified Inbox header (unread badge, on-demand Quick Compose toggle, Refresh, Settings, and Clear All), a recessed segmented category filter rail, and breathable single-column app cards with crisp 18×18 pt icons, hover copy/dismiss buttons, and inline iPhone badges.',
+      'Serene Empty State & Visual Polish — Replaced the cramped empty status bar with a centered All Caught Up / Enable Notification Sync state featuring one clear next action (Enable in Settings or Restore Recent), verified across both Liquid Glass and Normal themes with 67 / 67 passing tests.',
+    ],
+  },
+  {
+    version: '1.6.31',
+    date: '2026-12-27',
+    tag: 'Themes & Subtitles',
     highlights: [
       'Liquid Glass & Normal Theme Switcher — Switch live between native refractive Liquid Glass (unmasked macOS 26+ NSGlassEffectView(.clear) with a seamless jet-black notch top dissolving into clear curved glass refraction and outer-only drop shadows) and Normal (true-black matte hardware bezel with clean flat graphite cards). Visual side-by-side preview cards in Settings ▸ General ▸ Appearance & Theme, plus quick switchers in the Island ••• menu, right-click menu, Menu Bar, and ⌥ Space Launcher.',
       'One-Click Synced Lyrics & Live Video Subtitles (L) — Click the new L badge beside any song or video title in Music, Home, Hover, or Controls to smoothly widen the Dynamic Island into a balanced two-column split player + live subtitle stage with dimmed previous/next lines, bold active line, click-to-seek timestamps, and full-sheet expand (⤢).',
