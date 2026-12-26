@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.30',
-  releaseDate: '2026-12-26',
-  dmgSize: '10.0 MB',
+  version: '1.6.31',
+  releaseDate: '2026-12-27',
+  dmgSize: '10.3 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -65,11 +65,11 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.30 · 6-Tab Glass Dock with Inbox, Searchable Settings & Agents',
+    badge: 'New in v1.6.31 · Liquid Glass / Normal Theme & Live Lyrics / Video Subtitles (L)',
     image: '/assets/home-strip.png',
-    headline: '6-Tab Liquid Glass Dock, Auto-Connected Agents, Inbox & Embedded Terminal',
+    headline: 'Refractive Liquid Glass & Normal Themes, Live Lyrics & Video Subtitles (L)',
     caption:
-      'Hover to preview or click to open — Home, Music with live Core Audio spectrum, Calendar, Shelf Pocket & Converter, auto-connected Codex / Claude Code / Gemini CLI Agents, always-visible Inbox notifications, and a ⌘9 zsh Terminal.',
+      'Switch live between clear refractive Liquid Glass and matte true-black Normal themes, click L beside any song or video for synced lyrics or on-device live captions, and navigate Home, Music, Calendar, Shelf, Agents, Inbox & ⌘9 Terminal from one dock.',
   },
   {
     id: 'widgets',
@@ -341,9 +341,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: '1.6.31',
+    date: '2026-12-27',
+    tag: 'Latest',
+    highlights: [
+      'Liquid Glass & Normal Theme Switcher — Switch live between native refractive Liquid Glass (unmasked macOS 26+ NSGlassEffectView(.clear) with a seamless jet-black notch top dissolving into clear curved glass refraction and outer-only drop shadows) and Normal (true-black matte hardware bezel with clean flat graphite cards). Visual side-by-side preview cards in Settings ▸ General ▸ Appearance & Theme, plus quick switchers in the Island ••• menu, right-click menu, Menu Bar, and ⌥ Space Launcher.',
+      'One-Click Synced Lyrics & Live Video Subtitles (L) — Click the new L badge beside any song or video title in Music, Home, Hover, or Controls to smoothly widen the Dynamic Island into a balanced two-column split player + live subtitle stage with dimmed previous/next lines, bold active line, click-to-seek timestamps, and full-sheet expand (⤢).',
+      'Automatic LRCLIB Lyrics & On-Device System-Audio Captions — Cleans music and YouTube titles to fetch time-synced LRCLIB lyrics with in-memory caching, and seamlessly activates real-time on-device CoreAudio + SFSpeechRecognizer subtitles for videos (YouTube, VLC, Netflix, QuickTime, podcasts, even over AirPods) with 50s rollover, language picker, and local .lrc import.',
+      'Verified Quality & Stable Signing — 67 / 67 automated unit and visual render-review tests passing with zero compiler warnings, signed with the stable KramaIsland Developer identity so macOS permission grants survive updates.',
+    ],
+  },
+  {
     version: '1.6.30',
     date: '2026-12-26',
-    tag: 'Latest',
+    tag: 'Settings & Inbox',
     highlights: [
       'Categorized, Searchable Settings & Dedicated Notifications Hub — Reorganized KramaIsland Settings into Island · Protection · Audio & System with instant keyword search, a dedicated Notifications pane (live engine status, native banner takeover, 7-day history sync, iPhone Mirroring alerts toggle, Smart OTP copy, Inbox Clear/Restore, and proactive per-app muting), and a dedicated Agents pane for Codex, Claude Code, and Gemini CLI.',
       'Always-Visible Inbox Bell on the Floating Dock — Pinned Inbox (🔔) with its live unread count badge directly to the primary floating dock alongside Home, Music, Calendar, Shelf, and Agents, increased default Inbox height so notification cards never clip, and added a one-click Restore button when earlier alerts were cleared.',

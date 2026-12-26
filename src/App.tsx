@@ -231,10 +231,10 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Searchable Settings, Dedicated Notifications & Agents, 6-Tab Glass Dock`,
-      'Native Swift at 120 fps · Smoked Liquid Glass · 100% On-Device',
+      `${release.tag} · Liquid Glass & Normal Themes · Live Lyrics & Video Subtitles (L)`,
+      'Native Swift at 120 fps · Clear Refractive Liquid Glass · 100% On-Device',
       'Auto-Connected Codex, Claude Code & Gemini CLI · Embedded ⌘9 Terminal',
-      'Siri AI App Skills · Interactive Live Activities · iPhone Mirroring Alerts',
+      '6-Tab Dock with Inbox · Interactive Live Activities · iPhone Mirroring Alerts',
     ],
     [release.tag],
   )
