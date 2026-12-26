@@ -16,7 +16,7 @@ import {
   Music,
   Radio,
   RefreshCw,
-  ScanFace,
+  PanelsTopLeft,
   ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
@@ -107,11 +107,11 @@ const FEATURE_CELLS = [
     desc: 'Drag any window onto the notch to snap into 7 layouts (Fill, Halves, Center, 3 Columns, 2×2 Grid, Focus + 2) with multi-window slot sessions, live previews, Esc cancel, and Undo.',
   },
   {
-    icon: ScanFace,
+    icon: PanelsTopLeft,
     tint: 'text-[#008138] dark:text-[#05df72]',
-    badge: '⌃⌥L',
-    title: 'Guided Face Scan & Privacy Shield',
-    desc: 'Continuous 8-sample guided enrollment in macOS Keychain, optional mouth-movement liveness check, surface-scoped Shade & Shield access, and Touch ID / Mac password fallback.',
+    badge: '⌘0 – ⌘9',
+    title: 'Workspace dock',
+    desc: 'Jump between Home, Music, Shelf and more from the dock. Your widgets stay in place as you open Home, and the island resizes for each workspace.',
   },
   {
     icon: ShieldAlert,
@@ -193,8 +193,8 @@ const PRIVACY_CELLS = [
   {
     icon: ShieldCheck,
     tint: 'text-[#008138] dark:text-[#05df72]',
-    title: 'Keychain-backed & read-only',
-    desc: 'Face Scan stores Vision prints in macOS Keychain with zero saved photos, and Notification Center reads usernoted SQLite/WAL strictly read-only.',
+    title: 'Read-only notifications',
+    desc: 'Optional Notification Center sync reads your local notification history. Hide message previews to keep notification text out of the island.',
   },
   {
     icon: Sparkles,
@@ -205,15 +205,15 @@ const PRIVACY_CELLS = [
   {
     icon: Cpu,
     tint: 'text-[#006ee8] dark:text-[#90c5ff]',
-    title: '~0.8% idle CPU · zero dependencies',
-    desc: 'Pure Swift, SwiftUI, AppKit, and CoreAudio with off-main-thread watchers, zero pasteboard IPC on mouse moves, and zero third-party Swift packages.',
+    title: 'Native Mac controls',
+    desc: 'SwiftUI and AppKit draw the island, CoreAudio handles volume, and SwiftTerm powers the embedded terminal.',
   },
 ]
 
 const ENGINEERING_METRICS = [
   { value: '120 fps', label: 'ProMotion NSPanel', detail: 'Click-through native rendering' },
   { value: 'Swift', label: 'Native macOS stack', detail: 'SwiftUI, AppKit, CoreAudio & SwiftTerm' },
-  { value: '63 / 63', label: 'Automated tests', detail: 'Agents, Settings, Home & compat' },
+  { value: '10', label: 'Workspaces', detail: 'Keyboard shortcuts from ⌘0 to ⌘9' },
   { value: '100%', label: 'On-device · MIT', detail: 'Zero accounts, zero telemetry' },
 ]
 
@@ -231,10 +231,10 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Redesigned Executive Notifications & Inbox · Liquid Glass & Live Subtitles`,
-      'Native Swift at 120 fps · Clear Refractive Liquid Glass · 100% On-Device',
-      'One-Click Synced Lyrics & On-Device Video Subtitles (L) · Auto-Connected Agents',
-      '6-Tab Dock with Inbox · Interactive Live Activities · iPhone Mirroring Alerts',
+      `${release.tag} · Smoother transitions`,
+      'Hover to preview · Click to keep open',
+      'Drag files across displays',
+      'Follows macOS Reduce Motion',
     ],
     [release.tag],
   )
@@ -485,8 +485,7 @@ function LandingContent() {
                 Turn your MacBook notch into a{' '}
                 <em className="font-serif-accent text-[1.12em] font-normal italic">
                   Dynamic Island
-                </em>{' '}
-                at 120 fps.
+                </em>
               </motion.h1>
 
               <motion.p
@@ -495,9 +494,8 @@ function LandingContent() {
                 transition={{ duration: 0.36, delay: 0.1, ease: EASE_SETTLE }}
                 className="mx-auto mt-4 max-w-[38rem] text-sm leading-[22px] text-pretty text-[var(--muted)] sm:text-[15.5px] sm:leading-[24px]"
               >
-                A native Swift workspace for Apple Silicon: monochrome horizontal Control Center,
-                Smart Window Tiling, guided Face Scan &amp; Privacy Shield (<code>⌃⌥L</code>),
-                on-device Security Guard, zero-lag AirDrop, and real macOS notifications.
+                Hover to see what’s playing. Click to open your widgets, switch audio outputs, or
+                drop a file onto the Shelf. KramaIsland works across displays on Apple Silicon Macs.
               </motion.p>
             </div>
 
@@ -584,9 +582,8 @@ function LandingContent() {
             <div className="rule-b py-10 sm:py-12">
               <Reveal>
                 <p className="mx-auto max-w-2xl px-5 text-center text-[15px] leading-relaxed text-pretty text-[var(--ink-soft)]">
-                  Built from scratch in Swift, SwiftUI, AppKit, and CoreAudio — invisible while
-                  idle, instant at 120 fps across every connected display, with zero external
-                  dependencies and zero background telemetry.
+                  KramaIsland uses SwiftUI and AppKit to put playback, file sharing and window
+                  controls at the top of each display. Choose which displays show the island in Settings.
                 </p>
 
                 <h2 className="mt-7 text-center font-mono text-xs font-medium tracking-wider text-[var(--muted)] uppercase">
@@ -640,7 +637,7 @@ function LandingContent() {
                   num: '01',
                   title: 'Install KramaIsland.dmg',
                   spec: `${release.tag} · ${release.dmgSizeLabel} · Apple Silicon`,
-                  body: 'Drag KramaIsland into Applications and approve once in System Settings ▸ Privacy & Security (or clear quarantine with one xattr command). Future releases update in place.',
+                  body: 'Drag KramaIsland into Applications. It uses a local signing certificate and is not notarized by Apple. Check the download source before allowing it in System Settings.',
                   meta: 'Stable local certificate preserves TCC grants',
                 },
                 {
@@ -654,7 +651,7 @@ function LandingContent() {
                   num: '03',
                   title: 'Work directly from the notch',
                   spec: 'Multi-display 120 fps NSPanel',
-                  body: 'Click the notch for Control Center (⌘1–⌘3), drag any window to tile across 7 layouts, drop files to AirDrop or scan for threats, or press ⌃⌥L for Privacy Shield + Face Scan.',
+                  body: 'Click the notch to open Home. Press ⌘1 for Controls, ⌘2 for Shelf or ⌘7 for Music. Drag a window to the notch to choose a tiling layout.',
                   meta: 'Controls · Tiling · Security Guard · Notes',
                 },
               ].map((step, idx) => (
@@ -922,10 +919,10 @@ function LandingContent() {
                     <span className="text-2xl font-medium tracking-tight text-[var(--ink)]">
                       SwiftPM
                     </span>
-                    <span className="font-mono text-xs text-[var(--muted)]">Swift 5.9+</span>
+                    <span className="font-mono text-xs text-[var(--muted)]">Swift 6.2+</span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
-                    Clone the repository and compile natively with Xcode 15+ and Swift 5.9+.
+                    Clone the repository and compile natively with Xcode 26+ and Swift 6.2+.
                   </p>
 
                   <div className="mt-6 space-y-2.5 text-xs">
@@ -1206,7 +1203,7 @@ function LandingContent() {
               Ready for a better notch?
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-pretty text-[var(--muted)]">
-              Free, MIT open source, pure Swift at 120 fps. Drop KramaIsland into Applications and
+              Free and open source under the MIT license. Drop KramaIsland into Applications and
               keep every byte on your Mac.
             </p>
             <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -1248,7 +1245,7 @@ function LandingContent() {
               <span className="font-semibold text-[var(--ink)]">KramaIsland</span>
             </div>
             <span className="font-mono text-xs text-[var(--muted)]">
-              Native 120 fps Dynamic Island for macOS
+              Native Dynamic Island for macOS
             </span>
           </div>
 
@@ -1335,7 +1332,7 @@ function LandingContent() {
                 Stack
               </div>
               <div className="mt-3 space-y-1.5 font-mono text-xs text-[var(--ink-soft)]">
-                <div>Swift 5.9+ · SwiftUI</div>
+                <div>Swift 6.2+ · SwiftUI</div>
                 <div>AppKit · CoreAudio</div>
                 <div>Apple Vision · Keychain</div>
                 <div>MediaRemoteAdapter</div>
