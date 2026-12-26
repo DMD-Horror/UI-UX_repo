@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.29',
+  version: '1.6.30',
   releaseDate: '2026-12-26',
-  dmgSize: '10.3 MB',
+  dmgSize: '10.0 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 5.9+',
@@ -65,11 +65,11 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.29 · Auto-Connected Agents, Terminal & 5-Tab Glass Dock',
+    badge: 'New in v1.6.30 · 6-Tab Glass Dock with Inbox, Searchable Settings & Agents',
     image: '/assets/home-strip.png',
-    headline: '5-Tab Liquid Glass Dock, Auto-Connected Agents, Terminal & Shelf Converter',
+    headline: '6-Tab Liquid Glass Dock, Auto-Connected Agents, Inbox & Embedded Terminal',
     caption:
-      'Hover to preview or click to open — Home, Music with live Core Audio spectrum, Calendar, Shelf Pocket & Converter, auto-connected Codex / Claude Code / Gemini CLI Agents, and an embedded ⌘9 zsh Terminal.',
+      'Hover to preview or click to open — Home, Music with live Core Audio spectrum, Calendar, Shelf Pocket & Converter, auto-connected Codex / Claude Code / Gemini CLI Agents, always-visible Inbox notifications, and a ⌘9 zsh Terminal.',
   },
   {
     id: 'widgets',
@@ -314,8 +314,13 @@ export const PERMISSIONS_MATRIX: {
   },
   {
     name: 'Camera',
-    requiredFor: 'Face Scan, Privacy Shield return checks, Away Auto-Lock, and Camera Mirror',
-    privacyNote: '100% on-device Apple Vision — Keychain feature prints only; zero camera photos or video saved',
+    requiredFor: 'On-demand Camera Mirror check inside the Dynamic Island',
+    privacyNote: 'Starts only when you click Camera Mirror; zero photos or video saved',
+  },
+  {
+    name: 'Microphone & Speech',
+    requiredFor: 'Quick Note dictation and Voice-Following Teleprompter tracking',
+    privacyNote: '100% on-device macOS Speech recognition; requested only when started',
   },
   {
     name: 'Bluetooth',
@@ -336,9 +341,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
-    version: '1.6.29',
+    version: '1.6.30',
     date: '2026-12-26',
     tag: 'Latest',
+    highlights: [
+      'Categorized, Searchable Settings & Dedicated Notifications Hub — Reorganized KramaIsland Settings into Island · Protection · Audio & System with instant keyword search, a dedicated Notifications pane (live engine status, native banner takeover, 7-day history sync, iPhone Mirroring alerts toggle, Smart OTP copy, Inbox Clear/Restore, and proactive per-app muting), and a dedicated Agents pane for Codex, Claude Code, and Gemini CLI.',
+      'Always-Visible Inbox Bell on the Floating Dock — Pinned Inbox (🔔) with its live unread count badge directly to the primary floating dock alongside Home, Music, Calendar, Shelf, and Agents, increased default Inbox height so notification cards never clip, and added a one-click Restore button when earlier alerts were cleared.',
+      'Complete Workspace & Privacy Controls — Split General into focused sections, unified Drag-to-notch Smart Tiling inside Window Tiling & Grid, added Focus/Break default durations, Open Pocket, and Embedded Terminal (⌘9) controls in Modules, plus real Microphone, Speech Recognition, and System Audio Recording controls in Privacy.',
+      'Streamlined App (Face Scan Removed) — Removed the Face Scan & Privacy Shield subsystem cleanly across the app, Settings, Menu Bar, and App Intents, routing ⌃⌥L and Lock Screen actions directly to native macOS Lock Screen with zero compiler warnings and 63 / 63 passing tests.',
+    ],
+  },
+  {
+    version: '1.6.29',
+    date: '2026-12-26',
+    tag: 'Agents & Terminal',
     highlights: [
       'Automatic Local Agent Discovery & Smoked Liquid Glass Agents Workspace — Automatically discovers and connects installed Codex (~/.codex/hooks.json), Claude Code (~/.claude/settings.json), and Gemini CLI (~/.gemini/settings.json) while preserving all user settings and third-party hooks with one-time .kramaisland.bak backups, path self-healing, live process badges, sanitized tool & project chips, frosted Live · Activity · Connect tabs, 7-day usage charts, and Touch ID–gated permission review.',
       'Embedded Local Terminal (⌘9) & Expanded 13-Widget Home Strip — Launch a persistent interactive zsh terminal powered by SwiftTerm inside the Dynamic Island, add Shortcuts, Clipboard, Messages, and Camera Mirror widgets, enable global ⌃⌘0–9 workspace shortcuts, and pick Icons, Names, or Hidden dock styles.',
