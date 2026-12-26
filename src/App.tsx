@@ -231,9 +231,9 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Liquid Glass & Normal Themes · Live Lyrics & Video Subtitles (L)`,
+      `${release.tag} · Redesigned Executive Notifications & Inbox · Liquid Glass & Live Subtitles`,
       'Native Swift at 120 fps · Clear Refractive Liquid Glass · 100% On-Device',
-      'Auto-Connected Codex, Claude Code & Gemini CLI · Embedded ⌘9 Terminal',
+      'One-Click Synced Lyrics & On-Device Video Subtitles (L) · Auto-Connected Agents',
       '6-Tab Dock with Inbox · Interactive Live Activities · iPhone Mirroring Alerts',
     ],
     [release.tag],
