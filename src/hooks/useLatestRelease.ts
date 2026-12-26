@@ -25,7 +25,7 @@ const FALLBACK_RELEASE: LiveRelease = {
   isLive: false,
 }
 
-const RELEASES_API = 'https://api.github.com/repos/Seavik2142/KramaIsland/releases/latest'
+const RELEASES_API = 'https://api.github.com/repos/Seavik168/KramaIsland/releases/latest'
 
 function formatSizeMB(bytes?: number): string {
   if (!bytes || bytes <= 0) return APP_META.dmgSize
@@ -49,9 +49,9 @@ function parseBullets(markdown?: string): string[] {
 }
 
 /**
- * Fetches the latest published GitHub Release from Seavik2142/KramaIsland so version badges,
+ * Fetches the latest published GitHub Release from Seavik168/KramaIsland so version badges,
  * DMG download URLs, file size, and What's New notes stay automatically in sync across future
- * releases — with zero loading flicker thanks to static v1.5.0 defaults.
+ * releases — with the bundled release as a fallback.
  */
 export function useLatestRelease(): LiveRelease {
   const [release, setRelease] = useState<LiveRelease>(FALLBACK_RELEASE)
@@ -81,7 +81,7 @@ export function useLatestRelease(): LiveRelease {
           const dmgAsset = (data.assets ?? []).find((a) => /\.dmg$/i.test(a.name ?? ''))
           const parsedBullets = parseBullets(data.body)
           const publishedDate = data.published_at
-            ? data.published_at.slice(0, 10)
+            ? new Date(data.published_at).toLocaleDateString('sv-SE', { timeZone: 'Asia/Phnom_Penh' })
             : APP_META.releaseDate
 
           setRelease({

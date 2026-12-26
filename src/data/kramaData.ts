@@ -1,23 +1,23 @@
 export const LINKS = {
-  repo: 'https://github.com/Seavik2142/KramaIsland',
-  dmg: 'https://github.com/Seavik2142/KramaIsland/releases/latest/download/KramaIsland.dmg',
-  releases: 'https://github.com/Seavik2142/KramaIsland/releases',
-  issues: 'https://github.com/Seavik2142/KramaIsland/issues',
-  license: 'https://github.com/Seavik2142/KramaIsland/blob/main/LICENSE',
-  changelog: 'https://github.com/Seavik2142/KramaIsland/releases',
-  author: 'https://github.com/Seavik2142',
+  repo: 'https://github.com/Seavik168/KramaIsland',
+  dmg: 'https://github.com/Seavik168/KramaIsland/releases/latest/download/KramaIsland.dmg',
+  releases: 'https://github.com/Seavik168/KramaIsland/releases',
+  issues: 'https://github.com/Seavik168/KramaIsland/issues',
+  license: 'https://github.com/Seavik168/KramaIsland/blob/main/LICENSE',
+  changelog: 'https://github.com/Seavik168/KramaIsland/releases',
+  author: 'https://github.com/Seavik168',
 } as const
 
 export const APP_META = {
-  version: '1.6.32',
+  version: '1.6.33',
   releaseDate: '2026-12-27',
   dmgSize: '10.3 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
-  swift: 'Swift 5.9+',
+  swift: 'Swift 6.2+',
   license: 'MIT License',
   authorName: 'Mao Seavik',
-  authorHandle: '@Seavik2142',
+  authorHandle: '@Seavik168',
 } as const
 
 export const MARQUEE_ROW_ONE = [
@@ -51,7 +51,7 @@ export const MARQUEE_ROW_TWO = [
 ] as const
 
 export interface ShowcaseState {
-  id: 'home' | 'widgets' | 'shade' | 'tiling' | 'facescan' | 'calendar' | 'hover' | 'launcher' | 'banner'
+  id: 'home' | 'motion' | 'widgets' | 'shade' | 'tiling' | 'calendar' | 'hover' | 'launcher' | 'banner'
   label: string
   badge: string
   image: string
@@ -65,15 +65,25 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.32 · Redesigned Notifications & Inbox · Liquid Glass & Live Subtitles',
+    badge: 'New in v1.6.33 · Home',
     image: '/assets/home-strip.png',
-    headline: 'Refractive Liquid Glass, Executive Notifications & Live Lyrics / Video Subtitles',
+    headline: 'Hover for a glance. Click to stay.',
     caption:
-      'Redesigned 376 pt drop-down notification banners and a clean single-column Inbox alongside live Liquid Glass / Normal theme switching, one-click L synced lyrics & on-device video subtitles, auto-connected Agents, and ⌘9 Terminal.',
+      'Preview your widgets from the notch, then open Home without shifting the layout. The dock follows the island as you switch workspaces.',
+  },
+  {
+    id: 'motion',
+    label: 'Watch demo',
+    badge: 'macOS app preview · 7 seconds',
+    image: '/assets/home-strip.png',
+    headline: 'From Home to Music and back',
+    caption:
+      'The island expands on hover, switches to Music and Shelf, then returns to Home. After it closes, a notification appears and fades away.',
+    interactive: true,
   },
   {
     id: 'widgets',
-    label: 'Widget Editor',
+    label: 'Widgets',
     badge: '… ▸ Edit Widgets · Drag to Reorder',
     image: '/assets/widget-editor.png',
     headline: 'Drag-and-Drop Home Widget Editor (13 Widgets)',
@@ -82,7 +92,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   },
   {
     id: 'shade',
-    label: 'Control Center',
+    label: 'Controls',
     badge: 'Interactive Demo · Liquid Glass · ⌘1–⌘3',
     image: '/assets/controls-1.6.10.png',
     headline: 'Smoked Liquid Glass Control Center, Shelf & Inbox',
@@ -92,23 +102,12 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   },
   {
     id: 'tiling',
-    label: 'Smart Tiling',
+    label: 'Tiling',
     badge: 'Interactive Demo · Drag Window to Notch',
     image: '/assets/shade.png',
     headline: 'Drag Any App Window onto the Dynamic Island to Tile',
     caption:
       'Grab any window by its title bar and drag up to the notch to pick from 7 monochrome layouts — Fill, Left/Right Half, Centered, 3 Columns, 2×2 Grid, and Focus + 2 — with persistent multi-window slot sessions, Esc cancel & Undo.',
-    interactive: true,
-  },
-  {
-    id: 'facescan',
-    label: 'Face Scan',
-    badge: 'Interactive Demo · ⌃⌥L Privacy Shield',
-    image: '/assets/compact.png',
-    headline: 'Guided On-Device Face Scan & Scoped Privacy Shield',
-    caption:
-      'Continuous 8-sample guided setup with Keychain-backed Apple Vision feature prints, optional mouth-movement liveness check, surface-scoped Shade & Shield access, and Touch ID / Mac password fallback.',
-    shortcut: '⌃⌥L',
     interactive: true,
   },
   {
@@ -122,7 +121,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   },
   {
     id: 'hover',
-    label: 'Hover Island',
+    label: 'Hover',
     badge: 'Interactive Demo · 120 fps Dark Glass',
     image: '/assets/hover.png',
     headline: 'Clean Monochrome Hover Surface & Instant Audio Mute',
@@ -142,7 +141,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   },
   {
     id: 'banner',
-    label: 'Notifications',
+    label: 'Alerts',
     badge: '332 pt Capsule · Banner Takeover',
     image: '/assets/banner.png',
     headline: 'Compact Real Notifications, Persistent Clear & 2FA Copy',
@@ -163,23 +162,21 @@ export function buildCodeTabs(version: string, dmgUrl: string): {
     {
       id: 'dmg',
       label: 'Install DMG',
-      commandHint: `Download v${version} DMG & optional Gatekeeper Terminal unlock`,
+      commandHint: `Download v${version} DMG for Apple Silicon`,
       code: `# 1. Download KramaIsland v${version} and drag KramaIsland.app to /Applications
 curl -fL "${dmgUrl}" \\
   -o ~/Downloads/KramaIsland.dmg
 open ~/Downloads/KramaIsland.dmg
 
-# 2. Optional Terminal alternative to System Settings ▸ Open Anyway
-xattr -dr com.apple.quarantine /Applications/KramaIsland.app
-
-# 3. Launch KramaIsland (future updates alert & install automatically)
+# 2. After copying the app to Applications, open it.
+# The app uses a local signing certificate and is not Apple notarized.
 open /Applications/KramaIsland.app`,
     },
     {
       id: 'source',
       label: 'Build from Source',
-      commandHint: 'Requires macOS 13+ and Xcode 15+ / Swift 5.9+ (Apple Silicon)',
-      code: `git clone https://github.com/Seavik2142/KramaIsland.git
+      commandHint: 'Requires macOS 13+ and Xcode 26+ / Swift 6.2+ (Apple Silicon)',
+      code: `git clone https://github.com/Seavik168/KramaIsland.git
 cd KramaIsland
 swift run`,
     },
@@ -217,7 +214,7 @@ echo '{
 KRAMAISLAND_DEMO=1 KRAMAISLAND_PREVIEW=shade swift run
 
 # Available KRAMAISLAND_PREVIEW states:
-#   facescan | hello | volume | shade | expanded | launcher | banner | activity | settings
+#   hello | volume | shade | expanded | launcher | banner | activity | settings
 
 # Open a specific Settings tab directly:
 KRAMAISLAND_PREVIEW=settings KRAMAISLAND_SETTINGS_TAB=updates swift run
@@ -244,13 +241,8 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── SmartWindowTilingEngine.swift # Window drag detection, multi-display frames & sessions
 │   ├── SmartWindowTilingView.swift   # Monochrome 7-layout drag picker & multi-window slots
 │   ├── SystemControlCenter.swift  # Native Brightness, Keyboard Light, Bluetooth, Net/VPN, Files
-│   ├── FaceCapturePolicy.swift    # Guided 8-sample setup & paired frame matching policy
-│   ├── FaceGestureChallenge.swift # Optional pixel-normalized mouth movement liveness check
-│   ├── FacePrivacyAccess.swift    # Surface-scoped Shade/Shield & single-use Settings auth
-│   ├── FaceProfileKeychain.swift  # Isolated Keychain CRUD & legacy profile migration
-│   ├── FaceScanEngine.swift       # On-device Vision biometrics, Keychain, Liveness & Touch ID
-│   ├── FaceScanView.swift         # 120 Hz 60-tick Biometric Dial & Privacy Shield overlay
-│   ├── FaceScanSettingsView.swift # MacBook Security Control Center & Audit Log in Settings
+│   ├── WorkspaceNavigation.swift  # Dock order, workspace shortcuts and transitions
+│   ├── MusicWorkspace.swift       # Playback, output and subtitles
 │   ├── SecurityShieldEngine.swift # Very High Security Guard: malware, BTM, CDP 9222 & RAT defense
 │   ├── SecurityShieldView.swift   # Dynamic Island threat alerts with Stop Process & Move to Trash
 │   ├── SecuritySettingsView.swift # Security Level selector, drag-to-scan & 10-point Mac posture
@@ -282,8 +274,9 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 
 export const KEYBOARD_SHORTCUTS: { keys: string[]; action: string; category: string }[] = [
   { keys: ['⌥', 'Space'], action: 'Open / close KramaIsland Launcher (configurable)', category: 'Launcher' },
-  { keys: ['⌘', '1 / 2 / 3'], action: 'Switch Control Center tabs: Controls, Shelf, Inbox', category: 'Control Center' },
-  { keys: ['⌃', '⌥', 'L'], action: 'Lock MacBook with Dynamic Island Privacy Shield + Face Scan', category: 'Security' },
+  { keys: ['⌘', '0 / 1 / 2'], action: 'Open Home, Controls or Shelf', category: 'Workspaces' },
+  { keys: ['⌘', '3 / 4 / 5'], action: 'Open Notes, Inbox or Calendar', category: 'Workspaces' },
+  { keys: ['⌘', '6 / 7 / 8 / 9'], action: 'Open Tasks, Music, Agents or Terminal', category: 'Workspaces' },
   { keys: ['Drag', '→ Notch'], action: 'Activate Smart Window Tiling (7 layouts + multi-window slots)', category: 'Tiling' },
   { keys: ['Esc'], action: 'Cancel Smart Window Tiling drag & restore original frame', category: 'Tiling' },
   { keys: ['Vol ↑ / ↓'], action: 'CoreAudio Volume HUD (⌥⇧ for fine 1/64-step precision)', category: 'Volume' },
@@ -341,9 +334,20 @@ export const CHANGELOG_ENTRIES: {
   highlights: string[]
 }[] = [
   {
+    version: APP_META.version,
+    date: APP_META.releaseDate,
+    tag: 'Latest',
+    highlights: [
+      'Smoother opening and closing — Hover to preview Home, then click to keep it open. Widgets stay in place and the dock follows the lower edge of the island.',
+      'Faster switching — Switch between Home, Music and Shelf without waiting for the last transition to finish. Closing the island immediately returns clicks to the window below.',
+      'Drag and drop across displays — Drag files between displays and the drop targets follow you, even when you cross screens quickly.',
+      'Reduce Motion — The island respects your macOS preference when opening, switching workspaces and showing alerts.',
+    ],
+  },
+  {
     version: '1.6.32',
     date: '2026-12-27',
-    tag: 'Latest',
+    tag: 'Notifications & Inbox',
     highlights: [
       'Redesigned Drop-Down Notification Banner — Balanced 376 pt width matching your active Liquid Glass or Normal theme seamlessly, featuring a crisp 36×36 pt app icon with contextual micro-badges (iPhone, OTP, Meeting, Lock), refined two-tier typography (13 pt headline, 11.5 pt body, quiet Source · time metadata), high-contrast Copy OTP and Join Meeting pills, hover Mute / Copy / Open / Dismiss controls, and a subtle monochrome countdown hairline.',
       'Executive Single-Column Inbox Workspace — Removed the redundant double header and always-on message box in favor of one unified Inbox header (unread badge, on-demand Quick Compose toggle, Refresh, Settings, and Clear All), a recessed segmented category filter rail, and breathable single-column app cards with crisp 18×18 pt icons, hover copy/dismiss buttons, and inline iPhone badges.',
@@ -714,8 +718,8 @@ export const FAQS: { q: string; a: string }[] = [
     a: 'Grab any application window by its title bar and drag it up toward the Dynamic Island on your MacBook screen or an external monitor. The island expands automatically into a 7-layout monochrome picker (Fill Screen, Left/Right Half, Centered, Three Columns, Four Grid 2×2, and Focus + Two Side) with a live target-frame preview on your desktop. Multi-window layouts keep an interactive slot session open so you can drag additional windows into empty slots, pick open windows manually, or preview Auto-Fill — and pressing `Esc` or clicking Undo restores your original window size.',
   },
   {
-    q: 'Can the Dynamic Island stay visible when I lock my MacBook?',
-    a: 'Apple’s macOS security model isolates the native Lock Screen (`⌃⌘Q` / loginwindow) so no third-party app can draw over it. Instead, press `⌃⌥L` (or click Power ▸ Lock with Dynamic Island) to activate KramaIsland’s full-screen Privacy Shield — which locks all displays with the live Dynamic Island Face Scan (plus Touch ID and MacBook password fallback). You can also pair Privacy Shield with Sleep & Lid Open in Settings ▸ Face Scan.',
+    q: 'Can I use KramaIsland with Reduce Motion?',
+    a: 'Yes. Turn on Reduce Motion in macOS System Settings under Accessibility → Display. KramaIsland follows that preference when it opens, changes workspaces and displays alerts.',
   },
   {
     q: 'Are the 18 Control Center controls real native macOS APIs?',
@@ -735,11 +739,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Why does macOS Gatekeeper ask for confirmation on first launch?',
-    a: 'KramaIsland is 100% free and MIT open source, signed with the project’s stable local certificate rather than a paid notarized Apple Developer ID. On macOS 15+, click Done → System Settings ▸ Privacy & Security → Open Anyway once (or run `xattr -dr com.apple.quarantine /Applications/KramaIsland.app`). Every future in-app update runs silently without repeating Gatekeeper.',
+    a: 'KramaIsland uses a local signing certificate and is not notarized by Apple. Download the DMG from the official GitHub release and check the source before deciding whether to allow it in System Settings → Privacy & Security.',
   },
   {
     q: 'Does KramaIsland collect analytics or send data to the cloud?',
-    a: 'Never. There are no user accounts, no telemetry, no analytics, and no backend servers. The only optional network request is the lightweight ETag check against GitHub Releases for app updates, which you can disable completely using Strict Offline Mode in Settings.',
+    a: 'The app requires no account and has no analytics service. Network features such as weather and GitHub release checks contact their respective providers.',
   },
   {
     q: 'How does the boot-session Clipboard protect sensitive passwords?',
