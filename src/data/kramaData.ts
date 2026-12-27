@@ -9,9 +9,9 @@ export const LINKS = {
 } as const
 
 export const APP_META = {
-  version: '1.6.33',
+  version: '1.6.34',
   releaseDate: '2026-12-27',
-  dmgSize: '10.3 MB',
+  dmgSize: '10.6 MB',
   minMacOs: 'macOS 13.0+',
   arch: 'Apple Silicon',
   swift: 'Swift 6.2+',
@@ -65,7 +65,7 @@ export const SHOWCASE_STATES: ShowcaseState[] = [
   {
     id: 'home',
     label: 'Home Strip',
-    badge: 'New in v1.6.33 · Home',
+    badge: 'New in v1.6.34 · Home',
     image: '/assets/home-strip.png',
     headline: 'Hover for a glance. Click to stay.',
     caption:
@@ -242,6 +242,11 @@ KRAMAISLAND_MEDIA_LOG=1 swift run`,
 │   ├── SmartWindowTilingView.swift   # Monochrome 7-layout drag picker & multi-window slots
 │   ├── SystemControlCenter.swift  # Native Brightness, Keyboard Light, Bluetooth, Net/VPN, Files
 │   ├── WorkspaceNavigation.swift  # Dock order, workspace shortcuts and transitions
+│   ├── AgentTelemetry.swift       # Local AI model, token usage & quota reset scanner (Codex/Claude/Gemini)
+│   ├── AgentWorkspace.swift       # Live Agents workspace, auto-hook merger & quota bars
+│   ├── AgentActivity.swift        # 7-day Tokens/Tools chart & Input/Output/Cached/Reasoning strip
+│   ├── AgentsSettingsView.swift   # Settings ▸ Agents hub with live models, tokens & reset timers
+│   ├── WeatherCard.swift          # Shared forecast card across Home, Preview & Controls
 │   ├── MusicWorkspace.swift       # Playback, output and subtitles
 │   ├── SecurityShieldEngine.swift # Very High Security Guard: malware, BTM, CDP 9222 & RAT defense
 │   ├── SecurityShieldView.swift   # Dynamic Island threat alerts with Stop Process & Move to Trash
@@ -337,6 +342,17 @@ export const CHANGELOG_ENTRIES: {
     version: APP_META.version,
     date: APP_META.releaseDate,
     tag: 'Latest',
+    highlights: [
+      'Active AI Models, Token Usage & Quota Reset Countdowns — Automatically detects active models for Codex, Claude Code, and Gemini CLI, tracks session/today/7-day token counts with Input, Output, Cached & Reasoning breakdowns and context window fill %, and shows live quota bars and reset countdowns 100% locally without reading credentials or prompts.',
+      'Native Dynamic Island Spring Physics & Morphing — Unified directional interruptible springs, tangent-continuous cubic Bézier corners and shoulders, a smoothly tethered detached dock, and flicker-free Liquid Glass & Normal morphing at 120 fps.',
+      'Upgraded Local Weather Card & Optional Auto-Updates — Shared WeatherCard across Home, Hover Preview, and Controls with upcoming hourly forecasts, freshness badges, 6-hour forecast reuse, and an opt-in 30-minute auto-update toggle in Settings.',
+      'Responsive Narrow Layouts & Verified Build — Zero-truncation layouts from 360 pt narrow islands to full strips and Settings ▸ Agents, backed by 83 passing automated tests.',
+    ],
+  },
+  {
+    version: '1.6.33',
+    date: '2026-12-27',
+    tag: 'Motion & Displays',
     highlights: [
       'Smoother opening and closing — Hover to preview Home, then click to keep it open. Widgets stay in place and the dock follows the lower edge of the island.',
       'Faster switching — Switch between Home, Music and Shelf without waiting for the last transition to finish. Closing the island immediately returns clicks to the window below.',
