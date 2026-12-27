@@ -109,9 +109,9 @@ const FEATURE_CELLS = [
   {
     icon: PanelsTopLeft,
     tint: 'text-[#008138] dark:text-[#05df72]',
-    badge: '⌘0 – ⌘9',
-    title: 'Workspace dock',
-    desc: 'Jump between Home, Music, Shelf and more from the dock. Your widgets stay in place as you open Home, and the island resizes for each workspace.',
+    badge: 'New · Agents',
+    title: 'AI Agents Telemetry & Workspace Dock',
+    desc: 'Auto-connect Codex, Claude Code & Gemini CLI to track active AI models, real local token counts (Input/Output/Cached/Reasoning), live quota reset countdowns, and jump across 10 workspaces (⌘0–⌘9).',
   },
   {
     icon: ShieldAlert,
@@ -231,10 +231,10 @@ function LandingContent() {
 
   const heroTaglines = useMemo(
     () => [
-      `${release.tag} · Smoother transitions`,
-      'Hover to preview · Click to keep open',
-      'Drag files across displays',
-      'Follows macOS Reduce Motion',
+      `${release.tag} · AI Model & Token Quota Telemetry`,
+      'Live Codex, Claude & Gemini reset timers',
+      '120 fps spring morphing · Liquid Glass',
+      'Local Weather · Drag-and-drop across displays',
     ],
     [release.tag],
   )
